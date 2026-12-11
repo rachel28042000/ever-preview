@@ -111,14 +111,6 @@ views.group = function (key) {
 };
 
 // ---------------- finishing touches ----------------
-// branded loading screen: a depth gauge on the way down
-(function preload() {
-  const pre = $('#pre'); if (!pre) return; let d = 0; const t0 = performance.now();
-  const step = t => { const p = Math.min(1, (t - t0) / 3200); d = Math.round(18 * (1 - Math.pow(1 - p, 2.2))); $('#preM').textContent = d + ' m'; $('#preBar').style.width = p * 100 + '%'; if (p < 1) requestAnimationFrame(step); else done() };
-  const done = () => document.fonts.ready.then(() => { pre.classList.add('out'); setTimeout(() => pre.remove(), 900) });
-  if (reduce) { pre.remove(); return } requestAnimationFrame(step);
-})();
-
 // headlines rise in word by word
 function splitLines(root) {
   $$(`${root} h1.lr, ${root} .sh h2, ${root} .dtop h1`).forEach(h => {
@@ -144,13 +136,6 @@ if (fine && !reduce) {
     if (!c) return; const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
     c.classList.add('tilt'); c.style.transform = `perspective(900px) rotateX(${(.5 - py) * 6}deg) rotateY(${(px - .5) * 7}deg) translateY(-6px)`;
     c.style.setProperty('--mx', px * 100 + '%'); c.style.setProperty('--my', py * 100 + '%');
-  }, { passive: true });
-  // magnetic buttons
-  document.addEventListener('pointermove', e => {
-    $$('.btn.b,.btn.w,.pill').forEach(b => {
-      const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = e.clientX - cx, dy = e.clientY - cy, dist = Math.hypot(dx, dy), reach = Math.max(r.width, r.height) * .9;
-      if (dist < reach && r.width < 420) { b.style.transform = `translate(${dx * .12}px,${dy * .18}px)`; b.dataset.mag = 1 } else if (b.dataset.mag) { b.style.transform = ''; delete b.dataset.mag }
-    });
   }, { passive: true });
 }
 

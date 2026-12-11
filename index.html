@@ -4,16 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EVER · The world's best dives, ready to book</title>
-<meta name="claude:search" content="EVER dive trips website v2.7 Rachel">
+<meta name="claude:search" content="EVER dive trips website preview">
 <meta name="description" content="Book the world's best dive trips: Silfra, Ras Mohammed, the Blue Hole, Raja Ampat, Truk Lagoon and more, priced in your currency and looked after by real divers.">
 <meta name="theme-color" content="#050F33">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/extras.css">
 </head>
 <body class="home">
-<div class="pre" id="pre" aria-hidden="true"><div class="pre-in"><svg width="34" height="34" viewBox="0 0 100 100"><circle cx="42" cy="66" r="17" fill="none" stroke="#fff" stroke-width="8"/><circle cx="62" cy="37" r="10" fill="none" stroke="#fff" stroke-width="7"/><circle cx="47" cy="17" r="5.5" fill="#fff"/></svg><b id="preM">0 m</b><span>Descending</span><i><em id="preBar"></em></i></div></div>
 <div class="curtain" id="curtain" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 100 100"><circle cx="42" cy="66" r="17" fill="none" stroke="#fff" stroke-width="8"/><circle cx="62" cy="37" r="10" fill="none" stroke="#fff" stroke-width="7"/><circle cx="47" cy="17" r="5.5" fill="#fff"/></svg></div>
-<canvas id="gl" aria-hidden="true"></canvas>
 
 <div class="util"><div class="wrap">
  <nav class="jl" aria-label="Demo: customer journey"><em>Demo</em><a href="#/" data-v="home">Home</a><a href="#/dive/bh" data-v="dive">A dive</a><a href="#/checkout" data-v="checkout">Checkout</a><a href="#/booked" data-v="booked">Booked</a><a href="#/trip" data-v="trip">My trip</a><a href="#/drops" data-v="drops">Drops</a><a href="#/shops" data-v="shops">Shop portal</a></nav>
@@ -29,11 +27,9 @@
 
 <!-- ======================= HOME ======================= -->
 <main class="view" id="v-home">
- <!-- 1. Opening: an underwater photo through a dive mask, the headline and "Scroll to descend" -->
+ <!-- 1. Opening: a full-screen underwater photo with the headline -->
  <section id="intro" class="one"><div class="stk">
-  <!-- looking out through a dive mask: the fog clears and the mask opens to the whole screen as you scroll -->
-  <div class="dmask" id="dmask" aria-hidden="true"><div class="dph full"></div><div class="dph lens"><div class="fog"></div></div>
-   <svg class="mrim" viewBox="0 0 200 100" overflow="visible"><path class="strap" d="M-2000 30H6V48H-2000ZM194 30H2200V48H194Z"/><path class="rim" d="M22 8H178Q196 8 196 27V56Q196 86 164 89Q130 93 118 70Q111 58 100 58Q89 58 82 70Q70 93 36 89Q4 86 4 56V27Q4 8 22 8Z"/></svg></div>
+  <div class="dmask" id="dmask" aria-hidden="true"><div class="dph full"></div></div>
   <div class="wrap onein">
    <h1 class="gt">DIVE THE WORLD</h1>
    <div class="sdesc mono" aria-hidden="true">Scroll to descend</div>
@@ -56,7 +52,6 @@
   <div class="asug" id="asug" hidden>Try: <a data-q>Where can I dive in October?</a><a data-q>Am I ready for the Blue Hole?</a><a data-q>Sharks, warm water, 40 dives</a><a data-q>Something close to Australia</a></div>
   <div class="askres" id="askres" hidden><div class="q" id="askq"></div><div class="a"><i>EVER</i><div class="t" id="askt"></div></div><div class="amini" id="askd"></div><div class="more"><span>Ask EVER suggests. A real diver confirms before you book.</span><a data-chat href="#/trip">Talk to Rachel or Ian</a></div></div>
    </div></div>
-   <div class="live"><i></i><span id="liveTxt">Divers are booking right now</span></div>
  </div></section>
 
  <!-- 2. The dives: photo cards that stack as you scroll, each with its conditions for the month you pick -->
@@ -102,7 +97,6 @@
   <div class="first rv">
    <div class="t"><span class="mono tg">EVER members first</span><h2>New dives open to members first</h2>
     <p>When a new dive joins the List, members get 48 hours to book before anyone else. Same price, just first in line. Members also save dives, get price alerts and keep their dive numbers in one place.</p>
-    <div class="cdown"><div><b id="ch">41</b>hours</div><div><b id="cm">16</b>minutes</div><div><b id="cs">01</b>seconds</div></div>
     <div class="acts"><a class="btn w" data-to="outro">Join EVER, it’s free</a><a class="btn g" href="#/trip">Sign in</a></div></div>
    <div class="locked"><div class="lk"><div class="lc"><small>Opening soon · Indian Ocean</small><div class="bar"></div><div class="bar s"></div><p>Sign in to see where it is, the dates and the price.</p></div></div></div>
   </div>
@@ -139,7 +133,7 @@
 
  <!-- Why book with EVER: a tall photo beside four numbered points -->
  <section id="why"><div class="wrap whyw">
-  <div class="whyph rv" style="background-image:url(img/hero-photo.jpg)" role="img" aria-label="A diver in open blue water"></div>
+  <div class="whyph rv" style="background-image:url(img/welcome-freediver.jpg)" role="img" aria-label="A freediver rising towards the light"></div>
   <div class="whyt">
    <span class="mono tg">Why book with EVER</span>
    <h2>Easy to book. Hard to forget.</h2>
@@ -213,7 +207,6 @@
 
 <div class="zoomer" id="zoomer" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><div class="im" id="tim"></div><div><b id="tt"></b><span id="ts"></span></div></div>
-<div class="capture" id="capture" hidden><button class="x" id="capx" aria-label="Close">&#10005;</button><span class="mono">First access</span><b>Which dive is at the top of your list?</b><p>We’ll send dates and prices, and you’ll hear first when it opens.</p><form id="capf"><select id="capdive"></select><input type="email" placeholder="Your email" required aria-label="Email"><button class="btn b">Get first access</button></form></div>
 <div class="mbar" id="mbar" hidden><div><small>From, per person</small><b id="mbp"></b></div><a class="btn b" id="mbb">Choose dates</a></div>
 
 <script src="js/data.js"></script>
@@ -226,6 +219,5 @@
 <script src="js/map.js"></script>
 <script src="js/globe.bundle.js"></script>
 <script src="js/chat.js"></script>
-<script src="js/scene.bundle.js"></script>
 </body>
 </html>

@@ -499,3 +499,47 @@ body[data-v="group"] .util,body[data-v="group"] .hdr,body[data-v="group"] .foot{
 .wcap .drd{grid-template-columns:repeat(3,auto)}
 .wcap .dpr{padding-top:12px}
 #where .stk{position:sticky}
+
+/* ---------- v3.0 clean-up: calmer, faster, nothing covering the page ---------- */
+/* the opening: one full-screen underwater photo with the headline, no mask */
+#intro.one{height:100vh;height:100svh;min-height:620px}
+#intro.one .stk{position:relative;height:100%;justify-content:flex-end}
+.dmask::after{background:linear-gradient(to top,rgba(3,12,30,.78) 0,rgba(3,12,30,.18) 45%,rgba(3,12,30,.28) 100%)}
+.dph.full{opacity:1;background-position:center 35%}
+#intro .onein{padding-bottom:clamp(56px,12vh,120px)}
+.sdesc{opacity:1}
+/* the search sits close under the opening */
+#find{padding:56px 0 8px}
+#dives{padding-top:72px}
+/* the dive cards: the photo fills the whole height of its card */
+.dcard .dimg{aspect-ratio:auto;height:auto;min-height:100%}
+/* the header keeps its menu; the search lives on the page, not on top of the menu */
+.mini,.mini-on .mini{display:none!important}
+.mini-on .menu{opacity:1;pointer-events:auto}
+/* Talk to us: a small round button in the page margin, so it never sits over the page */
+.chat{right:20px;bottom:20px}
+.chatb{width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}
+.chatb .ct{display:none}
+.chatb .fc i{width:24px;height:24px;font-size:11px}
+/* Dive by month: the price is plain text, not a box */
+.mlist .fp{display:block;padding:0;border:0;border-radius:0;background:none;gap:0}
+/* Members first: the photo darkened rather than blurred, and no placeholder bars */
+.locked:before{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(0deg,rgba(5,15,51,.75),rgba(5,15,51,.35))}
+.lc .bar{display:none}
+.first{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0B1D4F}
+#members{padding-bottom:40px}
+/* How it works: the dive log simply sits on the page, steps showing */
+#how{height:auto;padding:100px 0}
+#how .stk{position:relative;height:auto}
+.howw{height:auto;justify-content:center}
+.log{opacity:1;transform:none;width:min(880px,100%)}
+#lsteps div{opacity:1;transform:none}
+#lnr{--x:100%}
+/* Why book: the headline in the same type as the rest of the site */
+.whyt h2{font-family:var(--sans);font-weight:200;letter-spacing:-.045em;line-height:.98;font-size:clamp(38px,4.4vw,68px)}
+/* the globe: the heading clear of the globe, and no frosted panel to repaint */
+#where.one .stk{padding-top:110px}
+.whd{margin-bottom:12px}
+.wcap{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,16,48,.94)}
+/* the map at the foot of the page: the join line sits clear of the dots */
+#outro{height:170vh}

@@ -51,8 +51,7 @@
   const m1 = $('#gpins'), m2 = build($('#wmap2'));   // m1: the opening globe's pins (js/globe.bundle.js)
 
 
-  // ---------- live pings: a dive lights up and is named as someone books it ----------
-  const CITIES = ['Melbourne', 'Sydney', 'Auckland', 'Brisbane', 'Perth', 'London', 'Singapore', 'Berlin', 'New York', 'Los Angeles', 'Wellington', 'Adelaide'];
+  // ---------- the maps light up one dive at a time, its photo growing out of its dot ----------
   let last = null;
   function ping() {
     if (home() && !document.hidden && !m1.classList.contains('zooming')) {
@@ -63,7 +62,6 @@
         const r = b.getBoundingClientRect(), shown = (m !== m1 || !b.classList.contains('bk')) && !m.querySelector('.wp:hover') && r.top > 200 && r.bottom < innerHeight - 90 && r.left > 90 && r.right < innerWidth - 90;
         b.classList.add('pinged'); if (shown) b.classList.add('on'); setTimeout(() => b.classList.remove('on', 'pinged'), 3000);
       });
-      dispatchEvent(new CustomEvent('ever-booking', { detail: { city: CITIES[Math.floor(Math.random() * CITIES.length)], dive: d.k } }));
     }
     setTimeout(ping, reduce ? 6000 : 3400 + Math.random() * 1400);
   }
@@ -72,10 +70,14 @@
   addEventListener('ever-currency', () => paint(m2));
 
   // ---------- depth gauge: you descend, explore, then come back up ----------
+  let tops = null, hudQueued = false;
+  const measure = () => { tops = {}; ['list', 'how', 'ways', 'outro'].forEach(id => tops[id] = document.getElementById(id).getBoundingClientRect().top + scrollY); tops.r2 = $('#outro').offsetHeight - innerHeight };
+  addEventListener('resize', () => tops = null); addEventListener('load', () => tops = null); addEventListener('hashchange', () => tops = null);
   function hud() {
+    hudQueued = false;
     const h = $('#hud'); if (!home()) { h.classList.remove('on'); return }
-    const top = id => document.getElementById(id).getBoundingClientRect().top + scrollY;
-    const out = $('#outro'), r2 = out.offsetHeight - innerHeight, y = scrollY;
+    if (!tops) measure();
+    const top = id => tops[id], r2 = tops.r2, y = scrollY;
     const A = [
       [innerHeight * .05, 0, 'Descending'], [innerHeight * .7, 12, 'Descending'],
       [top('list') - innerHeight * .3, 18, 'On the List'], [top('how') - innerHeight * .3, 22, 'Exploring'],
@@ -87,5 +89,5 @@
     $('#hudM').textContent = Math.round(d) + ' m'; $('#hudS').textContent = st; $('#hudDot').style.left = (d / 30 * 100) + '%';
     h.classList.toggle('on', y > A[0][0] + 20 && y < top('outro') + r2 * .7);
   }
-  addEventListener('scroll', hud, { passive: true }); addEventListener('hashchange', () => setTimeout(hud, 50)); setTimeout(hud, 100);
+  addEventListener('scroll', () => { if (!hudQueued) { hudQueued = true; requestAnimationFrame(hud) } }, { passive: true }); addEventListener('hashchange', () => setTimeout(hud, 50)); setTimeout(hud, 100);
 })();

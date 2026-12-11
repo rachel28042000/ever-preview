@@ -85,7 +85,6 @@ function render() {
   $$('.jl a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   document.body.classList.toggle('lightv', ['checkout', 'trip', 'shops'].includes(v));
   $('#mbar').hidden = !(v === 'dive' && innerWidth < 1100);
-  $('#capture').hidden = true;
   if (v === 'dive') renderDive(); if (v === 'checkout') renderCheckout(); if (v === 'booked') renderBooked(); if (v === 'trip') renderTrip(); if (X[v]) X[v](r.a);
   if (window.EVER_POLISH) window.EVER_POLISH(v, prevV);
   if (v !== 'home') { lenis ? lenis.scrollTo(0, { immediate: true }) : scrollTo(0, 0) }
@@ -172,7 +171,7 @@ $$('#fltog button').forEach(b => b.classList.toggle('on', +b.dataset.fl === +S.f
 function showMonth(i) {
   $$('#months button').forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', j === i) }); $('#mname').textContent = MF[i];
   const L = [...DV.filter(d => d.season[i] === 'b'), ...DV.filter(d => d.season[i] === 'g')].slice(0, 6);
-  $('#mlist').innerHTML = L.map(d => `<li><div class="th" style="background-image:url(img/${d.img})"></div><div><b>${esc(d.k)}</b><span class="sm">${esc(d.pl)}</span></div><div class="why"><em class="${d.season[i]}">${d.season[i] === 'b' ? 'Best month' : 'Good month'}</em>${esc(d.tl)}</div><div class="fp">From<b>${money(d.pr)}</b></div><a class="btn o" href="#/dive/${d.key}">View dates</a></li>`).join('');
+  $('#mlist').innerHTML = L.map(d => `<li><div class="th" style="background-image:url(img/${d.img})"></div><div><b>${esc(d.k)}</b><span class="sm">${esc(d.pl)}</span></div><div class="why"><em class="${d.season[i]}">${d.season[i] === 'b' ? `At its best in ${MF[i]}` : `Good in ${MF[i]}`}</em>${esc(d.tl)}</div><div class="fp">From<b>${money(d.pr)}</b></div><a class="btn o" href="#/dive/${d.key}">View dates</a></li>`).join('');
 }
 $('#months').innerHTML = M.map((m, i) => `<button role="tab" data-i="${i}">${m}</button>`).join('');
 $$('#months button').forEach(b => b.onclick = () => showMonth(+b.dataset.i)); showMonth((new Date().getMonth() + 1) % 12);
@@ -186,55 +185,27 @@ $$('.stabs button').forEach(b => b.onclick = () => {
   filt.lb = b.dataset.t === 'lb'; if (!a) renderGrid();
 });
 
-// ---------- members countdown ----------
-let left = 41 * 3600 + 16 * 60 + 1;
-setInterval(() => { left--; $('#ch').textContent = String(Math.floor(left / 3600)).padStart(2, '0'); $('#cm').textContent = String(Math.floor(left % 3600 / 60)).padStart(2, '0'); $('#cs').textContent = String(left % 60).padStart(2, '0') }, 1000);
-
-// ---------- live bookings (the map pings each one) ----------
-const NAMES = ['Mia', 'Sam', 'Priya', 'Tom', 'Lena', 'Jack', 'Aroha', 'Chris', 'Hana', 'Leo', 'Olivia', 'Noah'];
-let toastT = null, lastToast = 0;
+// ---------- a short note after something you do, such as saving a dive ----------
+let toastT = null;
 function toast(d, title, sub) {
   $('#tim').style.backgroundImage = `url(img/${d.img})`; $('#tt').textContent = title; $('#ts').textContent = sub;
   $('#toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('on'), 4200);
 }
-addEventListener('ever-booking', e => {
-  const { city, dive } = e.detail, d = DV.find(x => x.k === dive); if (!d) return; const n = NAMES[Math.floor(Math.random() * NAMES.length)];
-  const lt = $('#liveTxt'); lt.style.opacity = 0; setTimeout(() => { lt.textContent = `${n} in ${city} just booked ${dive}`; lt.style.opacity = 1 }, 300);
-  const now = Date.now(); if (route().v !== 'home' || now - lastToast < 12000 || scrollY < innerHeight * 1.2) return; lastToast = now;
-  toast(d, `${n} in ${city} booked ${dive}`, `Just now · ${firstOpen(d)[1]} places left`);
-});
 
-// ---------- first access (shown once, part way down the page) ----------
-const diveOpts = DV.map(d => `<option value="${d.key}">${esc(d.k)}, ${esc(d.pl)}</option>`).join('') + '<option value="">Not sure yet</option>';
-$('#capdive').innerHTML = diveOpts; $('#jdive').innerHTML = diveOpts;
-let capShown = store.get('capDone', false);
-$('#capx').onclick = () => { $('#capture').hidden = true; capShown = true; store.set('capDone', true) };
-$('#capf').onsubmit = e => { e.preventDefault(); $('#capture').innerHTML = '<span class="mono">You’re on the list</span><b>We’ll be in touch with dates and prices.</b><p>Demo only: nothing was sent.</p>'; capShown = true; store.set('capDone', true); setTimeout(() => $('#capture').hidden = true, 3000) };
+// ---------- join EVER, at the foot of the page ----------
+$('#jdive').innerHTML = DV.map(d => `<option value="${d.key}">${esc(d.k)}, ${esc(d.pl)}</option>`).join('') + '<option value="">Not sure yet</option>';
 $('#jf').onsubmit = e => { e.preventDefault(); e.target.querySelector('button').textContent = 'You’re in' };
 
 // ---------- home scroll: intro mask, the dive log, outro ----------
 function prog(el) { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)) }
 function homeScroll() {
-  const hp = prog($('#how'));
-  const li = seg(hp, 0, .15); $('#log').style.opacity = li; $('#log').style.transform = `translateY(${(1 - li) * 60}px)`;
-  $('#lnr').style.setProperty('--x', (seg(hp, .15, .75) * 100) + '%');
-  $$('#lsteps div').forEach((d, i) => d.classList.toggle('in', hp > .22 + i * .14));
-  const tear = ease(seg(hp, .82, 1)); $('#stub').style.transform = `translate(${tear * 50}px,${tear * 70}px) rotate(${tear * 8}deg)`;
   const op = prog($('#outro')); $('#wmap2').style.opacity = .25 + seg(op, .05, .5) * .45;
   const nx = seg(op, .6, .85); $('#next').style.opacity = nx; $('#next').style.transform = `translateY(${(1 - nx) * 30}px)`;
-  const ob = $('#outro').getBoundingClientRect(); if (!capShown && route().v === 'home' && scrollY > document.documentElement.scrollHeight * .58 && ob.top > innerHeight) { capShown = true; $('#capture').hidden = false }
 }
-function onScroll() { $('#hdr').classList.toggle('solid', scrollY > (route().v === 'home' && window.EVER_HERO_END && !$('#intro').classList.contains('still') ? EVER_HERO_END() - 10 : 40)); if (route().v === 'home') homeScroll() }
+let scrollQueued = false;
+function onScroll() { if (scrollQueued) return; scrollQueued = true; requestAnimationFrame(() => { scrollQueued = false; $('#hdr').classList.toggle('solid', scrollY > (route().v === 'home' ? innerHeight * .5 : 40)); if (route().v === 'home') homeScroll() }) }
 addEventListener('scroll', onScroll, { passive: true });
 
-// what the 3D scene does at each point of the home page
-window.EVER_STATE = function () {
-  const st = { px: 2, py: 0, ps: 1, po: 0, assemble: 0, flip: 0 };
-  if (route().v !== 'home') return st;
-  const how = $('#how').getBoundingClientRect();
-  if (how.top < innerHeight * .6 && how.bottom > innerHeight * .4) { const hp = prog($('#how')); Object.assign(st, { po: 1, px: 2.55, assemble: seg(hp, .08, .7), flip: seg(hp, .78, .95), ps: .85 }) }
-  return st;
-};
 
 // ---------- a dive ----------
 function itinerary(d) {
@@ -437,7 +408,7 @@ function fitMark() { const m = $('#markw'), W = m.parentElement.clientWidth, c =
 document.fonts.ready.then(fitMark); addEventListener('resize', () => { fitMark(); onScroll() });
 // a new home city: remembered, the globe redraws its flights and the prices with flights update
 function setFrom(i) { if (!FROM[i]) return; S.from = i; store.set('from', i); dispatchEvent(new Event('ever-from')); renderGrid() }
-window.EVER = { S, setFrom, flightEst, memberPrice, FROM, DV, byKey, money, card, esc, firstOpen, tierPrice, itinerary, scrollToEl, toast, route, render, startDate, daysTo, M, MF, DEP, TIERS, saved: () => saved, revealAll };
+window.EVER = { S, setFrom, flightEst, memberPrice, FROM, DV, byKey, money, card, esc, firstOpen, tierPrice, itinerary, scrollToEl, toast, route, render, startDate, daysTo, M, MF, DEP, TIERS, saved: () => saved, revealAll, sorted, seeOk };
 renderCats(); renderGrid();
 setTimeout(render, 0);
 })();

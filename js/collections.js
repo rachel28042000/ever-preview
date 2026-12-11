@@ -4,6 +4,8 @@
    Saving works like shopping: the heart on a card saves it, "Saved" in the nav opens them. */
 (() => {
   const V = window.EVER_VIEWS, M = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+  const E = window.EVER, $ = s => document.querySelector(s), { DV, byKey, card, esc, sorted, seeOk } = E, saved = E.saved();
+  const MF = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   V.see = key => {
     const c = window.EVER_SEE.find(x => x[0] === key) || window.EVER_SEE[0], [k, title, sub, img] = c, pg = window.EVER_SEE_PAGE[k];
