@@ -529,7 +529,7 @@ body[data-v="group"] .util,body[data-v="group"] .hdr,body[data-v="group"] .foot{
 .first{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0B1D4F}
 #members{padding-bottom:40px}
 /* How it works: the dive log simply sits on the page, steps showing */
-#how{height:auto;padding:100px 0}
+#how{height:auto;padding:90px 0 10px}
 #how .stk{position:relative;height:auto}
 .howw{height:auto;justify-content:center}
 .log{opacity:1;transform:none;width:min(880px,100%)}
