@@ -5,9 +5,10 @@ EVER is the Luxury Escapes of diving. Divers book a ready-made, high-end dive tr
 This repository is a read-only preview of the EVER website, published with GitHub Pages so it can be viewed in any browser:
 
 - **Live site:** https://rachel28042000.github.io/ever-preview/
-- **Earlier designs:** https://rachel28042000.github.io/ever-preview/designs/
+- **Every earlier version:** https://rachel28042000.github.io/ever-preview/designs/
+- **Spatial and motion system:** [docs/spatial-system.md](docs/spatial-system.md), a study of how the site uses space, type, shape and motion, with links to every version and to the two benchmark sites
 
-It holds only the site files. Source code, plans and notes live in the private EVER repository.
+It holds the site files and the spatial and motion study. Plans and notes live in the private EVER repository.
 
 ## What's here
 
@@ -16,7 +17,8 @@ It holds only the site files. Source code, plans and notes live in the private E
 | `index.html`, `css/`, `js/` | The current website (v2.9) |
 | `img/`, `fonts/` | Photos and fonts, shared by the site and the earlier designs |
 | `src/globe.js` | Source for the 3D globe |
-| `designs/` | Earlier designs, one folder each, linked from `designs/index.html` |
+| `designs/` | Every earlier version and direction, one folder each, listed with dates on `designs/index.html` |
+| `docs/spatial-system.md` | The spatial and motion system |
 
 ## Rebuilding the globe
 
