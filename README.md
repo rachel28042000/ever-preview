@@ -2,6 +2,8 @@
 
 EVER is the Luxury Escapes of diving. Divers book a ready-made, high-end dive trip in one go, with or without flights, with no waiting for a quote.
 
+*Live it, love it, dive it.*
+
 This repository is a read-only preview of the EVER website, published with GitHub Pages so it can be viewed in any browser:
 
 - **Live site:** https://rachel28042000.github.io/ever-preview/
