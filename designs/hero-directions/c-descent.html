@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVER · The descent</title>
+<link rel="stylesheet" href="css/hero.css">
+</head>
+<body data-mode="descent" class="descent">
+<div class="demo"><strong>Homepage hero</strong><a href="a-map.html">A. The map under water</a><a href="b-photo.html">B. Photo first</a><a href="c-descent.html" class="on">C. The descent</a><a href="index.html">All three</a><span>Mock-up. Sample dives, prices and bookings</span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="nav"><a class="wm" href="index.html">EVER</a><ul><li><a href="#">The dives</a></li><li><a href="#">How it works</a></li><li><a href="#">Ways to go</a></li><li><a href="#">Dive shops</a></li></ul><div class="acts"><a class="btn line" href="#">Sign in</a><a class="btn" href="#">Find your dive</a></div></header>
+<div class="scroll"></div>
+<main class="hero on" data-at="0,.12"><p class="kick">Scroll to dive in</p><h1>Every diver<br>has a <em>list.</em></h1><p class="sub">The world's best dives, priced, planned and ready to book. Come down and see them.</p></main>
+<div class="mid" data-at=".3,.5"><h2>Drift between continents.<br><em>Swim with the giants.</em></h2><p>Touch any dive to see the trip</p></div>
+<div class="end" data-at=".86,1.01"><p class="kick">You've reached the bottom, 40 m</p><h2>Twenty dives. <em>One is yours.</em></h2><div class="search"><label><small>Dive</small><span>Anywhere</span></label><label><small>When</small><span>Any month</span></label><label><small>Divers</small><span>2</span></label><a class="btn" href="#">Search 20 dives</a></div></div>
+<div id="labels"></div>
+<div id="depth" aria-hidden="true"><div><b>0 m</b><small>depth</small></div><div class="bar"></div></div>
+<div id="card" role="status"></div>
+<div id="toast" aria-live="polite"></div>
+<section id="dive" aria-label="Dive"><div class="ph"></div><button class="close">Close</button><div class="info"></div><p class="note">At launch this is the dive's own film, playing full screen</p></section>
+<script src="../../js/land.js"></script>
+<script src="../../js/data.js"></script>
+<script src="js/hero.bundle.js"></script>
+</body>
+</html>

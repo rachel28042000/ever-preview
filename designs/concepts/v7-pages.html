@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EVER v7 pages</title>
+<style>
+:root{--coral:#ff5f3a;--cink:#1f0904;--abyss:#05111b;--mist:#f3f4f2;--ink:#0b1b24;--mute:#6b7d86}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1640px;background:#e8ebe9;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:80px 110px 70px;color:var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px}
+.head h1{font:600 34px/1.1 'Inter Display',Inter;letter-spacing:-.02em}
+.head p{font:400 16px/1.5 Inter;color:#5d6f78;margin-top:8px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(3,392px);justify-content:space-between;row-gap:70px}
+.dev{position:relative;width:392px;height:850px;border-radius:66px;padding:11px;background:linear-gradient(145deg,#5b5d61 0%,#2c2d30 18%,#1b1c1e 50%,#2e2f33 82%,#606266 100%);box-shadow:0 70px 110px -44px rgba(5,17,27,.6),0 2px 3px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.18)}
+.dev:before{content:'';position:absolute;inset:4px;border-radius:62px;background:#050505}
+.bs{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#2a2b2e,#57595d)}
+.scr{position:relative;z-index:1;width:100%;height:100%;border-radius:56px;overflow:hidden}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:30}
+.sb{position:absolute;top:0;left:0;right:0;height:58px;display:flex;justify-content:space-between;align-items:center;padding:6px 36px 0 42px;z-index:29}
+.homei{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;z-index:30}
+.a{position:absolute}.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.glass{background:rgba(255,255,255,.12);backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.22)}
+.k{font:400 13px Inter}
+.cta{height:58px;border-radius:29px;background:var(--coral);color:var(--cink);display:flex;align-items:center;justify-content:center;font:600 16px Inter;box-shadow:0 14px 34px -12px rgba(255,95,58,.6)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cap{margin-top:24px}
+.cap b{display:block;font:600 17px Inter}
+.cap span{display:block;font:400 14px/1.45 Inter;color:#5d6f78;margin-top:4px}
+.foot{font:400 14px Inter;color:#6b7d86;margin-top:60px}
+</style>
+</head>
+<body>
+<div class="head">
+ <div><h1>EVER · Concept design v7</h1><p>Six pages along the diver's journey: discovering, using and belonging. Real photography, real numbers, one coral action per screen.</p></div>
+</div>
+<div class="grid" id="g"></div>
+<div class="foot">EVER (working name) · Concept design v7 · Sample content, prices left blank · Photography from Unsplash (credits in design/photos/CREDITS.md)</div>
+
+<script>
+{
+const P='../../img/';
+const sb=c=>`<div class="island"></div><div class="sb" style="color:${c}"><span style="font:600 16px Inter">9:41</span><span style="display:flex;align-items:center;gap:6px">
+<svg width="18" height="12" viewBox="0 0 18 12" fill="${c}"><rect y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" width="3" height="12" rx=".8"/></svg>
+<svg width="16" height="12" viewBox="0 0 16 12" fill="${c}"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.2C13.3 1.7 10.8.7 8 .7S2.7 1.7.8 3.6L2 4.8c1.6-1.5 3.7-2.4 6-2.4zm0 3.3c1.4 0 2.6.5 3.6 1.4L12.8 6C11.5 4.8 9.8 4 8 4s-3.5.8-4.8 2l1.2 1.1c1-.9 2.2-1.4 3.6-1.4zM8 9l-2 2 2 1 2-1z"/></svg>
+<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="${c}" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="${c}"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="${c}" fill-opacity=".45"/></svg></span></div>`;
+const home=c=>`<div class="homei" style="background:${c}"></div>`;
+const I={
+ back:'<svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+ mark:'<svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-3.8-5.5 3.8z"/></svg>',
+ close:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ share:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 8L12 3.5 16.5 8M5 12.5V20h14v-7.5"/></svg>',
+ check:'<svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px;stroke-width:2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ chev:'<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M9 5l7 7-7 7"/></svg>',
+ mic:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>',
+ waves:'<svg class="i" viewBox="0 0 24 24"><path d="M3 9c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0M3 15c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0"/></svg>',
+ plane:'<svg class="i" viewBox="0 0 24 24"><path d="M21 15.5l-8-5V4.5a1.5 1.5 0 00-3 0v6l-8 5V17l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4.5l8 2.5z"/></svg>',
+ stack:'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M7 4h10"/></svg>',
+ you:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.3-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg>'
+};
+const tabs=(dark,on)=>{const t=[['waves','Dive it'],['plane','Live it'],['stack','Love it'],['you','You']];
+ return `<div class="a" style="left:0;right:0;bottom:0;height:96px;padding:12px 24px 0;display:flex;justify-content:space-between;${dark?'background:linear-gradient(180deg,rgba(5,17,27,0),rgba(5,17,27,.92) 40%)':'background:rgba(243,244,242,.92);backdrop-filter:blur(20px);border-top:1px solid rgba(11,27,36,.06)'}">
+ ${t.map((x,i)=>`<div style="width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;font:500 11px Inter;color:${i===on?(dark?'#fff':'#0b1b24'):(dark?'rgba(255,255,255,.45)':'#9aa7ad')}">${I[x[0]]}${x[1]}</div>`).join('')}</div>`};
+const num=(n,dark,size)=>`<div style="flex:none;width:${size}px;height:${size}px;border-radius:${size*.28}px;${dark?'background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)':'background:#fff;border:1px solid rgba(11,27,36,.1)'};display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1"><span style="font:500 ${size*.17}px Inter;opacity:.6">No.</span><span style="font:600 ${size*.33}px 'Inter Display',Inter;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:3px">${n}</span></div>`;
+
+/* 1 Discover: first open */
+const s1=`<div class="scr" style="background:#05111b;color:#fff">
+ <div class="ph" style="background-image:url(${P}welcome-freediver.jpg)"></div>
+ <div class="ph" style="background:linear-gradient(180deg,rgba(5,17,27,.35) 0%,rgba(5,17,27,0) 18%,rgba(5,17,27,0) 46%,rgba(5,17,27,.85) 72%,#05111b 100%)"></div>
+ ${sb('#fff')}
+ <div class="a" style="top:84px;left:0;right:0;text-align:center;font:600 14px Inter;letter-spacing:.42em">EVER</div>
+ <div class="a" style="left:28px;right:28px;bottom:184px">
+  <div style="font:600 46px/.98 'Inter Display',Inter;letter-spacing:-.04em">Every diver<br>has a list.</div>
+  <div style="font:400 17px/1.45 Inter;color:rgba(255,255,255,.78);margin-top:14px">What's on yours?</div></div>
+ <div class="a cta" style="left:22px;right:22px;bottom:96px">Build my list</div>
+ <div class="a" style="left:0;right:0;bottom:52px;text-align:center;font:500 15px Inter;color:rgba(255,255,255,.7)">I already have an account</div>
+ ${home('#fff')}</div>`;
+
+/* 2 Discover: the list reveal */
+const list=[['red-sea-anthias.jpg','Ras Mohammed','Red Sea, Egypt',1],['thumb-blue-hole.jpg','Blue Hole','Belize',1],['thumb-whale-shark.jpg','Saint Helena','South Atlantic',1],['thumb-silfra.jpg','Silfra','Iceland',0]];
+const s2=`<div class="scr" style="background:var(--mist);color:var(--ink)">${sb('#0b1b24')}
+ <div class="a" style="top:70px;left:20px;color:#0b1b24">${I.back}</div>
+ <div class="a" style="top:120px;left:26px;right:26px">
+  <div class="k" style="color:var(--mute)">Your list</div>
+  <div style="display:flex;align-items:baseline;gap:10px;margin-top:6px"><span style="font:600 96px/.85 'Inter Display',Inter;letter-spacing:-.06em">3</span><span style="font:500 22px/1.2 'Inter Display',Inter;letter-spacing:-.01em">of your 4 dives<br>are ready now.</span></div>
+  <div style="font:400 15px/1.45 Inter;color:var(--mute);margin-top:14px">Based on your Advanced Open Water and 46 logged dives.</div></div>
+ <div class="a" style="top:330px;left:16px;right:16px;background:#fff;border-radius:28px;padding:6px 16px;box-shadow:0 20px 40px -30px rgba(11,27,36,.4)">
+  ${list.map((x,i)=>`<div style="display:flex;align-items:center;gap:14px;padding:12px 0;${i?'border-top:1px solid rgba(11,27,36,.07)':''}">
+   <span style="width:58px;height:58px;border-radius:16px;background:url(${P}${x[0]}) center/cover;flex:none"></span>
+   <div style="flex:1"><div style="font:600 17px Inter">${x[1]}</div><div class="k" style="color:var(--mute);margin-top:2px">${x[2]}</div></div>
+   ${x[3]?`<span style="display:flex;align-items:center;gap:5px;font:500 13px Inter;color:#0b1b24">${I.check}Ready</span>`:`<span style="font:500 13px Inter;color:var(--mute)">Needs drysuit cert</span>`}</div>`).join('')}</div>
+ <div class="a cta" style="left:22px;right:22px;bottom:52px">Show me Ras Mohammed</div>
+ ${home('#0b1b24')}</div>`;
+
+/* 3 Dive page: Silfra */
+const s3=`<div class="scr" style="background:#05111b;color:#fff">
+ <div class="ph" style="background-image:url(${P}silfra-hero.jpg);background-position:68% 30%"></div>
+ <div class="ph" style="background:linear-gradient(180deg,rgba(5,17,27,.45) 0%,rgba(5,17,27,0) 14%,rgba(5,17,27,0) 42%,rgba(5,17,27,.7) 62%,#05111b 86%)"></div>
+ ${sb('#fff')}
+ <div class="a" style="top:66px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center">
+  <span class="glass" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center">${I.back}</span>
+  <span style="font:500 13px Inter;color:rgba(255,255,255,.85)">Thingvellir, Iceland</span>
+  <span class="glass" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center">${I.mark}</span></div>
+ <div class="a" style="left:26px;right:26px;top:432px">
+  <div style="font:600 76px/.9 'Inter Display',Inter;letter-spacing:-.05em">Silfra</div>
+  <div style="font:400 17px/1.45 Inter;color:rgba(255,255,255,.82);margin-top:14px;max-width:300px">Drift between two continents in water so clear it feels like flying.</div></div>
+ <div class="a glass" style="left:14px;right:14px;top:604px;border-radius:26px;padding:15px 16px;display:flex;align-items:center;gap:14px">
+  ${num('0348',true,58)}
+  <div><div style="font:600 15px Inter">The next Silfra pin is unclaimed</div><div style="font:400 13px/1.4 Inter;color:rgba(255,255,255,.72);margin-top:2px">Needs a drysuit certification. Your local partner shop can do it before you go.</div></div></div>
+ <div class="a" style="left:14px;right:14px;bottom:30px;display:flex;align-items:center;gap:12px">
+  <div style="flex:1;padding-left:12px"><div style="font:400 12px Inter;color:rgba(255,255,255,.6)">5 nights · per person</div><div style="font:600 15px Inter;margin-top:2px">from A$4,890</div></div>
+  <div class="cta" style="flex:1.35">Choose dates</div></div>
+ ${home('#fff')}</div>`;
+
+/* 4 Ask EVER: voice, no orb */
+const wave=[4,7,12,18,26,34,22,30,40,28,18,32,44,30,20,26,36,24,14,20,12,8,5].map(h=>`<i style="width:4px;height:${h}px;border-radius:2px;background:#fff;opacity:.9"></i>`).join('');
+const s4=`<div class="scr" style="background:#05111b;color:#fff">
+ <div class="ph" style="bottom:auto;height:430px;background-image:url(${P}silfra-wide.jpg);filter:saturate(.9)"></div>
+ <div class="ph" style="background:linear-gradient(180deg,rgba(5,17,27,.55) 0%,rgba(5,17,27,.35) 25%,rgba(5,17,27,.92) 50%,#05111b 64%)"></div>
+ ${sb('#fff')}
+ <div class="a" style="top:66px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center">
+  <span class="glass" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center">${I.close}</span>
+  <span style="font:600 15px Inter">Ask EVER</span><span style="width:44px"></span></div>
+ <div class="a" style="top:150px;left:26px;right:26px">
+  <div class="k" style="color:rgba(255,255,255,.6)">You asked</div>
+  <div style="font:500 28px/1.18 'Inter Display',Inter;letter-spacing:-.02em;margin-top:8px">What do I need to pack for Silfra in March?</div></div>
+ <div class="a" style="top:390px;left:26px;right:26px;font:400 17px/1.55 Inter;color:rgba(255,255,255,.88)">
+  Expect 2 to 4°C water and air near freezing. Bring your thickest undersuit layers and a warm hat for between dives.<span style="color:rgba(255,255,255,.4)"> Your dive operator supplies the drysuit, hood and dry gloves, so you can leave</span></div>
+ <div class="a" style="top:560px;left:26px;right:26px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;display:flex;justify-content:space-between" class="k"><span class="k" style="color:rgba(255,255,255,.6)">Based on your Silfra trip, 14 March</span><span class="k" style="color:rgba(255,255,255,.6)">Sources</span></div>
+ <div class="a" style="left:0;right:0;bottom:150px;display:flex;justify-content:center;align-items:center;gap:4px;height:46px">${wave}</div>
+ <div class="a" style="left:0;right:0;bottom:118px;text-align:center" ><span class="k" style="color:rgba(255,255,255,.6)">Listening</span></div>
+ <div class="a" style="left:0;right:0;bottom:36px;display:flex;justify-content:center"><span style="width:68px;height:68px;border-radius:50%;background:var(--coral);color:var(--cink);display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(255,95,58,.6)"><span style="width:20px;height:20px;border-radius:5px;background:var(--cink)"></span></span></div>
+ ${home('#fff')}</div>`;
+
+/* 5 Live it: the trip */
+const s5=`<div class="scr" style="background:var(--mist);color:var(--ink)">
+ <div class="a" style="left:0;right:0;top:0;height:380px"><div class="ph" style="background-image:url(${P}silfra-wide.jpg)"></div><div class="ph" style="background:linear-gradient(180deg,rgba(5,17,27,.4) 0%,rgba(5,17,27,0) 26%,rgba(5,17,27,.45) 58%,rgba(5,17,27,.8))"></div></div>
+ ${sb('#fff')}
+ <div class="a" style="top:236px;left:24px;right:24px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end">
+  <div><div class="k" style="opacity:.85">Your next dive</div><div style="font:600 34px/1 'Inter Display',Inter;letter-spacing:-.03em;margin-top:6px">Silfra</div><div class="k" style="opacity:.85;margin-top:6px">14 to 18 March 2027</div></div>
+  <div style="text-align:right"><div style="font:600 64px/.85 'Inter Display',Inter;letter-spacing:-.05em">98</div><div class="k" style="opacity:.85;margin-top:6px">days to go</div></div></div>
+ <div class="a" style="top:364px;left:14px;right:14px;background:#fff;border-radius:28px;padding:18px 18px 8px;box-shadow:0 22px 44px -30px rgba(11,27,36,.45)">
+  <div style="font:600 15px Inter;margin-bottom:6px">Getting ready</div>
+  ${[['Drysuit course','Deep Blue Divers · 7 and 8 February',1],['Airport transfer','Keflavík pick-up, confirmed',1],['Meet your guide','Sam has guided Silfra 400+ times',0],['Dive briefing','Opens 14 days before you fly',0]].map((x,i)=>`<div style="display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid rgba(11,27,36,.07)">
+   <span style="width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;${x[2]?'background:#0b1b24;color:#fff':'border:1.5px solid rgba(11,27,36,.2)'}">${x[2]?I.check:''}</span>
+   <div style="flex:1"><div style="font:600 15px Inter">${x[0]}</div><div class="k" style="color:var(--mute);margin-top:1px">${x[1]}</div></div><span style="color:#b6c0c4">${I.chev}</span></div>`).join('')}
+ </div>
+ ${tabs(false,1)}${home('#0b1b24')}</div>`;
+
+/* 6 Love it: the memory */
+const s6=`<div class="scr" style="background:#05111b;color:#fff">
+ <div class="ph" style="bottom:auto;height:560px;background-image:url(${P}red-sea-anthias.jpg)"></div>
+ <div class="ph" style="background:linear-gradient(180deg,rgba(5,17,27,.4) 0%,rgba(5,17,27,0) 16%,rgba(5,17,27,0) 34%,rgba(5,17,27,.75) 50%,#05111b 70%)"></div>
+ ${sb('#fff')}
+ <div class="a" style="top:66px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center">
+  <span style="font:600 15px Inter">Love it</span>
+  <span class="glass" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center">${I.share}</span></div>
+ <div class="a" style="left:24px;right:24px;top:400px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+  <div><div class="k" style="color:rgba(255,255,255,.75)">Red Sea, Egypt · 14 October 2026</div><div style="font:600 42px/.95 'Inter Display',Inter;letter-spacing:-.04em;margin-top:8px">Ras<br>Mohammed</div></div>
+  ${num('1182',true,64)}</div>
+ <div class="a" style="left:24px;right:24px;top:540px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)">
+  ${[['28 m','depth'],['27°C','water'],['Sam','buddy']].map((x,i)=>`<div style="padding:12px 0 12px ${i?'14px':'0'};${i?'border-left:1px solid rgba(255,255,255,.14)':''}"><div style="font:600 18px Inter">${x[0]}</div><div class="k" style="color:rgba(255,255,255,.6)">${x[1]}</div></div>`).join('')}</div>
+ <div class="a" style="left:24px;right:24px;top:620px;font:400 15px/1.45 Inter;color:rgba(255,255,255,.85)">"A wall of anthias so thick we lost the reef behind it."</div>
+ <div class="a" style="left:24px;right:24px;top:682px;display:flex;justify-content:space-between;align-items:center"><span class="k" style="color:rgba(255,255,255,.6)">2 of 6 dives kept</span><span style="display:flex;gap:6px">${['red-sea-anthias.jpg','thumb-whale-shark.jpg'].map(x=>`<span style="width:30px;height:30px;border-radius:9px;background:url(${P}${x}) center/cover;border:1px solid rgba(255,255,255,.3)"></span>`).join('')}${[0,1,2,3].map(()=>`<span style="width:30px;height:30px;border-radius:9px;border:1px dashed rgba(255,255,255,.3)"></span>`).join('')}</span></div>
+ ${tabs(true,2)}${home('#fff')}</div>`;
+
+const F=[
+ [s1,'Discovering · first open','One real dive, one question. Awe before anything else.'],
+ [s2,'Discovering · your list','The surprise: most of your dream dives are possible now.'],
+ [s3,'Using · the dive page','The real place, the path to it, and the pin number waiting.'],
+ [s4,'Using · Ask EVER','Voice over the dive itself. A live waveform, an expert answer.'],
+ [s5,'Using · Live it','The trip comes alive: countdown, your course, your guide.'],
+ [s6,'Belonging · Love it','The dive kept forever: the photo, the number, the line you said.']];
+document.getElementById('g').innerHTML=F.map(f=>`<div><div class="dev"><i class="bs" style="left:-3px;top:150px;height:30px"></i><i class="bs" style="left:-3px;top:206px;height:58px"></i><i class="bs" style="left:-3px;top:276px;height:58px"></i><i class="bs" style="right:-3px;top:222px;height:92px"></i>${f[0]}</div><div class="cap"><b>${f[1]}</b><span>${f[2]}</span></div></div>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVER app first look</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product preview, calm and premium
+   IDEA a row of shipped app screens laid out like a design review on a deep ocean wall
+   PICTURE five phone screens: The List, a dive page, Live it, Love it, shop My divers
+   COLOUR deep ocean ground #062a3f, foam white screens, coral #ff6b4a for actions, sea teal support
+   TYPE Cormorant Garamond for the EVER wordmark, Inter for all app text
+   LAYOUT title across the top, phones in a wrapping grid; one column on a phone */
+:root{color-scheme:dark;--sea:#062a3f;--sea2:#0b3b55;--foam:#f6f8f9;--ink:#0b1f2a;--mute:#5b6b74;--line:#e2e8eb;--coral:#ff6b4a;--teal:#0f7f8c;--lock:#8a6a12}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--sea);color:#eaf3f6;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+.word{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(44px,6vw,64px);line-height:1;letter-spacing:-.01em;margin:0}
+.top p{margin:6px 0 0;color:#b8cdd6;max-width:52ch}
+.note{font-size:13px;color:#8fb0be}
+</style>
+<header class="band top">
+  <div>
+    <h1 class="word">EVER</h1>
+    <p>First look at the app. Three tabs for divers, Dive it, Live it and Love it, plus the partner view a dive shop sees.</p>
+  </div>
+  <div class="note">Working name EVER. Sample content: shop name, host, dates and figures are examples only.</div>
+</header>
+
+<style>
+.wall{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 28px;justify-items:center}
+.cell{width:100%;max-width:320px}
+.cap{margin:14px 4px 0;font-size:14px;color:#b8cdd6}
+.cap b{display:block;color:#fff;font-weight:600;font-size:15px}
+.phone{background:#0d0f10;border-radius:42px;padding:10px;box-shadow:0 0 0 1px #1d4a63}
+.screen{background:var(--foam);color:var(--ink);border-radius:33px;height:640px;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.sb{display:flex;justify-content:space-between;padding:12px 24px 4px;font-size:12px;font-weight:600}
+.body{flex:1;overflow:hidden;padding:4px 16px 0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:#fff;padding:10px 6px 22px;text-align:center;font-size:12px;color:var(--mute)}
+.tabs span.on{color:var(--ink);font-weight:600}
+.tabs span.on::after{content:"";display:block;width:18px;height:2px;background:var(--coral);margin:4px auto 0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 10px}
+.hd .wm{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;line-height:1}
+.hd small{color:var(--mute);font-size:12px}
+h2{font-size:20px;line-height:1.2;margin:0 0 2px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.pic{position:relative;border-radius:14px;overflow:hidden;background:var(--sea2)}
+.pic svg{display:block;width:100%;height:100%}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:12px;font:600 14px Inter,sans-serif;text-align:center;background:var(--coral);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ready{color:var(--teal);font-weight:600}
+.locked{color:var(--lock);font-weight:600}
+</style>
+
+<main class="band wall">
+
+<style>
+.dive{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dive .pic{height:84px}
+.dive b{display:block;font-size:15px}
+.dive span{display:block;color:var(--mute);font-size:12px}
+.dive em{display:block;font-style:normal;font-size:12px;margin-top:6px}
+</style>
+<div class="cell">
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><span>5G 100%</span></div>
+    <div class="body">
+      <div class="hd"><span class="wm">EVER</span><small>Advanced Open Water, 64 dives</small></div>
+      <h2>The List</h2>
+      <p class="sub">3 ready now and 3 to unlock</p>
+      <div id="list"></div>
+    </div>
+    <div class="tabs"><span class="on">Dive it</span><span>Live it</span><span>Love it</span></div>
+  </div></div>
+  <p class="cap"><b>Dive it: The List</b>Every signature dive, sorted by what the diver is ready for today.</p>
+</div>
+
+<style>
+.hero{height:200px;margin:0 -16px;border-radius:0}
+.facts{margin:12px 0;padding:0;list-style:none;font-size:13px}
+.facts li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.facts li span:last-child{text-align:right;font-weight:500}
+.gate{background:#fff7e6;border:1px solid #f1dca8;border-radius:12px;padding:12px;margin:10px 0}
+.gate p{margin:2px 0 10px;font-size:13px}
+</style>
+<div class="cell">
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><span>5G 100%</span></div>
+    <div class="body">
+      <div class="pic hero" data-scene="silfra"></div>
+      <h2 style="margin-top:14px">Silfra fissure</h2>
+      <p class="sub">Thingvellir, Iceland. Dive the gap between two continents.</p>
+      <ul class="facts">
+        <li><span>Water</span><span>2 to 4°C all year</span></li>
+        <li><span>Visibility</span><span>Often over 100 m</span></li>
+        <li><span>Entry</span><span>Shore, short walk in gear</span></li>
+        <li><span>Worth knowing</span><span>Cold hands, no marine life to speak of</span></li>
+      </ul>
+      <div class="gate">
+        <span class="locked">Not unlocked yet</span>
+        <p>Silfra needs a drysuit certification. Deep Blue Divers can get you there in a weekend.</p>
+        <button class="btn" type="button">Book the drysuit course</button>
+      </div>
+      <button class="btn ghost" type="button">Save to my list</button>
+    </div>
+  </div></div>
+  <p class="cap"><b>Dive it: a dive page</b>Honest conditions, and a locked dive sends the diver to their shop to get ready.</p>
+</div>
+
+<style>
+.count{display:flex;align-items:baseline;gap:8px;margin:4px 0 2px}
+.count strong{font-size:44px;line-height:1;letter-spacing:-.02em;font-weight:600}
+.trip{height:120px;margin:10px 0 12px}
+.sec{font-size:12px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.check{list-style:none;margin:0;padding:0}
+.check li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.box{width:18px;height:18px;border-radius:5px;border:1.5px solid #b9c6cc;flex:none;display:grid;place-items:center;color:#fff;font-size:12px}
+.box.done{background:var(--teal);border-color:var(--teal)}
+.host{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:600}
+.host small{display:block;color:var(--mute);font-size:12px}
+.msg{font-size:13px;font-weight:600;color:var(--coral)}
+</style>
+<div class="cell">
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><span>5G 100%</span></div>
+    <div class="body">
+      <div class="hd"><span class="wm">EVER</span><small>Your next dive</small></div>
+      <h2>Ras Mohammed</h2>
+      <div class="count"><strong>42</strong><span class="sub" style="margin:0">days to go</span></div>
+      <div class="pic trip" data-scene="ras"></div>
+      <div class="sec">Before you go</div>
+      <ul class="check">
+        <li><span class="box done">✓</span>Passport valid for 6 months</li>
+        <li><span class="box done">✓</span>Dive insurance confirmed</li>
+        <li><span class="box"></span>Read the drift diving briefing</li>
+        <li><span class="box"></span>Pack list, Red Sea in October</li>
+      </ul>
+      <div class="sec">Day 1</div>
+      <p style="margin:0;font-size:13px">Shark and Yolanda Reef, drift dive</p>
+      <div class="host"><span class="ava">M</span><span><b>Mia</b><small>Your EVER host</small></span><span class="msg">Message</span></div>
+    </div>
+    <div class="tabs"><span>Dive it</span><span class="on">Live it</span><span>Love it</span></div>
+  </div></div>
+  <p class="cap"><b>Live it</b>The build-up: countdown, checklist, briefings and the host, all in one place.</p>
+</div>
+
+<style>
+.pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin:10px 0 14px;text-align:center}
+.pin svg{width:72px;height:72px;display:block;margin:0 auto}
+.pin b{display:block;font-size:12px;margin-top:4px}
+.pin span{display:block;font-size:11px;color:var(--mute)}
+.feat{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.feat .pic{height:110px;border-radius:0}
+.feat div.t{padding:10px 12px}
+.feat small{color:var(--mute);font-size:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+</style>
+<div class="cell">
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><span>5G 100%</span></div>
+    <div class="body">
+      <div class="hd"><span class="wm">EVER</span><small>Live it, love it, dive it</small></div>
+      <h2>Your collection</h2>
+      <p class="sub">3 of 6 on your list</p>
+      <div class="pins" id="pins"></div>
+      <div class="feat">
+        <div class="pic" data-scene="silfra"></div>
+        <div class="t"><b>Silfra, No. 0347</b><br><small>14 March 2027, 18 m, 3°C, with Sam</small>
+          <div class="row2"><button class="btn" type="button">Share</button><button class="btn ghost" type="button">Relive</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="tabs"><span>Dive it</span><span>Live it</span><span class="on">Love it</span></div>
+  </div></div>
+  <p class="cap"><b>Love it</b>Numbered pins for every dive done, with empty spaces for the ones still to come.</p>
+</div>
+
+<style>
+.shoptabs{display:flex;gap:16px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);margin:0 -16px 12px;padding:0 16px}
+.shoptabs span{padding:8px 0}
+.shoptabs .on{color:var(--ink);font-weight:600;border-bottom:2px solid var(--coral)}
+.big{background:var(--sea);color:#fff;border-radius:14px;padding:14px}
+.big strong{display:block;font-size:34px;line-height:1;letter-spacing:-.02em}
+.big p{margin:6px 0 12px;font-size:14px;color:#cfe2ea}
+.dem{list-style:none;margin:10px 0 0;padding:0}
+.dem li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.dem li b{font-weight:600}
+.dem li span{color:var(--mute);font-size:12px;grid-column:1/-1}
+.dem li i{font-style:normal;font-weight:600;white-space:nowrap}
+.earn{display:flex;justify-content:space-between;margin-top:12px;font-size:13px}
+.earn b{white-space:nowrap}
+</style>
+<div class="cell">
+  <div class="phone"><div class="screen">
+    <div class="sb"><span>9:41</span><span>5G 100%</span></div>
+    <div class="body">
+      <div class="hd"><span class="wm">EVER</span><small>Partner</small></div>
+      <h2>Deep Blue Divers</h2>
+      <p class="sub">112 linked divers</p>
+      <div class="shoptabs"><span class="on">My divers</span><span>My groups</span><span>My earnings</span></div>
+      <div class="big">
+        <strong>14 divers</strong>
+        <p>want Ras Mohammed next year</p>
+        <button class="btn" type="button">Start a group</button>
+      </div>
+      <ul class="dem">
+        <li><b>Silfra</b><i>9 divers</i><span>6 need a drysuit course with you</span></li>
+        <li><b>Blue Hole, Belize</b><i>5 divers</i><span>All ready now</span></li>
+        <li><b>Saint Helena</b><i>4 divers</i><span>Whale shark season Jan to Mar</span></li>
+      </ul>
+      <div class="earn"><span>Earned this month</span><b>A$2,340</b></div>
+    </div>
+  </div></div>
+  <p class="cap"><b>Shop partner: My divers</b>The shop sees what its divers want and starts a group in one tap.</p>
+</div>
+
+</main>
+
+<style>
+.foot{max-width:1240px;margin:0 auto;padding-top:0;color:#8fb0be;font-size:13px}
+</style>
+<footer class="band foot">EVER (working name), concept design v1, December 2026. Live it, love it, dive it.</footer>
+
+<script>
+{
+const scenes={
+  silfra:'<rect width="400" height="240" fill="#7fd6e8"/><rect y="120" width="400" height="120" fill="#2a9bb6"/><path d="M0 0H120L150 240H0Z" fill="#23404c"/><path d="M400 0H280L255 240H400Z" fill="#1c3540"/><path d="M120 0L150 240H158L128 0Z" fill="#3e6674"/><path d="M280 0L255 240H248L272 0Z" fill="#33596a"/><path d="M180 0L160 240H230L215 0Z" fill="#ffffff" opacity=".18"/><ellipse cx="205" cy="150" rx="10" ry="22" fill="#10222a"/><circle cx="205" cy="124" r="7" fill="#10222a"/>',
+  ras:'<rect width="400" height="240" fill="#2bb3c4"/><rect y="110" width="400" height="130" fill="#13708a"/><ellipse cx="70" cy="240" rx="110" ry="60" fill="#e98a5f"/><ellipse cx="200" cy="250" rx="90" ry="55" fill="#d9617b"/><ellipse cx="340" cy="240" rx="110" ry="65" fill="#f0a45d"/><g fill="#ffd24a"><path d="M150 90q14-10 28 0q-14 10-28 0z"/><path d="M178 90l8-6v12z"/><path d="M240 70q14-10 28 0q-14 10-28 0z"/><path d="M268 70l8-6v12z"/><path d="M210 120q12-8 24 0q-12 8-24 0z"/><path d="M234 120l7-5v10z"/></g>',
+  bluehole:'<rect width="400" height="240" fill="#36c2c9"/><ellipse cx="200" cy="125" rx="150" ry="95" fill="#7fe0d9"/><ellipse cx="200" cy="125" rx="118" ry="74" fill="#0a3a6b"/><ellipse cx="200" cy="125" rx="80" ry="50" fill="#052346"/>',
+  sthelena:'<rect width="400" height="240" fill="#1f6f9a"/><rect y="150" width="400" height="90" fill="#155577"/><path d="M80 120q90-46 200-8q30 10 40 8l30-26-6 40 10 30-34-24q-20 6-50 10q-120 12-190-30z" fill="#294b5e"/><g fill="#e8f1f4"><circle cx="150" cy="112" r="3"/><circle cx="175" cy="104" r="3"/><circle cx="200" cy="112" r="3"/><circle cx="225" cy="104" r="3"/><circle cx="250" cy="114" r="3"/><circle cx="185" cy="124" r="3"/><circle cx="215" cy="126" r="3"/></g>',
+  tahiti:'<rect width="400" height="240" fill="#1a8ab5"/><rect y="170" width="400" height="70" fill="#d7c79c"/><g fill="#244b5f"><path d="M60 90q50-18 100 0l20-14-4 14 4 14-20-14q-50 18-100 0z"/><path d="M210 130q50-18 100 0l20-14-4 14 4 14-20-14q-50 18-100 0z"/><path d="M160 60q36-12 72 0l14-10-3 10 3 10-14-10q-36 12-72 0z"/></g>',
+  zanzibar:'<rect width="400" height="240" fill="#5fd0d2"/><rect y="160" width="400" height="80" fill="#e6d3a3"/><ellipse cx="200" cy="120" rx="56" ry="38" fill="#5b7a3e"/><path d="M150 110l-40-20 10 26zM250 110l40-20-10 26zM160 140l-30 20 30-4zM240 140l30 20-30-4z" fill="#4a6532"/><circle cx="262" cy="116" r="14" fill="#6f8f4c"/>'
+};
+const svg=k=>'<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+scenes[k]+'</svg>';
+
+const dives=[
+  {k:'ras',n:'Ras Mohammed',p:'Red Sea, Egypt',ok:true,t:'Ready for you'},
+  {k:'bluehole',n:'Blue Hole edge',p:'Lighthouse Reef, Belize',ok:true,t:'Ready for you'},
+  {k:'tahiti',n:'Tiputa Pass',p:'Rangiroa, Tahiti',ok:true,t:'Ready for you'},
+  {k:'silfra',n:'Silfra fissure',p:'Thingvellir, Iceland',ok:false,t:'Unlock with a drysuit course'},
+  {k:'sthelena',n:'Whale sharks',p:'Saint Helena',ok:false,t:'Unlock with 10 more logged dives'}
+];
+document.getElementById('list').innerHTML=dives.slice(0,4).map(d=>'<div class="dive"><div class="pic">'+svg(d.k)+'</div><div><b>'+d.n+'</b><span>'+d.p+'</span><em class="'+(d.ok?'ready':'locked')+'">'+d.t+'</em></div></div>').join('');
+
+const pinCol={silfra:'#2a9bb6',ras:'#e98a5f',zanzibar:'#5b7a3e',bluehole:'#0a3a6b',sthelena:'#294b5e',tahiti:'#1a8ab5'};
+const pins=[
+  {k:'silfra',n:'Silfra',no:'No. 0347',got:true},
+  {k:'ras',n:'Ras Mohammed',no:'No. 1182',got:true},
+  {k:'zanzibar',n:'Zanzibar',no:'No. 0091',got:true},
+  {k:'bluehole',n:'Blue Hole',no:'To come',got:false},
+  {k:'sthelena',n:'Saint Helena',no:'To come',got:false},
+  {k:'tahiti',n:'Rangiroa',no:'To come',got:false}
+];
+const pin=p=>p.got
+  ?'<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#c9a94e"/><circle cx="36" cy="36" r="29" fill="'+pinCol[p.k]+'"/><circle cx="36" cy="36" r="29" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/><path d="M18 42q9-8 18 0t18 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M22 32q7-6 14 0t14 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg>'
+  :'<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="none" stroke="#b9c6cc" stroke-width="1.5" stroke-dasharray="4 4"/></svg>';
+document.getElementById('pins').innerHTML=pins.map(p=>'<div class="pin">'+pin(p)+'<b>'+p.n+'</b><span>'+p.no+'</span></div>').join('');
+
+document.querySelectorAll('[data-scene]').forEach(el=>{el.innerHTML=svg(el.dataset.scene)});
+}
+</script>
+</body>
+</html>

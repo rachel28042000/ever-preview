@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EVER v8 home A and B</title>
+<style>
+@font-face{font-family:Geist;src:url(../../fonts/Geist-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Geist;src:url(../../fonts/Geist-Medium.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Geist;src:url(../../fonts/Geist-SemiBold.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Instrument Serif';src:url(../../fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-style:normal}
+@font-face{font-family:'Instrument Serif';src:url(../../fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic}
+:root{--coral:#ff5f3a;--cink:#1f0904;--ink:#101315;--mute:#6f767a;--sand:#f4f1ec;--navy:#0b2236}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1300px;background:#e6e7e5;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:80px 110px 70px;color:var(--ink)}
+h1{font:600 30px/1.1 Geist;letter-spacing:-.02em}
+.lead{font:400 16px/1.5 Geist;color:#5d6468;margin-top:8px}
+.row{display:flex;justify-content:space-between;margin-top:56px}
+.dev{position:relative;width:392px;height:850px;border-radius:66px;padding:11px;background:linear-gradient(145deg,#5b5d61 0%,#2c2d30 18%,#1b1c1e 50%,#2e2f33 82%,#606266 100%);box-shadow:0 70px 110px -44px rgba(5,17,27,.55),0 2px 3px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.18)}
+.dev:before{content:'';position:absolute;inset:4px;border-radius:62px;background:#050505}
+.bs{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#2a2b2e,#57595d)}
+.scr{position:relative;z-index:1;width:100%;height:100%;border-radius:56px;overflow:hidden}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:30}
+.sb{position:absolute;top:0;left:0;right:0;height:58px;display:flex;justify-content:space-between;align-items:center;padding:6px 36px 0 42px;z-index:29}
+.homei{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#101315;z-index:30}
+.a{position:absolute}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cap{margin-top:26px;width:392px}
+.cap b{display:block;font:600 18px Geist}
+.cap span{display:block;font:400 14px/1.5 Geist;color:#5d6468;margin-top:4px}
+.foot{font:400 14px Geist;color:#6f767a;margin-top:56px}
+</style>
+</head>
+<body>
+<h1>EVER · Home, two directions</h1>
+<p class="lead">The same moment in two looks: Rachel is 98 days from Silfra. Sample content.</p>
+<div class="row" id="r"></div>
+<div class="foot">EVER (working name) · Concept design v8 · Fonts: Instrument Serif and Geist (SIL Open Font License) · Photography from Unsplash (credits in design/photos/CREDITS.md)</div>
+<script>
+{
+const P='../../img/';
+const sb=c=>`<div class="island"></div><div class="sb" style="color:${c}"><span style="font:600 16px Geist">9:41</span><span style="display:flex;align-items:center;gap:6px">
+<svg width="18" height="12" viewBox="0 0 18 12" fill="${c}"><rect y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" width="3" height="12" rx=".8"/></svg>
+<svg width="16" height="12" viewBox="0 0 16 12" fill="${c}"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.2C13.3 1.7 10.8.7 8 .7S2.7 1.7.8 3.6L2 4.8c1.6-1.5 3.7-2.4 6-2.4zm0 3.3c1.4 0 2.6.5 3.6 1.4L12.8 6C11.5 4.8 9.8 4 8 4s-3.5.8-4.8 2l1.2 1.1c1-.9 2.2-1.4 3.6-1.4zM8 9l-2 2 2 1 2-1z"/></svg>
+<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="${c}" stroke-opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="${c}"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="${c}" fill-opacity=".45"/></svg></span></div>`;
+const I={
+ bell:'<svg class="i" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg>',
+ arrow:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ ne:'<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M7 17L17 7M8 7h9v9"/></svg>',
+ chev:'<svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M9 5l7 7-7 7"/></svg>',
+ check:'<svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px;stroke-width:2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ mic:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg>',
+ home:'<svg class="i" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg>',
+ plane:'<svg class="i" viewBox="0 0 24 24"><path d="M21 15.5l-8-5V4.5a1.5 1.5 0 00-3 0v6l-8 5V17l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4.5l8 2.5z"/></svg>',
+ stack:'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M7 4h10"/></svg>',
+ you:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.8 4.3-5.6 7.5-5.6s6.1 1.8 7.5 5.6"/></svg>'
+};
+const frame=s=>`<div class="dev"><i class="bs" style="left:-3px;top:150px;height:30px"></i><i class="bs" style="left:-3px;top:206px;height:58px"></i><i class="bs" style="left:-3px;top:276px;height:58px"></i><i class="bs" style="right:-3px;top:222px;height:92px"></i>${s}</div>`;
+
+/* A: Editorial */
+const A=`<div class="scr" style="background:var(--sand)">${sb('#101315')}
+ <div class="a" style="top:64px;left:24px;right:20px;display:flex;justify-content:space-between;align-items:center">
+  <span style="font:600 13px Geist;letter-spacing:.38em">EVER</span>
+  <span style="display:flex;gap:14px;align-items:center;color:#101315">${I.bell}<span style="width:36px;height:36px;border-radius:50%;background:linear-gradient(#2558D933,#2558D933) center/cover"></span></span></div>
+ <div class="a serif" style="top:118px;left:24px;right:24px;font-size:44px;line-height:1;letter-spacing:-.01em">Where to next,<br><i>Rachel?</i></div>
+ <div class="a" style="top:236px;left:16px;right:16px">
+  <div style="height:176px;border-radius:6px;background:url(${P}silfra-wide.jpg) center/cover"></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding:0 6px">
+   <div><div style="font:500 12px Geist;color:var(--mute);letter-spacing:.02em">Your next dive · 14 to 18 March</div><div class="serif" style="font-size:34px;line-height:1;margin-top:6px">Silfra</div><div style="font:400 13px Geist;color:var(--mute);margin-top:6px">2 to 4°C · 100 m+ visibility · 18 m max</div></div>
+   <div style="text-align:right"><div class="serif" style="font-size:52px;line-height:.9">98</div><div style="font:500 12px Geist;color:var(--mute);margin-top:4px">days</div></div></div></div>
+ <div class="a" style="top:528px;left:22px;right:22px;border-top:1px solid rgba(16,19,21,.15);padding-top:12px">
+  <div style="display:flex;justify-content:space-between;font:500 12px Geist;color:var(--mute)"><span>Getting ready</span><span>2 of 4 done</span></div>
+  ${[['Meet your host','Sam has guided Silfra 400+ times']].map(x=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(16,19,21,.08)"><div><div style="font:500 15px Geist">${x[0]}</div><div style="font:400 13px Geist;color:var(--mute);margin-top:2px">${x[1]}</div></div><span style="color:#9aa0a3">${I.chev}</span></div>`).join('')}</div>
+ <div class="a" style="left:16px;right:16px;bottom:118px;height:54px;border-radius:27px;background:var(--coral);color:var(--cink);display:flex;align-items:center;justify-content:center;gap:10px;font:600 15px Geist">${I.mic}Ask EVER about Silfra</div>
+ <div class="a" style="left:0;right:0;bottom:0;height:96px;padding:14px 30px 0;display:flex;justify-content:space-between;border-top:1px solid rgba(16,19,21,.08);background:var(--sand)">
+  ${[['home','Home',1],['plane','Trips'],['stack','Collection'],['you','You']].map(x=>`<div style="display:flex;flex-direction:column;align-items:center;gap:4px;font:500 11px Geist;color:${x[2]?'#101315':'#a2a7aa'}">${I[x[0]]}${x[1]}</div>`).join('')}</div>
+ <div class="homei"></div></div>`;
+
+/* B: Bold blocks */
+const months=[1,3,2,4,6,3,2,5,7,4,6,3];
+const B=`<div class="scr" style="background:#f2f3f1">${sb('#101315')}
+ <div class="a" style="top:64px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center">
+  <span style="font:600 13px Geist;letter-spacing:.38em">EVER</span><span style="width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#101315;box-shadow:0 1px 2px rgba(0,0,0,.06)">${I.bell}</span></div>
+ <div class="a" style="top:118px;left:22px;right:22px">
+  <div style="font:600 36px/1.05 Geist;letter-spacing:-.035em;display:flex;align-items:center;gap:8px">Hi <span style="width:44px;height:44px;border-radius:50%;background:linear-gradient(#2558D933,#2558D933) center/cover;display:inline-block"></span> Rachel</div>
+  <div style="font:500 24px/1.2 Geist;letter-spacing:-.02em;color:#8a9093;margin-top:6px">Silfra is <span style="color:#101315">98 days</span> away.</div></div>
+ <div class="a" style="top:224px;left:12px;right:12px;border-radius:30px;background:var(--coral);color:var(--cink);padding:18px 18px 16px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font:500 13px Geist;opacity:.8">Getting ready for Silfra</div><div style="font:600 44px/1 Geist;letter-spacing:-.04em;margin-top:6px">2<span style="font-size:22px;opacity:.6">/4</span></div></div>
+   <span style="width:44px;height:44px;border-radius:50%;background:var(--cink);color:#fff;display:grid;place-items:center">${I.arrow}</span></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:14px">${[1,1,0,0].map(x=>`<i style="height:6px;border-radius:3px;background:${x?'var(--cink)':'rgba(31,9,4,.2)'}"></i>`).join('')}</div>
+  <div style="font:500 14px Geist;margin-top:12px">Next: meet your host, Sam</div></div>
+ <div class="a" style="top:408px;left:12px;right:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+  <div style="border-radius:26px;background:var(--navy);color:#fff;padding:16px;height:208px;display:flex;flex-direction:column;justify-content:space-between">
+   <div><div style="font:500 12px Geist;color:#93a3ad">Dive log, 2026</div><div style="font:600 34px/1 Geist;letter-spacing:-.03em;margin-top:6px">46</div></div>
+   <div style="display:flex;gap:4px;align-items:flex-end;height:70px">${months.map((m,i)=>`<i style="flex:1;height:${m*10}px;border-radius:3px;background:${i===8?'#fff':'rgba(255,255,255,.22)'}"></i>`).join('')}</div></div>
+  <div style="border-radius:26px;overflow:hidden;position:relative;height:208px;background:url(${P}red-sea-anthias.jpg) center/cover">
+   <div class="a" style="left:10px;right:10px;bottom:10px;border-radius:18px;background:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center"><div><div style="font:600 14px Geist">Ras Mohammed</div><div style="font:400 12px Geist;color:var(--mute)">Pin No. 1182</div></div><span style="color:#101315">${I.ne}</span></div></div></div>
+ <div class="a" style="top:626px;left:12px;right:12px;border-radius:22px;background:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px">
+  <span style="width:44px;height:44px;border-radius:14px;background:url(${P}thumb-blue-hole.jpg) center/cover;flex:none"></span>
+  <div style="flex:1"><div style="font:600 14px Geist">Blue Hole, Belize</div><div style="font:400 12px Geist;color:var(--mute)">On your list · ready now</div></div><span style="color:#9aa0a3">${I.chev}</span></div>
+ <div class="a" style="left:50%;transform:translateX(-50%);bottom:24px;height:62px;border-radius:31px;background:#101315;display:flex;align-items:center;gap:6px;padding:0 7px">
+  ${[['home',1],['plane'],['mic'],['stack'],['you']].map(x=>`<span style="width:48px;height:48px;border-radius:50%;display:grid;place-items:center;${x[1]?'background:#fff;color:#101315':'color:rgba(255,255,255,.6)'}">${I[x[0]]}</span>`).join('')}</div>
+ <div class="homei" style="bottom:6px"></div></div>`;
+
+document.getElementById('r').innerHTML=
+ `<div>${frame(A)}<div class="cap"><b>A. Editorial</b><span>Like a luxury travel magazine. Serif headlines, framed photos with no fades, logbook details, one coral action.</span></div></div>`+
+ `<div>${frame(B)}<div class="cap"><b>B. Bold blocks</b><span>From your reference: a personal greeting with your photo, big numbers in solid blocks, one coral block for what matters now.</span></div></div>`;
+}
+</script>
+</body>
+</html>

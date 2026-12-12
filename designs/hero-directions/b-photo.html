@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVER · Photo first</title>
+<link rel="stylesheet" href="css/hero.css">
+</head>
+<body data-mode="photo" class="photo">
+<div class="demo"><strong>Homepage hero</strong><a href="a-map.html">A. The map under water</a><a href="b-photo.html" class="on">B. Photo first</a><a href="c-descent.html">C. The descent</a><a href="index.html">All three</a><span>Mock-up. Sample dives, prices and bookings</span></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="nav"><a class="wm" href="index.html">EVER</a><ul><li><a href="#">The dives</a></li><li><a href="#">How it works</a></li><li><a href="#">Ways to go</a></li><li><a href="#">Dive shops</a></li></ul><div class="acts"><a class="btn line" href="#">Sign in</a><a class="btn" href="#">Find your dive</a></div></header>
+<main class="hero"><p class="kick">Dive travel, without the hard part</p><h1>Pick the dive. <em>We'll handle the rest.</em></h1></main>
+<div id="now"></div>
+<div class="mini"><canvas id="mini"></canvas><p id="miniL"></p></div>
+<nav id="tabs" aria-label="Dives"><button><i>01</i><span>Silfra</span></button><button><i>02</i><span>Ras Mohammed</span></button><button><i>03</i><span>The Blue Hole</span></button><button><i>04</i><span>Saint Helena</span></button><button><i>05</i><span>Blue Corner</span></button></nav>
+<div id="card" role="status"></div>
+<div id="toast" aria-live="polite"></div>
+<section id="dive" aria-label="Dive"><div class="ph"></div><button class="close">Close</button><div class="info"></div><p class="note">At launch this is the dive's own film, playing full screen</p></section>
+<script src="../../js/land.js"></script>
+<script src="../../js/data.js"></script>
+<script src="js/hero.bundle.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EVER hi-fi v2</title>
+<style>
+:root{--deep:#04121c;--ink:#0b1b24;--mute:#6b7d86;--aqua:#3ef2d6;--aqua2:#16c6e8;--sand:#f4f1ec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:2160px;background:#dfe5e8;font-family:Inter,"Inter Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:70px 70px 60px}
+.board{display:flex;gap:44px;align-items:flex-start}
+.dev{width:372px;height:806px;border-radius:62px;background:#111;padding:10px;box-shadow:0 40px 80px -30px rgba(4,18,28,.45),inset 0 0 0 2px #2a2a2a;position:relative;flex:none}
+.scr{width:100%;height:100%;border-radius:52px;overflow:hidden;position:relative}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#000;z-index:20}
+.sb{position:absolute;top:0;left:0;right:0;height:56px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 40px;font:600 15px Inter;z-index:19}
+.sb .ic{display:flex;gap:6px;align-items:center}
+.bar{display:inline-block;width:3px;border-radius:1px;background:currentColor;margin-right:1px}
+.batt{width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative;opacity:.9}
+.batt:after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1.5px}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;z-index:20}
+.wm{font:600 13px Inter;letter-spacing:.34em}
+.serif{font-family:"Cormorant Garamond","Playfair Display",Georgia,serif}
+.glass{background:rgba(255,255,255,.14);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.glassd{background:rgba(10,24,32,.42);backdrop-filter:blur(24px) saturate(1.3);border:1px solid rgba(255,255,255,.16)}
+.cap{margin-top:22px;text-align:center;font:500 17px Inter;color:#34454d}
+.cap small{display:block;font:400 14px Inter;color:#6b7d86;margin-top:3px}
+.tab{position:absolute;left:22px;right:22px;bottom:26px;height:66px;border-radius:33px;display:flex;justify-content:space-around;align-items:center;z-index:15}
+.ti{display:flex;flex-direction:column;align-items:center;gap:3px;font:500 11px Inter}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:28px;font:600 16px Inter}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="soft"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0"/></filter>
+ </defs>
+</svg>
+
+<div class="board">
+
+<!-- 1 Welcome -->
+<div>
+<div class="dev"><div class="scr" style="background:#030b10">
+ <div class="island"></div>
+ <div class="sb" style="color:#fff"><span>9:41</span><span class="ic"><span><i class="bar" style="height:5px"></i><i class="bar" style="height:7px"></i><i class="bar" style="height:9px"></i><i class="bar" style="height:11px"></i></span><span class="batt"></span></span></div>
+ <div class="ph" style="background-image:url(../../img/welcome-freediver.jpg)"></div>
+ <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,11,16,.35) 0%,rgba(3,11,16,0) 22%,rgba(3,11,16,0) 48%,rgba(3,14,20,.82) 74%,#030b10 100%)"></div>
+ <div style="position:absolute;top:84px;left:0;right:0;text-align:center;color:#fff" class="wm">EVER</div>
+ <div style="position:absolute;left:30px;right:30px;bottom:132px;color:#fff">
+  <div style="font:500 34px/1.08 'Inter Display',Inter;letter-spacing:-.02em">Every diver<br>has a list.</div>
+  <div style="font:400 16px/1.45 Inter;color:#a9c4cd;margin-top:12px">Silfra. Ras Mohammed. The Blue Hole. Let's start yours.</div>
+ </div>
+ <div style="position:absolute;left:30px;right:30px;bottom:52px;height:60px;border-radius:30px;border:1px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 26px;color:#fff;font:500 16px Inter">Let's start<span style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+ <div class="home" style="background:#fff"></div>
+</div></div>
+<div class="cap">Welcome<small>One full-bleed photograph, light from the surface</small></div>
+</div>
+
+<!-- 2 Home light bento -->
+<div>
+<div class="dev"><div class="scr" style="background:#f3f6f7">
+ <div class="island"></div>
+ <div class="sb" style="color:#0b1b24"><span>9:41</span><span class="ic"><span><i class="bar" style="height:5px"></i><i class="bar" style="height:7px"></i><i class="bar" style="height:9px"></i><i class="bar" style="height:11px"></i></span><span class="batt"></span></span></div>
+ <div style="position:absolute;top:66px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center">
+  <span class="wm" style="color:#0b1b24">EVER</span>
+  <span style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f6c7a8,#c98a6e);display:grid;place-items:center;color:#fff;font:600 15px Inter">R</span>
+ </div>
+ <div style="position:absolute;top:124px;left:22px;right:22px">
+  <div style="font:400 30px/1.12 'Inter Display',Inter;letter-spacing:-.02em;color:#97a6ad">Hi Rachel,</div>
+  <div style="font:500 30px/1.12 'Inter Display',Inter;letter-spacing:-.02em;color:#0b1b24">where to next?</div>
+ </div>
+ <!-- next trip card -->
+ <div style="position:absolute;top:222px;left:16px;right:16px;height:206px;border-radius:30px;overflow:hidden">
+  <div class="ph" style="background-image:url(../../img/red-sea-anthias.jpg)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,28,0) 45%,rgba(4,18,28,.35) 100%)"></div>
+  <div class="glass" style="position:absolute;left:12px;right:12px;bottom:12px;border-radius:22px;padding:14px 16px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end">
+   <div><div style="font:500 12px Inter;opacity:.85">Your next dive</div><div style="font:600 20px Inter;margin-top:2px">Ras Mohammed</div><div style="font:400 13px Inter;opacity:.85">Red Sea, October</div></div>
+   <div style="text-align:right"><div style="font:500 40px/1 'Inter Display',Inter;letter-spacing:-.03em">42</div><div style="font:400 12px Inter;opacity:.85">days to go</div></div>
+  </div>
+ </div>
+ <!-- bento row -->
+ <div style="position:absolute;top:442px;left:16px;right:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div style="background:#fff;border-radius:26px;padding:16px;height:150px;position:relative">
+   <div style="font:500 13px Inter;color:#6b7d86">Your list</div>
+   <div style="font:500 36px/1.1 'Inter Display',Inter;color:#0b1b24;margin-top:6px">4<span style="font-size:18px;color:#97a6ad">/6</span></div>
+   <div style="font:400 12px Inter;color:#6b7d86">ready for you</div>
+   <svg width="58" height="58" viewBox="0 0 58 58" style="position:absolute;right:14px;bottom:14px"><circle cx="29" cy="29" r="23" fill="none" stroke="#e6eef0" stroke-width="7"/><circle cx="29" cy="29" r="23" fill="none" stroke="#14c3b0" stroke-width="7" stroke-linecap="round" stroke-dasharray="96 145" transform="rotate(-90 29 29)"/></svg>
+  </div>
+  <div style="border-radius:26px;padding:16px;height:150px;position:relative;overflow:hidden;background:linear-gradient(160deg,#0c2a3a,#06141d)">
+   <svg width="160" height="150" style="position:absolute;inset:0"><g filter="url(#soft)"><circle cx="120" cy="30" r="40" fill="#3ef2d6" opacity=".6"/></g></svg>
+   <div style="position:relative;font:500 13px Inter;color:#9fc2cc">Pins collected</div>
+   <div style="position:relative;font:500 36px/1.1 'Inter Display',Inter;color:#fff;margin-top:6px">3</div>
+   <div style="position:relative;font:400 12px Inter;color:#9fc2cc">Latest: Silfra</div>
+  </div>
+ </div>
+ <div style="position:absolute;top:606px;left:16px;right:16px;background:#fff;border-radius:22px;padding:12px 14px;display:flex;align-items:center;gap:12px">
+  <div style="width:46px;height:46px;border-radius:14px;flex:none;background:url(../../img/thumb-silfra.jpg) center/cover"></div>
+  <div style="flex:1"><div style="font:600 15px Inter;color:#0b1b24">Silfra</div><div style="font:400 13px Inter;color:#6b7d86">Unlock with a drysuit course</div></div>
+  <svg class="i" viewBox="0 0 24 24" style="color:#97a6ad"><path d="M9 6l6 6-6 6"/></svg>
+ </div>
+ <div class="tab glass" style="background:rgba(255,255,255,.72);border-color:rgba(11,27,36,.06);box-shadow:0 14px 30px -12px rgba(11,27,36,.25)">
+  <div class="ti" style="color:#0b1b24"><svg class="i" viewBox="0 0 24 24"><path d="M3 12c2.5-3 5.5-3 8 0s5.5 3 8 0M3 17c2.5-3 5.5-3 8 0s5.5 3 8 0M3 7c2.5-3 5.5-3 8 0s5.5 3 8 0"/></svg>Dive it</div>
+  <div class="ti" style="color:#97a6ad"><svg class="i" viewBox="0 0 24 24"><path d="M2 16l20-8-6 12-3-5-5-1z"/></svg>Live it</div>
+  <div class="ti" style="color:#97a6ad"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"/></svg>Love it</div>
+ </div>
+ <div class="home" style="background:#0b1b24"></div>
+</div></div>
+<div class="cap">Home<small>Light bento layout, glass over a real Red Sea reef</small></div>
+</div>
+
+<!-- 3 Dive detail -->
+<div>
+<div class="dev"><div class="scr" style="background:#041a29">
+ <div class="island"></div>
+ <div class="ph" style="bottom:auto;height:520px;background-image:url(../../img/silfra-hero.jpg)"></div>
+ <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,29,51,.3) 0%,rgba(3,29,51,0) 16%,rgba(3,29,51,0) 44%,#06263a 68%,#041a29 100%)"></div>
+ <div class="sb" style="color:#fff"><span>9:41</span><span class="ic"><span><i class="bar" style="height:5px"></i><i class="bar" style="height:7px"></i><i class="bar" style="height:9px"></i><i class="bar" style="height:11px"></i></span><span class="batt"></span></span></div>
+ <div style="position:absolute;top:66px;left:20px;right:20px;display:flex;justify-content:space-between">
+  <span class="glass" style="width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+  <span class="glass" style="width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span>
+ </div>
+ <div class="glassd" style="position:absolute;left:12px;right:12px;bottom:14px;border-radius:34px;padding:22px 20px 18px;color:#fff">
+  <div style="font:500 13px Inter;color:#9fd8e4">Thingvellir, Iceland</div>
+  <div style="font:500 34px/1.05 'Inter Display',Inter;letter-spacing:-.02em;margin-top:4px">Silfra</div>
+  <div style="font:400 14px/1.45 Inter;color:#cfe3e9;margin-top:6px">Glacial water so clear it feels like flying, in the crack between two continents.</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)">
+   <div style="padding:12px 0"><div style="font:400 12px Inter;color:#9fbac3">Water</div><div style="font:600 17px Inter">2 to 4°C</div></div>
+   <div style="padding:12px 0 12px 14px;border-left:1px solid rgba(255,255,255,.14)"><div style="font:400 12px Inter;color:#9fbac3">Visibility</div><div style="font:600 17px Inter">100 m+</div></div>
+   <div style="padding:12px 0 12px 14px;border-left:1px solid rgba(255,255,255,.14)"><div style="font:400 12px Inter;color:#9fbac3">Depth</div><div style="font:600 17px Inter">18 m</div></div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center;font:400 13px Inter;color:#cfe3e9;margin-bottom:14px"><svg class="i" viewBox="0 0 24 24" style="color:#3ef2d6;width:18px;height:18px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Unlocks with a drysuit certification</div>
+  <div class="btn" style="background:#fff;color:#04121c">Get ready for Silfra</div>
+ </div>
+ <div class="home" style="background:#fff"></div>
+</div></div>
+<div class="cap">Dive page<small>The real place first, frosted glass panel over it</small></div>
+</div>
+
+<!-- 4 Collection dark glass pins -->
+<div>
+<div class="dev"><div class="scr" style="background:#050d12">
+ <div class="island"></div>
+ <svg width="352" height="786" style="position:absolute;inset:0"><g filter="url(#soft)"><circle cx="60" cy="120" r="90" fill="#0e5d8a" opacity=".6"/><circle cx="300" cy="420" r="110" fill="#127a74" opacity=".45"/></g><rect width="352" height="786" filter="url(#grain)"/></svg>
+ <div class="sb" style="color:#fff"><span>9:41</span><span class="ic"><span><i class="bar" style="height:5px"></i><i class="bar" style="height:7px"></i><i class="bar" style="height:9px"></i><i class="bar" style="height:11px"></i></span><span class="batt"></span></span></div>
+ <div style="position:absolute;top:70px;left:24px;right:24px;color:#fff">
+  <div style="font:500 13px Inter;color:#8fb3bd">Love it</div>
+  <div style="font:500 30px/1.1 'Inter Display',Inter;letter-spacing:-.02em;margin-top:4px">Your collection</div>
+  <div style="font:400 14px Inter;color:#8fb3bd;margin-top:4px">3 of 6 on your list</div>
+ </div>
+ <div id="pins" style="position:absolute;top:172px;left:18px;right:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;text-align:center;color:#fff"></div>
+ <div class="glass" style="position:absolute;left:14px;right:14px;bottom:108px;border-radius:26px;padding:8px 8px 14px;color:#fff;background:rgba(255,255,255,.08)">
+  <div style="height:92px;border-radius:19px;background:url(../../img/silfra-wide.jpg) center/cover;margin-bottom:12px"></div>
+  <div style="padding:0 8px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:600 17px Inter">Silfra</span><span style="font:500 13px Inter;color:#3ef2d6">No. 0347</span></div>
+  <div style="font:400 13px Inter;color:#a9c4cd;margin:2px 0 12px">14 March 2027 · 18 m · 3°C · with Sam</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn" style="height:46px;background:#3ef2d6;color:#04302b;font-size:15px">Share</div><div class="btn" style="height:46px;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:15px">Relive</div></div>
+  </div>
+ </div>
+ <div class="tab glassd" style="color:#fff">
+  <div class="ti" style="color:#6f8c95"><svg class="i" viewBox="0 0 24 24"><path d="M3 12c2.5-3 5.5-3 8 0s5.5 3 8 0M3 17c2.5-3 5.5-3 8 0s5.5 3 8 0M3 7c2.5-3 5.5-3 8 0s5.5 3 8 0"/></svg>Dive it</div>
+  <div class="ti" style="color:#6f8c95"><svg class="i" viewBox="0 0 24 24"><path d="M2 16l20-8-6 12-3-5-5-1z"/></svg>Live it</div>
+  <div class="ti" style="color:#3ef2d6"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"/></svg>Love it</div>
+ </div>
+ <div class="home" style="background:#fff"></div>
+</div></div>
+<div class="cap">Collection<small>Glass pins, and the diver's own best shot to share</small></div>
+</div>
+
+<!-- 5 Shop partner light -->
+<div>
+<div class="dev"><div class="scr" style="background:#f3f6f7">
+ <div class="island"></div>
+ <div class="sb" style="color:#0b1b24"><span>9:41</span><span class="ic"><span><i class="bar" style="height:5px"></i><i class="bar" style="height:7px"></i><i class="bar" style="height:9px"></i><i class="bar" style="height:11px"></i></span><span class="batt"></span></span></div>
+ <div style="position:absolute;top:70px;left:22px;right:22px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="wm" style="color:#0b1b24">EVER <span style="letter-spacing:.1em;color:#97a6ad;font-weight:500">PARTNER</span></span></div>
+  <div style="font:500 28px/1.12 'Inter Display',Inter;letter-spacing:-.02em;color:#0b1b24;margin-top:18px">Deep Blue Divers</div>
+  <div style="font:400 14px Inter;color:#6b7d86;margin-top:2px">112 linked divers</div>
+ </div>
+ <div style="position:absolute;top:186px;left:16px;right:16px;height:196px;border-radius:30px;overflow:hidden;background:#0a2a3d">
+  <div class="ph" style="background-image:url(../../img/divers-group.jpg)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,34,.55) 0%,rgba(6,22,34,.2) 45%,rgba(6,22,34,.55) 100%)"></div>
+  <div style="position:absolute;left:20px;top:18px;right:20px;color:#fff">
+   <div style="font:500 13px Inter;color:#9fd8e4">Demand from your divers</div>
+   <div style="font:500 44px/1.05 'Inter Display',Inter;letter-spacing:-.03em;margin-top:6px">14</div>
+   <div style="font:400 14px Inter;color:#cfe3e9">want Ras Mohammed next year</div>
+  </div>
+  <div class="btn" style="position:absolute;left:14px;right:14px;bottom:14px;height:48px;background:#3ef2d6;color:#04302b;font-size:15px">Start a group</div>
+ </div>
+ <div style="position:absolute;top:396px;left:16px;right:16px;background:#fff;border-radius:26px;padding:6px 16px">
+  <div id="dem"></div>
+ </div>
+ <div style="position:absolute;top:640px;left:16px;right:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div style="background:#fff;border-radius:22px;padding:14px"><div style="font:400 12px Inter;color:#6b7d86">Earned this month</div><div style="font:600 22px Inter;color:#0b1b24;margin-top:2px">A$2,340</div></div>
+  <div style="background:#fff;border-radius:22px;padding:14px"><div style="font:400 12px Inter;color:#6b7d86">Course referrals</div><div style="font:600 22px Inter;color:#0b1b24;margin-top:2px">6 divers</div></div>
+ </div>
+ <div class="home" style="background:#0b1b24"></div>
+</div></div>
+<div class="cap">Dive shop partner<small>Clean bento dashboard, one clear action</small></div>
+</div>
+
+</div>
+<div style="margin-top:34px;font:400 15px Inter;color:#6b7d86">EVER (working name) · Concept design v2 · Sample content. Photography from Unsplash, used under the Unsplash License (credits in design/photos/CREDITS.md).</div>
+
+<script>
+const pins=[['Silfra','No. 0347',['#9ff3ff','#1aa6d6','#04304a'],1],['Ras Mohammed','No. 1182',['#ffd2b8','#ea7a5a','#5a1e1a'],1],['Zanzibar','No. 0091',['#d8ffb0','#4fb88a','#0e3b2c'],1],['Blue Hole','To come',0,0],['Saint Helena','To come',0,0],['Rangiroa','To come',0,0]];
+document.getElementById('pins').innerHTML=pins.map((p,i)=>{
+ const g=p[3]?`<svg width="66" height="66" viewBox="0 0 88 88"><defs><radialGradient id="pg${i}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${p[2][0]}"/><stop offset=".55" stop-color="${p[2][1]}"/><stop offset="1" stop-color="${p[2][2]}"/></radialGradient></defs><circle cx="44" cy="46" r="38" fill="#000" opacity=".35"/><circle cx="44" cy="42" r="38" fill="url(#pg${i})"/><circle cx="44" cy="42" r="37.5" fill="none" stroke="#fff" stroke-opacity=".45"/><path d="M24 48q10-9 20 0t20 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/><path d="M28 37q8-7 16 0t16 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/><ellipse cx="32" cy="24" rx="14" ry="7" fill="#fff" opacity=".45" transform="rotate(-25 32 24)"/></svg>`
+ :`<svg width="66" height="66" viewBox="0 0 88 88"><circle cx="44" cy="42" r="37" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 5"/></svg>`;
+ return `<div>${g}<div style="font:600 13px Inter;margin-top:4px">${p[0]}</div><div style="font:400 12px Inter;color:${p[3]?'#3ef2d6':'#6f8c95'}">${p[1]}</div></div>`}).join('');
+const dem=[['Silfra','9 divers','6 need a drysuit course','thumb-silfra'],['Blue Hole, Belize','5 divers','All ready now','thumb-blue-hole'],['Saint Helena','4 divers','Whale shark season','thumb-whale-shark']];
+document.getElementById('dem').innerHTML=dem.map((d,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;${i?'border-top:1px solid #eef2f3':''}"><div style="display:flex;gap:12px;align-items:center"><span style="width:40px;height:40px;border-radius:12px;flex:none;background:url(../../img/${d[3]}.jpg) center/cover"></span><div><div style="font:600 15px Inter;color:#0b1b24">${d[0]}</div><div style="font:400 12px Inter;color:#6b7d86">${d[2]}</div></div></div><div style="font:600 14px Inter;color:#0b1b24;white-space:nowrap">${d[1]}</div></div>`).join('');
+</script>
+</body>
+</html>

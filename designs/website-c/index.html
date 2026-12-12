@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVER · The world’s best dives, ready to book</title>
+<style>@font-face{font-family:Inter;src:url(../../fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'Instrument Serif';src:url(../../fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:block}
+.device{position:relative;border-radius:17%/7.8%;padding:2.8%;background:linear-gradient(145deg,#5b5d61 0%,#2c2d30 18%,#1b1c1e 50%,#2e2f33 82%,#606266 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.device:before{content:'';position:absolute;inset:1%;border-radius:16%/7.4%;background:#071746}
+.scrn{position:relative;z-index:1;width:100%;aspect-ratio:740/1658;border-radius:14.5%/6.6%;overflow:hidden;background:#05111b}
+.scrn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease)}
+.scrn img.on{opacity:1}
+.trip{height:420vh;background:#0a1620;color:#fff;position:relative}
+.trip .pin2{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1600px;display:flex;flex-direction:column;align-items:center;padding:calc(84px + 2vh) 24px 3vh}
+.trip .glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 60%,rgba(255,95,58,.22),transparent 70%)}
+.trip .hd{position:relative;text-align:center;z-index:5;flex:none}
+.trip .hd h2{font-size:clamp(34px,min(5.4vw,8vh),76px);margin-top:10px}
+.tstage{position:relative;flex:1;min-height:0;width:100%;margin:3vh 0 2.4vh}
+.trip .hd h2{margin-top:14px}
+.trip .hd p{font-size:18px;color:rgba(255,255,255,.65);margin-top:14px}
+.tphone{padding:7px;position:absolute;left:50%;top:50%;width:222px;transform:translate(-50%,-50%);z-index:3;transform-style:preserve-3d}
+.ms{position:absolute;left:0;top:0;width:208px;height:466px;transform-origin:0 0;background:#f3f2ef;color:var(--ink);font-family:var(--sans);padding:15% 6% 0}
+.ms .top{display:flex;justify-content:space-between;align-items:center;font:600 9.5px var(--sans);color:var(--mute)}
+.ms .hero2{margin-top:8px;height:92px;border-radius:16px;background:url(../../img/silfra-hero.jpg) 60% 40%/cover;position:relative;overflow:hidden}
+.ms .hero2:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(5,17,27,.8))}
+.ms .hero2 div{position:absolute;left:12px;bottom:10px;z-index:1;color:#fff;font:700 22px/1 var(--sans);letter-spacing:-.03em}
+.ms .hero2 small{display:block;font:500 10px var(--sans);opacity:.8;letter-spacing:0;margin-top:4px}
+.ms .cd{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+.ms .cd b{font:700 28px/1 var(--sans);letter-spacing:-.04em}
+.ms .cd span{font-size:11px;color:var(--mute)}
+.ms .row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:8px 10px;margin-top:5px;font:600 10px var(--sans)}
+.ms .row span{font-weight:500;color:var(--mute);font-size:9px}
+.ms .row.c span{color:#2558D9;font-weight:600}
+.fc{position:absolute;left:50%;top:50%;width:250px;z-index:4;background:#fff;color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);will-change:transform,opacity;opacity:0}
+.fc h4{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.fc .big{font:700 30px/1 var(--sans);letter-spacing:-.04em;margin-top:10px}
+.fc .sm{font-size:12.5px;color:var(--mute);margin-top:4px}
+.fc ul{list-style:none;margin-top:12px}
+.fc li{display:flex;justify-content:space-between;gap:10px;font:500 13px/1.3 var(--sans);padding:8px 0;border-top:1px solid var(--line)}
+.fc li span{color:var(--mute);white-space:nowrap}
+.fc li.ok span{color:#1f7a4d;font-weight:600}
+.fc li.due span{color:#2558D9;font-weight:600}
+.fc .bar{height:6px;border-radius:3px;background:#eee;margin-top:12px;overflow:hidden}
+.fc .bar i{display:block;height:100%;width:26%;background:var(--coral)}
+.fc .pay{margin-top:12px;height:40px;border-radius:20px;background:var(--coral);color:var(--cink);font:600 13px var(--sans);display:flex;align-items:center;justify-content:center}
+.fc .day{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.fc .day b{font-weight:600;color:#2558D9;font-size:12px}
+.fc .guide{display:flex;gap:12px;align-items:center;margin-top:12px}
+.fc .guide .av{width:44px;height:44px;border-radius:50%;background:#2a4a5e url(../../img/divers-group.jpg) center/cover}
+.fc .msg{margin-top:12px;background:#f3f2ef;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13px}
+.tcap{position:relative;flex:none;text-align:center;font:500 15px var(--sans);color:rgba(255,255,255,.7);z-index:5}
+@media(max-width:1000px){.share .g{grid-template-columns:1fr}.typer{white-space:normal}.s6 .fan{height:480px}.s6 .fcard{width:270px;height:370px;top:60px}.snav{justify-content:flex-start}.track{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px}.scard{width:78vw;scroll-snap-align:start}.s6 .top{flex-direction:column;align-items:flex-start}.s6 .srt{text-align:left}.fds .g{grid-template-columns:1fr}.ask .g{grid-template-columns:1fr}.hhead{padding:110px 24px 20px}.hrun{height:auto}.hrun .hpin{position:relative;height:auto;grid-template-columns:1fr;padding:20px 24px 70px;gap:24px}.ticks{display:none}.steps2{height:300px}.hbox2{height:560px;order:-1}.lvg{grid-template-columns:1fr}.s4 .top{flex-direction:column;align-items:flex-start}.cl{grid-template-columns:1fr 1fr}.trust .g{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}.tiers div+div{padding-left:0;border-left:0}.fc{display:none}}
+.hphone .scrn img{opacity:1}
+.pp .device{position:absolute;left:50%;top:50%;width:270px;padding:8px;transform:translate(-50%,-50%)}
+.pp .scrn>*{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s var(--ease);border:0}
+.pp .scrn>.on{opacity:1}
+.pp.bk .pbk{opacity:1}.pp .device{transition:opacity .6s var(--ease)}.pp.bk .device{opacity:0}
+:root{--sans:Inter,system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--bk:#0A1F5C;--blue:#2558D9;--deep:#071746;--bk2:#141416;--g:#6f7a82;--cr:#FFFFFF;--coral:#FFFFFF;--ink:#111;--mute:#8b9398;--ease:cubic-bezier(.16,1,.3,1);--line:rgba(17,17,17,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--bk);color:#fff;font:400 15px/1.5 var(--sans);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.thin{font-weight:200;letter-spacing:-.045em;line-height:.92}
+.tg{font:400 13px var(--sans);color:rgba(255,255,255,.8);letter-spacing:.01em}
+.br{font:400 12px var(--sans);color:rgba(255,255,255,.55)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.arrow{display:inline-flex;align-items:center;gap:6px;font-size:13px;text-decoration:underline;text-underline-offset:4px;color:rgba(255,255,255,.75)}
+.rv{opacity:0;transform:translateY(30px);filter:blur(8px);transition:opacity 1.2s var(--ease),transform 1.4s var(--ease),filter 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:none}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.3s var(--ease)}
+.in .ln>span,.ln.in>span{transform:none}
+/* nav */
+.nav{position:fixed;z-index:60;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;transition:background .5s}
+.nav.s{background:rgba(7,23,70,.82);backdrop-filter:blur(16px)}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:13px;position:absolute;left:50%;transform:translateX(-50%)}
+.nav .r a{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:19px;background:var(--coral);color:#2558D9;font:600 13px var(--sans)}
+.nav .mb{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.logo{display:flex;align-items:center;gap:10px;font:600 14px var(--sans);letter-spacing:.38em}
+/* hero */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+.hero .fig{position:absolute;inset:-6% 0 0;background:url(../../img/hero-photo.jpg) 55% 42%/cover;opacity:0;scale:1.12;transition:opacity 1.8s var(--ease),scale 2.4s var(--ease)}
+.hero.in .fig{opacity:1;scale:1}
+.hero:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,23,70,.35),rgba(7,23,70,0) 25%,rgba(7,23,70,0) 55%,rgba(7,23,70,.85))}
+.hero .word,.hero .hb{z-index:2}
+.word{position:absolute;font-weight:200;letter-spacing:-.06em;line-height:.8;font-size:min(27vw,40vh);color:#fff;transition:transform 1.8s var(--ease),opacity 1.4s var(--ease);will-change:transform}
+.w1{left:1.5vw;top:17vh;transform:translateX(-14vw);opacity:0}
+.w2{right:1.5vw;top:30vh;transform:translateX(14vw);opacity:0}
+.hero.in .w1,.hero.in .w2{transform:none;opacity:1}
+.w2{mix-blend-mode:normal}
+.hero .t1{margin-bottom:10px}
+.hero .t2{position:absolute;right:40px;top:calc(30vh - 26px)}
+.hero .num{position:absolute;right:40px;bottom:118px;text-align:right}
+.hero .num b{display:block;font:200 clamp(44px,5vw,72px)/1 var(--sans);letter-spacing:-.05em}
+.hero .num .av{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:14px;font-size:12px;color:rgba(255,255,255,.75)}
+.avs{display:flex}.avs i{width:26px;height:26px;border-radius:50%;border:2px solid var(--bk);background:#2a3640 center/cover;margin-left:-8px}
+.thumb{position:absolute;left:40px;bottom:118px;width:190px}
+.thumb .ph{position:relative;height:118px;border-radius:14px;overflow:hidden}
+.thumb .ph div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s var(--ease),transform 5s linear;transform:scale(1.12)}
+.thumb .ph div.on{opacity:1;transform:scale(1)}
+.thumb .ph span{position:absolute;left:10px;bottom:8px;z-index:2;font-size:12px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.thumb .pr{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:10px;color:rgba(255,255,255,.6)}
+.thumb .pr i{flex:1;height:1px;background:rgba(255,255,255,.2);position:relative}
+.thumb .pr i b{position:absolute;left:0;top:0;height:1px;background:#fff;width:0}
+.hb{position:absolute;left:40px;right:40px;bottom:46px;display:flex;justify-content:space-between;align-items:flex-end}
+.hb p{font-size:15px;line-height:1.45;color:rgba(255,255,255,.8)}
+@font-face{font-family:'Instrument Serif';src:url(../../fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:block}
+.ev{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:.01em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.cd2{font:200 clamp(30px,3.4vw,52px)/1.05 var(--sans);letter-spacing:-.04em}
+.rot{display:inline-grid;vertical-align:top;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.rot>span{grid-area:1/1;transform:translateY(105%);opacity:0;transition:transform 1s var(--ease),opacity .8s var(--ease);white-space:nowrap}
+.rot>span.on{transform:none;opacity:1}
+.rot>span.out{transform:translateY(-105%);opacity:0}
+.jb2{display:inline-flex;align-items:center;height:48px;padding:0 26px;border-radius:24px;background:#fff;color:#2558D9;font:600 14px var(--sans)}
+.caps{position:absolute;left:40px;right:40px;bottom:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;font-size:14px;line-height:1.35}
+.caps p{max-width:230px}.caps p:nth-child(2){justify-self:center}.caps p:nth-child(3){justify-self:end;text-align:left}
+/* section 2 */
+.s2{padding:140px 0}
+.s2 .top{display:flex;justify-content:space-between;gap:40px}
+.s2 .top p{max-width:400px;font-size:13px;color:rgba(255,255,255,.7)}
+.s2 .who{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:12px;color:rgba(255,255,255,.65)}
+.s2 .who .avs i{width:38px;height:38px}
+.s2 .who .avs{margin-left:8px}
+.big{font-weight:200;letter-spacing:-.05em;line-height:.98;font-size:clamp(52px,6.6vw,104px);margin-top:70px}
+.inl{display:inline-block;width:1.25em;height:.82em;border-radius:.12em;background-size:cover;background-position:center;vertical-align:-.06em;margin:0 .06em;transform:rotate(-6deg) scale(0);transition:transform 1.2s var(--ease) .5s}
+.in .inl{transform:rotate(-6deg) scale(1)}
+.wide{display:grid;grid-template-columns:1.45fr 1fr;gap:60px;align-items:center;margin-top:60px}
+.wide .pic{position:relative;height:420px;border-radius:14px;overflow:hidden}
+.wide .pic div{position:absolute;inset:-12% 0;background:url(../../img/silfra-wide-xl.jpg) center/cover;will-change:transform}
+.wide .side{position:absolute;right:0;top:12%;bottom:12%;width:30px;background:var(--g);border-radius:8px 0 0 8px;display:grid;place-items:center}
+.wide .side span{writing-mode:vertical-rl;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.wide p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.72);max-width:330px;letter-spacing:.02em}
+/* the list */
+.s3{padding:140px 0}
+.s3 .g{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:40px;align-items:center}
+.dl{list-style:none;margin-top:22px}
+.dl li{border-bottom:1px solid rgba(255,255,255,.18);padding:16px 0;cursor:pointer}
+.dl li b{display:block;font:200 clamp(34px,3vw,46px)/1 var(--sans);letter-spacing:-.04em;color:rgba(255,255,255,.4);transition:color .6s}
+.dl li.on b{color:#fff}
+.dl li span{display:block;max-height:0;overflow:hidden;font-size:14px;color:rgba(255,255,255,.6);transition:max-height .7s var(--ease),margin .7s;}
+.dl li.on span{max-height:60px;margin-top:10px}
+.stack{position:relative;height:460px}
+.stack .a,.stack .b{position:absolute;border-radius:14px;background-size:cover;background-position:center;transition:background-image .2s;box-shadow:0 30px 60px -20px #000}
+.stack .a{left:0;top:110px;width:58%;height:300px}
+.stack .b{right:0;top:20px;width:52%;height:250px}
+.stack .lb{position:absolute;font-size:11px;color:rgba(255,255,255,.6)}
+.stack .x{position:absolute;inset:0;opacity:1;transition:opacity .6s var(--ease),transform .9s var(--ease)}
+.stack .x.out{opacity:0;transform:translateY(20px)}
+.s3 .rt{text-align:right}
+.s3 .rt h2{font-weight:200;letter-spacing:-.05em;line-height:.95;font-size:clamp(46px,5vw,80px);margin-top:16px}
+.s3 .rt .pr{margin-top:22px;font-size:14px;color:rgba(255,255,255,.65)}
+.s3 .rt .pr b{display:block;font:200 clamp(34px,3vw,46px)/1 var(--sans);letter-spacing:-.04em;color:#fff;margin-top:6px}
+
+/* how it works */
+.how{position:relative}
+.hpin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:72px}
+.how h2{font:200 clamp(48px,min(5.6vw,9vh),92px)/.95 var(--sans);letter-spacing:-.05em;margin-top:14px}
+.hs{list-style:none;margin-top:min(44px,4vh);border-top:1px solid rgba(255,255,255,.16)}
+.hs li{position:relative;padding:min(22px,2.2vh) 0 min(22px,2.2vh) 54px;border-bottom:1px solid rgba(255,255,255,.16)}
+.hs li .n{position:absolute;left:0;top:min(30px,3vh);font-size:12px;color:rgba(255,255,255,.4)}
+.hs li>b{display:block;font:200 clamp(30px,4.4vh,44px)/1 var(--sans);letter-spacing:-.04em;color:rgba(255,255,255,.35);transition:color .6s}
+.hs li.on>b{color:#fff}.hs li.on .n{color:var(--coral)}
+.hs li p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.7);max-width:430px;max-height:0;overflow:hidden;opacity:0;transition:max-height .8s var(--ease),opacity .8s,margin .8s}
+.hs li.on p{max-height:90px;opacity:1;margin-top:10px}
+.hs li:after{content:'';position:absolute;left:0;bottom:-1px;height:1px;background:var(--coral);width:var(--p,0%)}
+.hs li:not(.on):after{width:0}
+.hbox{position:relative;justify-self:center;width:440px;height:min(calc(100vh - 150px),800px)}
+.hbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .8s var(--ease)}
+.hph{position:absolute;top:8px;bottom:8px;left:50%;aspect-ratio:.4612;transform:translateX(-50%);padding:2.8%;opacity:0;transition:opacity .8s var(--ease)}
+.hph .scrn{height:100%;width:auto;aspect-ratio:auto}
+.hph .scrn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease)}
+.hph .scrn img.on{opacity:1}
+.how.ph .hph{opacity:1}.how.ph iframe{opacity:0}
+
+/* ask ever */
+.ask{padding:140px 0}
+.ask .g{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.ask h2{font:200 clamp(44px,4.6vw,76px)/.98 var(--sans);letter-spacing:-.05em;margin-top:14px}
+.ask .sl{max-width:440px;font-size:15px;color:rgba(255,255,255,.75);margin-top:26px}
+.qs{list-style:none;margin-top:34px;border-top:1px solid rgba(255,255,255,.16);max-width:480px}
+.qs li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16);font:200 clamp(22px,2vw,30px)/1.1 var(--sans);letter-spacing:-.03em;color:rgba(255,255,255,.35);cursor:pointer;transition:color .5s;position:relative}
+.qs li.on{color:#fff}
+.qs li:after{content:'';position:absolute;left:0;bottom:-1px;height:1px;background:var(--coral);width:0}
+.qs li.on:after{width:var(--p,0%)}
+.askph{justify-self:center;width:330px;padding:9px;position:relative}
+.as{position:absolute;left:0;top:0;width:300px;height:672px;transform-origin:0 0;color:#fff;background:linear-gradient(180deg,rgba(5,17,27,.2),rgba(5,17,27,.55) 38%,#0a1620 52%),url(../../img/silfra-hero.jpg) center 20%/cover;padding:58px 22px 0;font-family:var(--sans)}
+.atop{display:flex;justify-content:space-between;align-items:center;font:600 14px var(--sans)}
+.atop .x{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:20px;font-weight:300}
+.atop span:last-child{width:34px}
+.you{margin-top:40px;font-size:12px;color:rgba(255,255,255,.7)}
+.q{font:600 22px/1.15 var(--sans);letter-spacing:-.02em;margin-top:6px;min-height:52px}
+.q:after{content:'';display:inline-block;width:2px;height:20px;background:#fff;margin-left:2px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.q.done:after{display:none}
+@keyframes blink{50%{opacity:0}}
+.a{margin-top:120px;font-size:15px;line-height:1.5;min-height:140px}
+.a span{opacity:0;transition:opacity .35s}
+.a span.on{opacity:1}
+.foot{display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);font-size:11px;color:rgba(255,255,255,.6)}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:44px;margin-top:22px}
+.wave i{width:3px;border-radius:2px;background:#fff;height:6px;transition:height .18s}
+.lis{text-align:center;font-size:11px;color:rgba(255,255,255,.6);margin-top:4px}
+.mic{width:56px;height:56px;border-radius:50%;background:var(--coral);margin:14px auto 0;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,255,255,.45);animation:pulse 2s infinite}
+.mic i{width:16px;height:16px;border-radius:4px;background:#2558D9}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+/* the List, full bleed */
+.reel{position:relative;height:100vh;min-height:640px;overflow:hidden;color:#fff}
+.slides,.slide{position:absolute;inset:0}
+.slide{background-size:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s var(--ease),transform 9s linear}
+.slide.on{opacity:1;transform:scale(1)}
+.reel:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,23,70,.6),rgba(7,23,70,.25) 35%,rgba(7,23,70,.35) 65%,rgba(7,23,70,.9));pointer-events:none}
+.reel>*:not(.slides){position:relative;z-index:2}
+.rtl{position:absolute!important;left:40px;top:104px}
+.rtr{position:absolute!important;right:40px;top:104px}
+.rc{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1100px,90vw);text-align:center}
+.say{font:200 clamp(36px,min(4.6vw,8vh),76px)/1.04 var(--sans);letter-spacing:-.045em;margin-top:18px}
+.say span{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s var(--ease),transform 1s var(--ease),filter .9s var(--ease)}
+.say.go span{opacity:1;transform:none;filter:none}
+.facts{display:flex;justify-content:center;gap:42px;margin-top:30px;font-size:15px;color:rgba(255,255,255,.75);flex-wrap:wrap}
+.facts b{color:#fff;font-weight:500}
+.facts .fp2{padding-left:42px;border-left:1px solid rgba(255,255,255,.3)}
+.from{margin-top:34px;display:inline-flex;align-items:center;gap:22px}
+.from .pr{font-size:13px;color:rgba(255,255,255,.75);text-align:left}
+.from .pr b{display:block;font:200 40px/1 var(--sans);letter-spacing:-.04em;color:#fff;margin-top:4px}
+.from a{display:inline-flex;align-items:center;height:46px;padding:0 24px;border-radius:23px;background:#fff;color:#111;font:600 14px var(--sans)}
+.dots{position:absolute!important;left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:22px;width:min(1000px,86vw)}
+.dot{flex:1;background:none;border:0;color:rgba(255,255,255,.6);font:400 14px var(--sans);text-align:left;cursor:pointer;padding-top:14px;position:relative}
+.dot:before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.25)}
+.dot i{position:absolute;left:0;top:0;height:2px;width:0;background:#fff;z-index:1}
+.dot.on{color:#fff}.dot.done i{width:100%}
+.dot.on i{animation:fill var(--dur,7s) linear forwards}
+@keyframes fill{to{width:100%}}
+
+/* founders */
+.fds{padding:140px 0;border-top:1px solid rgba(255,255,255,.1)}
+.fds .g{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.fds h2{font:200 clamp(48px,5.4vw,88px)/.98 var(--sans);letter-spacing:-.05em;margin-top:14px}
+.fp .f{display:flex;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.fp .f:first-child{border-top:1px solid rgba(255,255,255,.14)}
+.fp .f i{flex:none;width:64px;height:64px;border-radius:50%;background:#2a3640 center/cover;display:grid;place-items:center;font:500 9px/1.2 var(--sans);font-style:normal;color:rgba(255,255,255,.55);text-align:center}
+.fp .f b{display:block;font:300 26px/1.1 var(--sans);letter-spacing:-.03em}
+.fp .f span{display:block;font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
+.fp p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.78);margin-top:26px;max-width:480px}
+.fp .dr{display:block;margin-top:14px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+/* blue and white sections */
+.how,.s4,.s5,.fds{background:var(--blue)}
+.fds{border-top:0}
+.ask,.s6,.tripw{background:var(--bk)}
+.how .tl{font-size:17px;line-height:1.5;color:rgba(255,255,255,.88);max-width:460px;margin-top:min(22px,2.4vh)}
+.how h2.mh{font-size:clamp(34px,min(3.6vw,6.4vh),58px);line-height:1.02;max-width:620px}
+.how .tl{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:22px}
+.fcard.drag{cursor:grabbing;transition:none}
+.fanhint{text-align:center;font-size:13px;color:rgba(255,255,255,.65);margin-top:6px}
+.fanhint button{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer;margin-left:8px}
+
+.hph .scrn .ascr{position:absolute;inset:0;background:#0a1620;opacity:0;transition:opacity .8s var(--ease);overflow:hidden}
+.hph .scrn .ascr.on{opacity:1}
+.hs .qs{list-style:none;margin-top:12px;max-width:430px;max-height:0;overflow:hidden;opacity:0;transition:max-height .8s var(--ease),opacity .8s}
+.hs li.on .qs{max-height:160px;opacity:1}
+.hs .qs li{padding:8px 0 8px 0;border:0;border-top:1px solid rgba(255,255,255,.16);font:400 15px var(--sans);letter-spacing:0;color:rgba(255,255,255,.55);cursor:pointer}
+.hs .qs li:after{display:none}
+.hs .qs li.on{color:#fff}
+.as .a{margin-top:70px!important}
+.chat{display:flex;align-items:center;gap:10px;margin-top:14px;background:#fff;color:#0A1F5C;border-radius:14px;padding:10px 12px}
+.chat i{width:30px;height:30px;border-radius:50%;background:#ccd center/cover;flex:none}
+.chat b{display:block;font:600 12.5px var(--sans)}
+.chat span{display:block;font-size:10.5px;color:#5a6480}
+.chat em{margin-left:auto;font-style:normal;font-size:20px;color:#2558D9}
+.as .wave{margin-top:10px!important;height:30px!important}
+.as .mic{margin-top:8px!important}
+@media (max-height:780px){.how h2.mh{font-size:clamp(30px,min(3.4vw,5.6vh),58px)}.hs li{padding-top:1.2vh;padding-bottom:1.2vh}.hs li>b{font-size:clamp(24px,4vh,40px)}.hs .qs li{padding:4px 0;font-size:13px}.hs li p{font-size:13px}}
+/* the app, built in HTML, blue and white */
+.hbox2{position:relative;justify-self:center;height:min(calc(100vh - 150px),760px);display:flex;justify-content:center}
+.hbox2:before{content:'';position:absolute;left:50%;top:50%;width:150%;height:90%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.28),rgba(255,255,255,0));filter:blur(10px);pointer-events:none}
+.dev2{position:relative;height:100%;padding:9px;display:inline-block}
+.dev2 .scrn{height:100%;width:auto;aspect-ratio:740/1658;background:#F4F6FB}
+.app{position:absolute;left:0;top:0;width:300px;height:672px;transform-origin:0 0;font-family:var(--sans);color:#0A1F5C;overflow:hidden}
+.app .sbar{position:absolute;z-index:9;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0 30px;font:600 13px var(--sans);color:#0A1F5C;transition:color .5s}
+.app.dk .sbar{color:#fff}
+.app .island{position:absolute;left:50%;top:11px;width:92px;height:26px;border-radius:14px;background:#000;transform:translateX(-50%)}
+.app .sig{display:flex;align-items:flex-end;gap:2px;height:11px}.sig b{width:3px;background:currentColor;border-radius:1px}.sig b:nth-child(1){height:4px}.sig b:nth-child(2){height:6px}.sig b:nth-child(3){height:8px}.sig b:nth-child(4){height:11px}
+.app .f{position:absolute;inset:0;opacity:0;transform:translateX(26px);transition:opacity .55s var(--ease),transform .7s var(--ease);pointer-events:none;background:#F4F6FB}
+.app .f.dark{background:#071746;color:#fff}
+.app .f.on{opacity:1;transform:none}
+.app .f.gone-l{transform:translateX(-26px)}
+.app .hero3{position:relative;height:330px;background-size:cover;background-position:center 60%}
+.app .hero3:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,23,70,.35),rgba(7,23,70,0) 30%,rgba(7,23,70,.75))}
+.app .hero3.short{height:260px}
+.app .nav3{position:absolute;z-index:2;top:52px;left:16px;right:16px;display:flex;justify-content:space-between}
+.app .cb{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);color:#0A1F5C;display:grid;place-items:center;font:500 18px var(--sans)}
+.app .cb.l{background:#fff;box-shadow:0 1px 4px rgba(10,31,92,.15)}
+.app .ht{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;color:#fff}
+.app .ht small{font-size:11px;opacity:.85}
+.app .ht h5{font:700 34px/1 var(--sans);letter-spacing:-.04em;margin-top:4px}
+.app .ht p{font-size:12px;line-height:1.4;margin-top:8px;opacity:.9}
+.app .ht.row{display:flex;justify-content:space-between;align-items:flex-end}
+.app .ht.row span{font-size:11px;opacity:.85}
+.app .big3{text-align:right}.big3 b{display:block;font:700 54px/1 var(--sans);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.app .body3{padding:16px 18px}
+.app .body3.up{margin-top:-18px;position:relative;z-index:3;background:#F4F6FB;border-radius:18px 18px 0 0}
+.app .stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:14px;padding:12px 0}
+.app .stats div{padding:0 12px}.stats div+div{border-left:1px solid #E6EAF3}
+.app .stats b{display:block;font:700 17px var(--sans)}.stats span{font-size:10.5px;color:#6B7595}
+.app .incl{list-style:none;margin-top:12px}.incl li{font-size:12px;padding:5px 0 5px 16px;position:relative;color:#33406A}
+.app .incl li:before{content:'';position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:#2558D9}
+.app .ready{display:flex;gap:10px;align-items:center;margin-top:10px;background:#E8EEFC;border-radius:12px;padding:10px 12px}
+.app .ready i{width:22px;height:22px;border-radius:50%;background:#2558D9;color:#fff;display:grid;place-items:center;font:700 12px var(--sans);font-style:normal}
+.app .ready b{display:block;font:600 12.5px var(--sans)}.ready span{font-size:10.5px;color:#5A6690}
+.app .bar3{position:absolute;left:0;right:0;bottom:0;padding:14px 18px 26px;background:#fff;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -1px 0 #E6EAF3}
+.app .bar3 small{display:block;font-size:10px;color:#6B7595}.bar3 b{font:700 17px var(--sans)}
+.app .bar3.one{justify-content:center}.bar3.clear{background:none;box-shadow:none}
+.app .btn3{height:42px;padding:0 20px;border-radius:21px;background:#2558D9;color:#fff;font:600 13px var(--sans);display:inline-flex;align-items:center;justify-content:center}
+.app .btn3.wide{width:100%}
+.app .f.dark .btn3{background:#fff;color:#2558D9}
+.app .top3{display:flex;justify-content:space-between;align-items:center;padding:52px 16px 0;font:600 13px var(--sans)}.top3>span:last-child{width:32px}
+.app .prog{display:flex;gap:5px;padding:12px 16px 0}.prog i{flex:1;height:3px;border-radius:2px;background:#DCE3F2}.prog i.d{background:#2558D9}
+.app .f h6{font:700 22px/1.15 var(--sans);letter-spacing:-.03em;padding:18px 18px 4px}
+.app .months{display:flex;gap:6px;margin:10px 18px 4px;background:#E6EAF3;border-radius:10px;padding:3px}
+.app .months span{flex:1;text-align:center;font:500 11.5px var(--sans);padding:6px 0;border-radius:8px;color:#5A6690}.months span.on{background:#fff;color:#0A1F5C;font-weight:600}
+.app .opt{display:flex;justify-content:space-between;align-items:center;margin:8px 18px 0;background:#fff;border-radius:12px;padding:11px 12px;border:1.5px solid transparent}
+.app .opt.sel{border-color:#2558D9}
+.app .opt b{display:block;font:600 13px var(--sans)}.opt span{display:block;font-size:10.5px;color:#6B7595;margin-top:2px}
+.app .opt em{font-style:normal;font-size:10.5px;color:#6B7595}.opt em.hot{color:#2558D9;font-weight:600}
+.app .opt.col{display:block}.opt .r{display:flex;justify-content:space-between}
+.app .tog{width:34px;height:20px;border-radius:10px;background:#DCE3F2;position:relative}.tog:after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.app .card3{margin:10px 18px 0;background:#fff;border-radius:14px;padding:4px 12px}
+.app .who{display:flex;gap:10px;align-items:center;padding:10px 0}.who+.who{border-top:1px solid #EEF1F7}
+.app .who i{width:34px;height:34px;border-radius:50%;background:#E8EEFC center/cover;display:grid;place-items:center;font:600 13px var(--sans);font-style:normal;color:#2558D9;flex:none}
+.app .who b{display:block;font:600 12.5px var(--sans)}.who span{font-size:10.5px;color:#6B7595}
+.app .who em{margin-left:auto;font-style:normal;font-size:10.5px}.who em.ok{width:20px;height:20px;border-radius:50%;background:#2558D9;color:#fff;display:grid;place-items:center}.who em.inv{color:#2558D9;font-weight:600}
+.app .add{margin:8px 18px 0;border:1.5px dashed #C9D3EA;border-radius:12px;text-align:center;padding:10px;font:600 12px var(--sans);color:#2558D9}
+.app .sum{padding:12px}.sum .st{display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid #EEF1F7}
+.app .sum .st i{width:40px;height:40px;border-radius:10px;background-size:cover;background-position:center}
+.app .sum .st b{display:block;font:600 13px var(--sans)}.sum .st span{font-size:10.5px;color:#6B7595}
+.app .sum .r{display:flex;justify-content:space-between;padding:9px 0;font-size:12px}.sum .r+.r{border-top:1px solid #EEF1F7}.sum .r span{color:#5A6690}
+.app .fine3{font-size:10.5px;color:#6B7595;padding:10px 18px}
+.app .full{position:absolute;inset:0;background-size:cover;background-position:center 55%}
+.app .full:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,23,70,.25),rgba(7,23,70,.1) 35%,rgba(7,23,70,.9) 70%,#071746)}
+.app .wm3{position:absolute;top:56px;left:0;right:0;text-align:center;font:600 12px var(--sans);letter-spacing:.42em;color:#fff}
+.app .gone{position:absolute;left:20px;right:20px;top:270px}
+.app .gone small,.app .kept small{font-size:11px;opacity:.85}
+.app .gone h5{font:700 38px/1 var(--sans);letter-spacing:-.04em;margin-top:8px}
+.app .cnt3{display:flex;align-items:flex-end;gap:8px;margin-top:10px}.cnt3 b{font:700 64px/.9 var(--sans);letter-spacing:-.05em}.cnt3 span{font-size:12px;line-height:1.25;padding-bottom:6px}
+.app .glass3{position:absolute;left:16px;right:16px;bottom:96px;display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+.app .glass3 .nb{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.app .glass3 .nb small{font-size:8.5px;opacity:.75}.glass3 .nb b{font:700 15px var(--sans)}
+.app .glass3 b{display:block;font:600 12.5px/1.3 var(--sans)}.glass3 span{font-size:10.5px;opacity:.8}
+.app .h7{display:block;font:700 15px var(--sans);margin:4px 0 6px}
+.app .todo{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;margin-top:7px}
+.app .todo i{width:20px;height:20px;border-radius:50%;border:1.5px solid #C9D3EA;flex:none;display:grid;place-items:center;font:700 11px var(--sans);font-style:normal;color:#fff}
+.app .todo.done i{background:#2558D9;border-color:#2558D9}
+.app .todo b{display:block;font:600 12px var(--sans)}.todo span{font-size:10.5px;color:#6B7595}
+.app .tabs3{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:12px 0 24px;background:#fff;box-shadow:0 -1px 0 #E6EAF3;font:500 10.5px var(--sans);color:#8A93B0}
+.app .tabs3 .on{color:#2558D9;font-weight:600}
+.app .tabs3.dk{background:rgba(7,23,70,.9);box-shadow:0 -1px 0 rgba(255,255,255,.1);color:rgba(255,255,255,.5)}.tabs3.dk .on{color:#fff}
+.app .lv3{position:absolute;top:54px;left:20px;font:600 13px var(--sans)}
+.app .kept{position:absolute;left:20px;right:20px;top:300px}
+.app .kept .r{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.app .kept h5{font:700 38px/1 var(--sans);letter-spacing:-.04em}
+.app .pin3{width:66px;height:66px;border-radius:50%;background:#fff;color:#2558D9;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(255,255,255,.25);transform:scale(.4) rotate(-30deg);opacity:0;transition:transform 1s cubic-bezier(.3,1.5,.5,1),opacity .5s}
+.app .f.on .pin3{transform:none;opacity:1}
+.app .pin3 small{font-size:8.5px;color:#5A6690}.pin3 b{font:700 17px var(--sans);font-variant-numeric:tabular-nums}
+.app .ks{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
+.app .ks div{padding:10px 0}.ks div+div{padding-left:12px;border-left:1px solid rgba(255,255,255,.18)}
+.app .ks b{display:block;font:700 16px var(--sans)}.ks span{font-size:10px;opacity:.7}
+.app .kept p{font-size:12.5px;line-height:1.45;margin-top:12px;opacity:.9}
+.app .coll{display:flex;align-items:center;gap:5px;margin-top:14px;font-size:10.5px}.coll span{opacity:.75;margin-right:4px}
+.app .coll i{width:22px;height:22px;border-radius:6px;border:1px dashed rgba(255,255,255,.4)}.coll i.k{border:0;background-size:cover;background-position:center}
+.app .as{position:absolute;inset:0;width:auto;height:auto;transform:none;padding:58px 22px 0;background:linear-gradient(180deg,rgba(7,23,70,.25),rgba(7,23,70,.6) 38%,#071746 52%),url(../../img/silfra-hero.jpg) center 20%/cover}
+.app .mic{background:#fff}.app .mic i{background:#2558D9}
+
+
+/* meet EVER: one step at a time */
+.hhead{padding:150px 40px 40px;text-align:center}
+.hhead .mh{margin:16px auto 0;max-width:1040px!important;font-size:clamp(40px,4.6vw,76px)!important;line-height:1.02}
+.hrun{height:420vh;position:relative}
+.hrun .hpin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 40px auto;gap:50px;align-items:center;padding-top:72px}
+.steps2{position:relative;height:min(460px,60vh)}
+.st2{position:absolute;left:0;right:0;top:50%;transform:translateY(-38%);opacity:0;filter:blur(6px);transition:opacity .8s var(--ease),transform 1s var(--ease),filter .8s var(--ease);pointer-events:none}
+.st2.on{opacity:1;transform:translateY(-50%);filter:none;pointer-events:auto}
+.st2 small{display:block;font-size:14px;color:rgba(255,255,255,.75)}
+.st2 h3{font:200 clamp(44px,min(5vw,9vh),84px)/1 var(--sans);letter-spacing:-.05em;margin-top:16px}
+.st2 p{font-size:17px;line-height:1.55;color:rgba(255,255,255,.85);max-width:480px;margin-top:22px}
+.st2 .qs{list-style:none;margin-top:22px;max-width:480px}
+.st2 .qs li{padding:10px 0;border-top:1px solid rgba(255,255,255,.2);font-size:16px;color:rgba(255,255,255,.55);cursor:pointer;position:relative}
+.st2 .qs li.on{color:#fff}
+.st2 .qs li:after{content:'';position:absolute;left:0;top:-1px;height:1px;background:#fff;width:0}
+.st2 .qs li.on:after{width:var(--p,0%)}
+.ticks{display:flex;flex-direction:column;gap:14px;align-items:center}
+.ticks i{width:3px;height:48px;border-radius:2px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.ticks i:after{content:'';position:absolute;left:0;right:0;top:0;height:var(--p,0%);background:#fff}
+.ticks i.done:after{height:100%}
+
+/* made to be shared */
+.share{padding:140px 0;background:var(--bk)}
+.share .g{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.typer{font:200 clamp(48px,5.6vw,92px)/1 var(--sans);letter-spacing:-.05em;margin-top:14px;min-height:1.1em;white-space:nowrap}
+.caret{display:inline-block;width:3px;height:.85em;background:#fff;margin-left:6px;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+.share .sl{font-size:16px;color:rgba(255,255,255,.78);max-width:420px;margin-top:22px}
+.shc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shc>div{aspect-ratio:9/16;border-radius:14px;position:relative;overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.shc small{font:600 10px var(--sans);letter-spacing:.38em}
+.sh1{background-size:cover;background-position:center 60%;color:#fff}
+.sh1:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,23,70,.2),rgba(7,23,70,.85))}
+.sh1>*{position:relative}
+.sh1 span,.sh2 span,.sh3 span{font-size:11px;opacity:.85}
+.sh1 b{display:block;font:200 34px/1 var(--sans);letter-spacing:-.04em;margin-top:4px}
+.sh1 em{display:block;font-style:normal;font-size:10.5px;opacity:.8;margin-top:6px}
+.sh2{background:#2558D9;color:#fff}
+.sh2 b{display:block;font:200 64px/.9 var(--sans);letter-spacing:-.05em}
+.sh2 i{height:38%;margin:0 -16px -16px;background-size:cover;background-position:center}
+.sh3{background:#fff;color:#0A1F5C;justify-content:flex-start!important}
+.sh3 span{margin-top:auto}.sh3 small{margin-bottom:0}
+.sh3 b{font:200 40px/1 var(--sans);letter-spacing:-.04em;margin-top:4px}
+.sh3 ul{list-style:none;margin-top:12px;font-size:11.5px}
+.sh3 li{padding:5px 0 5px 18px;border-top:1px solid #E6EAF3;position:relative;color:#8A93B0}
+.sh3 li:before{content:'';position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;border:1.5px solid #C9D3EA}
+.sh3 li.d{color:#0A1F5C}.sh3 li.d:before{background:#2558D9;border-color:#2558D9}
+/* dive shops: scroll through 1 to 5 */
+.s6{padding:140px 0 120px!important;overflow:hidden!important}
+.s6 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;width:100%}
+.s6 .srt{text-align:right}
+.s6 .fan{height:560px;margin-top:30px;touch-action:pan-y;outline:none}
+.s6 .fcard{width:330px;height:440px;top:70px;cursor:pointer;touch-action:pan-y;transition:transform .9s var(--ease),filter .6s}
+.s6 .fcard .o{padding:18px}.s6 .fcard .o b{font-size:19px}.s6 .fcard .o p{font-size:14px}
+.snav{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:10px}
+.snav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:300 20px var(--sans);cursor:pointer;transition:background .3s,opacity .3s}
+.snav button:hover{background:rgba(255,255,255,.12)}.snav button:disabled{opacity:.3;cursor:default}
+.sfoot{margin-top:20px}
+@media(max-width:700px){.s6 .fan{height:470px}.s6 .fcard{width:260px;height:360px;top:50px}.s6 .srt{text-align:left}.snav{justify-content:flex-start}}
+.scount{font:200 22px var(--sans);color:rgba(255,255,255,.7);margin-top:10px}.scount b{font-weight:400;color:#fff}
+.track{display:flex;gap:22px;padding:0 max(40px,calc(50% - 620px));will-change:transform}
+.scard{flex:none;width:min(360px,30vw);background:#fff;color:#0A1F5C;border-radius:14px;overflow:hidden}
+.scard i{display:block;height:min(220px,24vh);background-size:cover;background-position:center}
+.scard .sb{padding:22px}
+.sn{font:200 54px/1 var(--sans);letter-spacing:-.05em;color:#2558D9}
+.scard b{display:block;font:500 20px/1.2 var(--sans);letter-spacing:-.02em;margin-top:10px}
+.scard p{font-size:14px;line-height:1.5;color:#4A5680;margin-top:8px}
+.sfoot{display:flex;align-items:center;gap:24px;width:100%}
+.sbar{flex:1;height:2px;background:rgba(255,255,255,.25);position:relative}.sbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff}
+.scta{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:22px;background:#fff;color:#2558D9;font:600 14px var(--sans)}
+
+/* levels */
+.s4{padding:140px 0}
+.s4 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.s4 h2{font:200 clamp(52px,6vw,96px)/.98 var(--sans);letter-spacing:-.05em;margin-top:14px}
+.s4 .sl{max-width:360px;font-size:15px;color:rgba(255,255,255,.75)}
+.lvg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
+.lvx{border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:28px;color:#fff}
+.lvx.hi{background:#fff;color:#0A1F5C;border-color:#fff}
+.lvx .lh small{display:block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.lvx .lh p{font:200 clamp(26px,2.4vw,36px)/1.1 var(--sans);letter-spacing:-.03em;margin-top:12px}
+.lvx .lh b{display:block;font:200 clamp(40px,3.6vw,56px)/1 var(--sans);letter-spacing:-.04em;margin-top:22px}
+.lvx .lh em{display:block;font-style:normal;font-size:12px;opacity:.65;margin-top:6px}
+.lvx ul{list-style:none;margin-top:24px}
+.lvx li{padding:12px 0;border-top:1px solid rgba(255,255,255,.22);font-size:15px;line-height:1.35}
+.lvx.hi li{border-top-color:rgba(10,31,92,.14)}
+.lvx li span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:3px}
+.lvx li i{font-style:normal;opacity:.45}
+.allin{margin-top:26px;font-size:14px;color:rgba(255,255,255,.8);text-align:center}
+.lvc{position:relative;height:540px;border-radius:14px;background-size:cover;background-position:center;overflow:hidden;transition:transform 1.2s var(--ease)}
+.lvc:hover{transform:translateY(-8px)}
+.lvc:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.55))}
+.lvc .o{position:absolute;left:12px;right:12px;bottom:12px;background:var(--cr);color:var(--ink);border-radius:8px;padding:20px}
+.lvc .o small{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#777}
+.lvc .o b{display:block;font:400 15px/1.4 var(--sans);margin-top:10px}
+.lvc .o span{display:block;margin-top:16px;padding-top:12px;border-top:1px solid rgba(0,0,0,.1);font-size:13px;color:#666}
+.lvc .o em{font-style:normal;font:200 30px/1 var(--sans);letter-spacing:-.04em;color:#111;display:block;margin-top:4px}
+/* trip card */
+.tripw{padding:0 0 40px}
+.trip{height:100vh;min-height:640px;background:transparent}
+.trip .pin2{position:relative;padding-top:calc(72px + 2vh)}
+.trip .glow{inset:calc(72px + 1vh) 20px 2vh;border-radius:14px;background:#071746;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.trip .hd .tg{color:rgba(255,255,255,.6)}
+.trip .th{font:200 clamp(38px,min(5.4vw,8.5vh),84px)/.95 var(--sans);letter-spacing:-.05em;margin-top:12px}
+.fc{background:var(--cr)!important}
+.fc .pay{background:#2558D9!important;color:#fff!important}
+.fc .bar i{background:#2558D9!important}
+.ms .row.c span{color:#2558D9!important}
+/* spotlight: the pin */
+.s5{padding:140px 0}
+.s5 .g{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start;position:relative}
+.s5 h2{font:200 clamp(52px,5.6vw,84px)/1 var(--sans);letter-spacing:-.05em;margin-top:14px}
+.pq{font:300 clamp(20px,1.7vw,26px)/1.35 var(--sans);letter-spacing:-.015em;max-width:440px;margin-top:18px;min-height:4.1em;color:#fff}
+.pq .caret{display:inline-block;width:2px;height:1em;background:#fff;margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+.fcard.act{box-shadow:0 40px 80px -20px rgba(0,0,0,.8)}
+
+.s5 .cnt{font:200 clamp(64px,7vw,110px)/1 var(--sans);letter-spacing:-.05em;margin-top:60px;padding-left:30px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.85)}
+.cx{font-size:14px;line-height:1.55;color:rgba(255,255,255,.85);max-width:320px;margin-top:14px;padding-left:30px}
+.ps{list-style:none;margin-top:22px}
+.ps li{display:flex;gap:18px;padding:14px 0;border-top:1px solid rgba(255,255,255,.22);font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+.ps li span{font-size:12px;opacity:.6;padding-top:3px}
+.ps li b{display:block;font:300 21px/1.2 var(--sans);letter-spacing:-.02em;color:#fff;margin-bottom:3px}
+.s5 .cp{position:relative;height:330px;border-radius:14px;background:url(../../img/pin-divers.jpg) center 45%/cover;overflow:hidden}
+.s5 .cp .cd{position:absolute;left:12px;right:12px;bottom:12px;background:var(--cr);color:var(--ink);border-radius:10px;padding:18px;transform:translateY(40px);opacity:0;transition:transform 1.2s var(--ease) .4s,opacity 1s .4s}
+.s5 .cp.in .cd{transform:none;opacity:1}
+.s5 .cd b{font:600 19px var(--sans);letter-spacing:-.02em}
+.s5 .cd p{font-size:13px;color:#555;margin-top:6px}
+.s5 .cd a{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px;color:#555}
+.s5 .rt{padding-top:10px;font-size:13px;line-height:1.35;letter-spacing:.04em;text-transform:uppercase}
+.s5 .ghost{position:absolute;right:-20px;top:220px;font:200 clamp(56px,6.4vw,100px)/1 var(--sans);letter-spacing:-.05em;color:rgba(255,255,255,.16);white-space:nowrap;pointer-events:none;will-change:transform}
+/* shops: fanned cards */
+.s6{padding:140px 0;overflow:hidden}
+.s6 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.s6 h2{font:200 clamp(52px,6vw,96px)/.98 var(--sans);letter-spacing:-.05em;margin-top:14px}
+.s6 .sl{max-width:360px;font-size:15px;color:rgba(255,255,255,.75)}
+.s6 .rt .k{font-size:22px;font-weight:300;margin-top:14px}
+.s6 .rt small{display:block;font-size:12px;color:rgba(255,255,255,.6)}
+.s6 .rt h3{font:200 clamp(56px,6vw,96px)/1 var(--sans);letter-spacing:-.05em;margin-top:10px}
+.fan{position:relative;height:440px;margin-top:40px}
+.fcard{cursor:grab;touch-action:none;user-select:none;position:absolute;left:50%;top:30px;width:270px;height:360px;border-radius:14px;background-size:cover;background-position:center;overflow:hidden;transition:transform 1.4s var(--ease);box-shadow:0 30px 60px -20px #000}
+.fcard .o{position:absolute;left:10px;right:10px;bottom:10px;background:var(--cr);color:var(--ink);border-radius:8px;padding:14px}
+.fcard .o small{display:block;font:600 12px var(--sans);color:#2558D9;letter-spacing:.04em}
+.fcard .o small i{width:14px;height:14px;border-radius:50%;background:var(--coral)}
+.fcard .o b{display:block;font:500 16px/1.25 var(--sans);letter-spacing:-.01em;margin-top:6px}
+.fcard .o p{font-size:12.5px;line-height:1.4;color:#555;margin-top:6px}
+.fcard .o a{display:block;margin-top:8px;font-size:10px;color:#777}
+.s6 .cta{text-align:center;margin-top:10px}
+.s6 .cta a{display:inline-block;padding:10px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.25);font-size:12px;color:rgba(255,255,255,.75)}
+/* footer */
+footer{background:#071746;padding:70px 0 0;overflow:hidden}
+footer .g{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+footer .sub{max-width:420px}
+footer .fl{display:flex;gap:80px;justify-content:flex-end}
+footer .sub p{font-size:14px;max-width:300px;margin-top:16px;color:rgba(255,255,255,.85)}
+footer select,footer input{width:100%;height:42px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;padding:0 12px;font:400 13px var(--sans);margin-top:10px}
+footer select option{color:#111}
+footer .jb{margin-top:10px;height:42px;border-radius:6px;border:0;background:var(--coral);color:#2558D9;font:600 13px var(--sans);width:100%;cursor:pointer}
+footer h4{font:500 14px var(--sans);margin-bottom:14px}
+footer ul{list-style:none;font-size:13px;color:rgba(255,255,255,.75);display:grid;gap:12px;align-content:start}
+footer .soc{display:grid;gap:12px;font-size:11px;font-weight:600;letter-spacing:.04em}
+footer .ln2{border-top:1px solid rgba(255,255,255,.18);margin-top:50px}
+footer .mark{position:relative;padding:40px 0 0;overflow:hidden}
+footer .mark b{display:block;font:200 200px/.74 var(--sans);letter-spacing:-.06em;color:#fff;white-space:nowrap;transform:translateY(30%);opacity:0;transition:transform 1.6s var(--ease),opacity 1.2s;padding-top:.04em}
+footer .lm{font:200 clamp(30px,3.6vw,56px)/1.1 var(--sans);letter-spacing:-.04em;color:#fff;margin-bottom:14px;opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+footer .mark.in .lm{opacity:1;transform:none}
+footer .mark.in b{transform:none;opacity:1}
+footer .mark small{position:absolute;right:0;top:20px;font-size:13px}
+footer .mark i{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.6);padding:22px 0 28px}
+@media(max-width:1000px){.nav ul{display:none}.s3 .g,.s5 .g,.wide{grid-template-columns:1fr}.caps{grid-template-columns:1fr;gap:10px;bottom:24px}.caps p{justify-self:start!important}.thumb{display:none}.fc{display:none}footer .g{grid-template-columns:1fr 1fr}.s5 .ghost{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* memories, made forever: centred story, one big photo with the pin card, four steps in a row */
+.s5 .mhd{text-align:center;max-width:820px;margin:0 auto}
+.s5 .mhd h2{margin-top:14px}
+.s5 .mhd .pq{margin:22px auto 0;max-width:620px;min-height:2.8em}
+.mst{position:relative;margin-top:50px;height:clamp(420px,62vh,620px);border-radius:16px;background:url(../../img/pin-divers.jpg) center 42%/cover;overflow:hidden}
+.mst:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,23,70,.45),rgba(7,23,70,0) 55%)}
+.pcard{position:absolute;z-index:2;left:clamp(16px,4vw,50px);bottom:clamp(16px,4vw,50px);width:min(380px,calc(100% - 32px));background:#fff;color:#0A1F5C;border-radius:14px;padding:22px 24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:translateY(40px);opacity:0;transition:transform 1.2s var(--ease) .3s,opacity 1s .3s}
+.mst.in .pcard{transform:none;opacity:1}
+.pc1,.pc2{display:flex;justify-content:space-between;font-size:12px;color:#4A5680}
+.pc1 span:first-child{font-weight:600;color:#2558D9;letter-spacing:.04em;text-transform:uppercase}
+.pno{white-space:nowrap;font:200 clamp(44px,4vw,60px)/1 var(--sans);letter-spacing:-.05em;margin-top:14px;font-variant-numeric:tabular-nums}
+.pno b{font-weight:200}
+.pc2{margin-top:12px;padding:10px 0;border-top:1px solid #E3E8F5;border-bottom:1px solid #E3E8F5}
+.pcard p{font-size:13.5px;line-height:1.5;color:#4A5680;margin-top:12px}
+.pcard a{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:19px;background:#2558D9;color:#fff;font:600 13px var(--sans);margin-top:14px}
+.ps4{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
+.ps4 li{border-top:1px solid rgba(255,255,255,.35);padding-top:18px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.82)}
+.ps4 span{display:block;font-size:12px;opacity:.6}
+.ps4 b{display:block;font:300 22px/1.2 var(--sans);letter-spacing:-.02em;color:#fff;margin:10px 0 6px}
+@media(max-width:1000px){.ps4{grid-template-columns:1fr 1fr}.mst{height:560px}.mst:after{background:linear-gradient(0deg,rgba(7,23,70,.5),rgba(7,23,70,0) 60%)}}
+@media(max-width:600px){.ps4{grid-template-columns:1fr}.s5 .mhd .pq{min-height:5.5em}}
+
+/* founders: bigger portraits with a short blurb each */
+.fds .fhd{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.fds .fhd p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.82);max-width:480px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px}
+.fperson{display:grid;grid-template-columns:170px 1fr;gap:0 26px;align-items:start}.fperson>*:not(i){grid-column:2}.fperson i{grid-row:1/span 3;display:grid;place-items:center;width:170px;height:170px;border-radius:50%;text-align:center;background:#2a3f8f center 25%/cover;font:500 13px var(--sans);font-style:normal;color:rgba(255,255,255,.6)}
+.fperson b{display:block;font:300 30px/1.1 var(--sans);letter-spacing:-.03em;margin-top:8px}
+.fperson span{display:block;font-size:13px;color:rgba(255,255,255,.65);margin-top:6px}
+.fperson p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.82);margin-top:14px;max-width:520px}
+.fds .dr{display:block;margin-top:30px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+@media(max-width:800px){.fperson{grid-template-columns:110px 1fr;gap:0 18px}.fperson i{width:110px;height:110px}.fds .fhd,.fg{grid-template-columns:1fr}.fds .fhd{gap:20px}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"><a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 100 100"><circle cx="42" cy="66" r="17" fill="none" stroke="#fff" stroke-width="8"/><circle cx="62" cy="37" r="10" fill="none" stroke="#fff" stroke-width="7"/><circle cx="47" cy="17" r="5.5" fill="#fff"/></svg></a>
+ <ul><li><a href="#how">Meet EVER</a></li><li><a href="#list">The List</a></li><li><a href="#levels">Ways to go</a></li><li><a href="#trip">Your trip</a></li><li><a href="#pin">The pin</a></li><li><a href="#shops">Dive shops</a></li><li><a href="#founders">Founders</a></li></ul>
+ <div class="r"><a href="#join">Join the beta</a></div></nav>
+
+<!-- 1. Hero -->
+<header class="hero" id="top">
+ <div class="fig" id="fig"></div>
+ <div class="word w1" id="w1">EV</div>
+ <div class="word w2" id="w2">ER</div>
+ <div class="hb"><div class="rv"><div class="cd2">You can dive <span class="rot" id="rot"><span class="on">the Silfra fissure.</span><span>the edge of the Blue Hole.</span><span>Saint Helena.</span><span>Tahiti.</span><span>Zanzibar.</span><span>Ras Mohammed.</span></span></div><p class="tg" style="margin-top:14px">The world’s best dive trips, planned, priced and ready to book,<br>with memories made for<em class="ev">ever</em>.</p></div><a class="jb2 rv" href="#join">Join the beta</a></div>
+</header>
+
+<!-- How it works: live it, love it, dive it -->
+<section class="how" id="how">
+ <div class="hhead wrap"><div class="tg">\\ Dive it, live it, love it</div><h2 class="mh">One app that will take you from the dive you dream about to the dive you’ll never forget.</h2></div>
+ <div class="hrun" id="hrun"><div class="hpin wrap">
+ <div class="steps2" id="hs">
+  <div class="st2 on"><small>01 · Dive it</small><h3>Book it in minutes.</h3><p>Pick a dive on the List, choose your dates and level, bring a buddy or travel solo, and pay a deposit in your own currency.</p></div>
+  <div class="st2"><small>02 · Live it</small><h3>Your whole trip, in your pocket.</h3><p>The countdown, what to do before you go, your guide and every document, in one place.</p></div>
+  <div class="st2"><small>03 · Love it</small><h3>Kept for<em class="ev">ever</em>.</h3><p>Your numbered pin and the dive kept in your collection. Then the next one on your list.</p></div>
+  <div class="st2"><small>04 · Ask EVER</small><h3>Supported, every step of the way.</h3><p>By voice or text. Want a real person? The chat connects you straight to Rachel or Ian.</p></div>
+ </div>
+ <div class="ticks" id="ticks"><i></i><i></i><i></i><i></i></div>
+ <div class="hbox2" id="hbox"><div class="dev2 device"><div class="scrn"><div class="app" id="app">
+  <div class="sbar"><span>9:41</span><i class="island"></i><span class="sig"><b></b><b></b><b></b><b></b></span></div>
+
+  <div class="f on" data-f="0">
+   <div class="hero3" style="background-image:url(../../img/silfra-hero.jpg)"><div class="nav3"><span class="cb">‹</span><span class="cb">♡</span></div><div class="ht"><small>Thingvellir, Iceland</small><h5>Silfra</h5><p>Drift between two continents in water so clear it feels like flying.</p></div></div>
+   <div class="body3">
+    <div class="stats"><div><b>5</b><span>nights</span></div><div><b>4</b><span>dives</span></div><div><b>2–4°C</b><span>water</span></div></div>
+    <ul class="incl"><li>Stay in Reykjavik and at Thingvellir</li><li>4 guided dives, drysuit supplied</li><li>Transfers included</li></ul>
+    <div class="ready"><i>✓</i><div><b>You’re ready for Silfra</b><span>Drysuit certified · 46 logged dives</span></div></div>
+   </div>
+   <div class="bar3"><div><small>From, per person</small><b>A$4,890</b></div><span class="btn3">Choose dates</span></div>
+  </div>
+
+  <div class="f" data-f="1">
+   <div class="top3"><span class="cb l">‹</span>Choose dates<span></span></div><div class="prog"><i class="d"></i><i></i><i></i><i></i></div>
+   <h6>When do you want to go?</h6>
+   <div class="months"><span>Aug</span><span class="on">Sep</span><span>Oct</span></div>
+   <div class="opt"><div><b>1 – 6 Sep</b><span>Wed to Mon · 5 nights</span></div><em>6 spots left</em></div>
+   <div class="opt sel"><div><b>15 – 20 Sep</b><span>Wed to Mon · 5 nights</span></div><em class="hot">4 spots left</em></div>
+   <div class="opt"><div><b>29 Sep – 4 Oct</b><span>Wed to Mon · 5 nights</span></div><em>8 spots left</em></div>
+   <div class="bar3"><div><small>Silfra · Signature</small><b>A$4,890</b></div><span class="btn3">Continue</span></div>
+  </div>
+
+  <div class="f" data-f="2">
+   <div class="top3"><span class="cb l">‹</span>Choose your level<span></span></div><div class="prog"><i class="d"></i><i class="d"></i><i></i><i></i></div>
+   <h6>Same dive. Your level.</h6>
+   <div class="opt col sel"><div class="r"><b>Signature</b><b>A$4,890</b></div><span>Boutique hotel, a small group of up to 8</span></div>
+   <div class="opt col"><div class="r"><b>Premium</b><b>A$6,450</b></div><span>Lakeside lodge, private transfers, dive photographer</span></div>
+   <div class="opt col"><div class="r"><b>Private</b><b>A$9,800</b></div><span>Your own guide and driver, any dates</span></div>
+   <div class="bar3"><div><small>Per person</small><b>A$4,890</b></div><span class="btn3">Continue</span></div>
+  </div>
+
+  <div class="f" data-f="3">
+   <div class="top3"><span class="cb l">‹</span>Who’s diving?<span></span></div><div class="prog"><i class="d"></i><i class="d"></i><i class="d"></i><i></i></div>
+   <h6>Bring a buddy, or come solo.</h6>
+   <div class="card3"><div class="who"><i style="background-image:linear-gradient(#2558D933,#2558D933)"></i><div><b>You</b><span>Advanced · 46 dives · drysuit certified</span></div><em class="ok">✓</em></div>
+    <div class="who"><i class="ini">M</i><div><b>Mia</b><span>Invite sent · pays her own deposit</span></div><em class="inv">Invited</em></div></div>
+   <div class="opt"><div><b>Travelling solo?</b><span>We’ll match you with a roommate</span></div><em class="tog"></em></div>
+   <div class="add">+ Add a buddy</div>
+   <div class="bar3"><div><small>2 divers · per person</small><b>A$4,890</b></div><span class="btn3">Review</span></div>
+  </div>
+
+  <div class="f" data-f="4">
+   <div class="top3"><span class="cb l">‹</span>Pay your deposit<span></span></div><div class="prog"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></div>
+   <h6>Almost there.</h6>
+   <div class="card3 sum"><div class="st"><i style="background-image:url(../../img/silfra-hero.jpg)"></i><div><b>Silfra · Signature</b><span>15 – 20 Sep 2027 · 2 divers</span></div></div>
+    <div class="r"><span>Your trip</span><b>A$4,890</b></div><div class="r"><span>Deposit today</span><b>A$1,000</b></div><div class="r"><span>Balance, due 17 Jun 2027</span><b>A$3,890</b></div></div>
+   <p class="fine3">Prices in AUD, locked today. Mia pays her own share.</p>
+   <div class="bar3 one"><span class="btn3 wide">Pay A$1,000</span></div>
+  </div>
+
+  <div class="f dark" data-f="5">
+   <div class="full" style="background-image:url(../../img/silfra-hero.jpg)"></div>
+   <div class="wm3">EVER</div>
+   <div class="gone"><small>Silfra · 15 – 20 Sep 2027</small><h5>You’re going.</h5><div class="cnt3"><b>284</b><span>days<br>to go</span></div></div>
+   <div class="glass3"><div class="nb"><small>Divers</small><b>346</b></div><div><b>346 EVER divers have dived Silfra</b><span>Your numbered pin is earned in the water.</span></div></div>
+   <div class="bar3 one clear"><span class="btn3 wide">Open my trip</span></div>
+  </div>
+
+  <div class="f" data-f="6">
+   <div class="hero3 short" style="background-image:url(../../img/silfra-wide-xl.jpg)"><div class="ht row"><div><small>Your next dive</small><h5>Silfra</h5><span>15 – 20 Sep 2027</span></div><div class="big3"><b id="cd3">284</b><span>days to go</span></div></div></div>
+   <div class="body3 up"><b class="h7">Getting ready</b>
+    <div class="todo done"><i>✓</i><div><b>Drysuit refresher</b><span>Deep Blue Divers · your home shop</span></div></div>
+    <div class="todo done"><i>✓</i><div><b>Airport transfer</b><span>Keflavik pick-up, confirmed</span></div></div>
+    <div class="todo"><i></i><div><b>Balance A$3,890</b><span>Due 17 June · pay any time</span></div></div>
+    <div class="todo"><i></i><div><b>Meet your guide</b><span>Sigga has guided Silfra 400+ times</span></div></div>
+   </div>
+   <div class="tabs3"><span>Dive it</span><span class="on">Live it</span><span>Love it</span><span>You</span></div>
+  </div>
+
+  <div class="f dark" data-f="7">
+   <div class="full" style="background-image:url(../../img/silfra-hero.jpg)"></div>
+   <div class="lv3"><small>Love it</small></div>
+   <div class="kept"><small>Thingvellir, Iceland · 16 September 2027</small><div class="r"><h5>Silfra</h5><div class="pin3"><small>No.</small><b id="pn3">0001</b></div></div>
+    <div class="ks"><div><b>18 m</b><span>depth</span></div><div><b>3°C</b><span>water</span></div><div><b>Mia</b><span>buddy</span></div></div>
+    <p>“So clear we could see the other continent.”</p>
+    <div class="coll"><span>2 of 20 dives kept</span><i class="k" style="background-image:url(../../img/silfra-hero.jpg)"></i><i class="k" style="background-image:url(../../img/red-sea-anthias.jpg)"></i><i></i><i></i><i></i></div></div>
+   <div class="tabs3 dk"><span>Dive it</span><span>Live it</span><span class="on">Love it</span><span>You</span></div>
+  </div>
+
+  <div class="f dark" data-f="8"><div class="as" id="as">
+   <div class="atop"><span class="x">×</span>Ask EVER<span></span></div>
+   <div class="you">You asked</div><div class="q" id="aq"></div>
+   <div class="a" id="aa"></div>
+   <div class="foot"><span id="af">Based on your Silfra trip, 15 September</span><span>Sources</span></div>
+   <div class="chat"><i style="background-image:linear-gradient(#2558D933,#2558D933)"></i><div><b>Chat with a real person</b><span>Rachel or Ian, usually within the hour</span></div><em>›</em></div>
+   <div class="wave" id="wv"></div><div class="mic"><i></i></div>
+  </div></div>
+ </div></div></div></div>
+</div></div></section>
+
+
+
+
+<!-- 3. The List, full bleed -->
+<section class="reel" id="list">
+ <div class="slides" id="slides"></div>
+ <div class="rtl tg">\\ First 20 destinations</div>
+ <a class="rtr arrow" href="#join">See all 20 ↗</a>
+ <div class="rc">
+  <div class="where tg" id="where"></div>
+  <h2 class="say" id="say"></h2>
+  <div class="facts" id="facts"></div>
+  <div class="from" id="from"></div>
+ </div>
+ <div class="dots" id="dots"></div>
+</section>
+
+
+<!-- Three ways to go -->
+<section class="s4" id="levels"><div class="wrap">
+ <div class="top"><div><div class="tg">\\ Three ways to go</div><h2>Dive Your Way</h2></div><p class="sl rv">Same water, same dives. Choose how you live around them. Here’s what changes at each level.</p></div>
+ <div class="lvg">
+  <div class="lvx rv" style="transition-delay:0.0s"><div class="lh"><small>Signature</small><p>The classic way to dive it.</p></div><ul><li><span>Who you dive with</span>A small group of up to 8</li><li><span>Dates</span>Set departures</li><li><span>Where you stay</span>A handpicked boutique stay</li><li><span>The diving</span>Every dive guided</li><li><span>Transfers</span>Shared</li><li><span>Your photos</span><i>Not included</i></li></ul></div>
+  <div class="lvx hi rv" style="transition-delay:0.1s"><div class="lh"><small>Premium</small><p>The same dives, done beautifully.</p></div><ul><li><span>Who you dive with</span>The same small group</li><li><span>Dates</span>Set departures</li><li><span>Where you stay</span>The best stay at the destination</li><li><span>The diving</span>Every dive guided</li><li><span>Transfers</span>Private</li><li><span>Your photos</span>A dive photographer</li></ul></div>
+  <div class="lvx rv" style="transition-delay:0.2s"><div class="lh"><small>Private</small><p>Entirely your own.</p></div><ul><li><span>Who you dive with</span>Just you and yours</li><li><span>Dates</span>Any dates you choose</li><li><span>Where you stay</span>The best room at the best stay</li><li><span>The diving</span>Your own guide, at times you choose</li><li><span>Transfers</span>Private, with your own driver</li><li><span>Your photos</span>A dive photographer</li></ul></div>
+ </div>
+ <p class="allin rv">Every level includes a vetted operator, Ask EVER, Rachel or Ian one message away, and your numbered pin. Prices depend on the dive. Flights are not included.</p>
+</div></section>
+<!-- 4. Your whole trip, in your pocket -->
+<div class="tripw"><section class="trip" id="trip"><div class="pin2">
+ <div class="glow"></div>
+ <div class="hd"><h2 class="th">Your Whole Dive Trip - In Your Pocket.</h2></div>
+ <div class="tstage" id="tstage">
+ <div class="tphone device" id="tphone"><div class="scrn"><div class="ms">
+  <div class="top"><span>My trip</span><span>15 to 20 Sep 2027</span></div>
+  <div class="hero2"><div>Silfra<small>Signature · 2 divers</small></div></div>
+  <div class="cd"><b>120</b><span>days to go</span></div>
+  <div class="row c">Payments<span>Balance due 17 Jun</span></div>
+  <div class="row">Itinerary<span>5 nights</span></div>
+  <div class="row">Documents<span>4 ready</span></div>
+  
+  <div class="row">Before you go<span>3 of 4 done</span></div><div class="row">Your guide<span>Sigga</span></div><div class="row">Talk to Rachel or Ian<span>Any time</span></div>
+ </div></div></div>
+ <div class="fc" data-x="-380" data-y="-70" data-r="-8"><h4>Payments</h4><div class="big">A$3,890</div><div class="sm">Balance, due 17 June 2027</div><div class="bar"><i></i></div><ul><li class="ok">Deposit<span>A$1,000 paid</span></li><li class="due">Balance<span>Due 17 Jun</span></li></ul><div class="pay">Pay the balance</div></div>
+ <div class="fc" data-x="380" data-y="-80" data-r="7"><h4>Itinerary</h4><div style="margin-top:10px"><div class="day"><b>Day 1</b>Arrive Reykjavik, private transfer to your hotel</div><div class="day"><b>Day 2</b>Silfra dives 1 and 2, drysuit briefing first</div><div class="day"><b>Day 3</b>Silfra at first light, then Davidsgja</div><div class="day"><b>Day 4</b>Free day, northern lights tour</div></div></div>
+ <div class="fc" data-x="-330" data-y="150" data-r="5"><h4>Documents</h4><ul><li>Your itinerary<span>PDF</span></li><li>Invoice and receipts<span>PDF</span></li><li>Transfer vouchers<span>PDF</span></li><li>Dive briefing<span>New</span></li></ul></div>
+ <div class="fc" data-x="340" data-y="150" data-r="-6"><h4>Your guide</h4><div class="guide"><div class="av"></div><div><b style="font-size:15px">Sigga</b><div class="sm" style="margin-top:2px">Silfra guide, 2,400 dives</div></div></div><div class="msg">See you on the 16th! Bring warm socks for under the drysuit.</div></div>
+ </div>
+ <div class="tcap rv">Payments, itinerary, documents and your guide. All in one place, from the day you book.</div>
+</div></section></div>
+
+<!-- 5. The pin -->
+<section class="s5" id="pin"><div class="wrap">
+ <div class="mhd"><div class="tg">\\ Share it with your friends</div><h2>Memories, Made Forever</h2>
+  <p class="pq"><span id="pq">Every dive on the List has its own collectable pin, numbered in the order EVER divers complete it.</span><i class="caret"></i></p></div>
+ <div class="mst rv" id="cp">
+  <div class="pcard"><div class="pc1"><span>Silfra</span><span>Thingvellir, Iceland</span></div>
+   <div class="pno">No. <b id="pc">0001</b></div>
+   <div class="pc2"><span>16 Sep 2027</span><span>18 m</span><span>Drysuit</span></div>
+   <p>346 EVER divers dived Silfra before you. This number is yours, and no one will ever have it again.</p>
+   <a>Share your pin</a></div>
+ </div>
+ <ol class="ps4">
+  <li class="rv"><span>01</span><b>You dive it</b>Your guide marks your dive done on the day. That’s when your number is given, never when you book.</li>
+  <li class="rv"><span>02</span><b>Minutes later</b>Your pin appears in the app with your number, the date, your depth and a photo, ready to share.</li>
+  <li class="rv"><span>03</span><b>Two weeks later</b>The enamel pin arrives at home in its box, with your number on the back.</li>
+  <li class="rv"><span>04</span><b>Collect them all</b>Every dive on your list is a space in your collection, waiting to be filled.</li>
+ </ol>
+</div></section>
+
+<!-- 6. Dive shops -->
+<section class="s6" id="shops">
+ <div class="wrap top"><div><div class="tg">\\ For dive shops</div><h2>Built With Dive Shops&nbsp;-<br>Not Around Them</h2></div>
+  <div class="srt"><p class="sl">Five reasons shops choose EVER over a wholesaler.</p><div class="snav"><button id="sprev" aria-label="Previous reason">&#8592;</button><div class="scount"><b id="scn">01</b> / 05</div><button id="snext" aria-label="Next reason">&#8594;</button></div></div></div>
+ <div class="fan" id="fan" tabindex="0" aria-label="Five reasons, swipe or use the arrows">
+  <div class="fcard" style="background-image:url(../../img/silfra-hero.jpg)"><div class="o"><small>01</small><b>Easy to host</b><p>Pick a dive, set your dates and share your link. No quotes, no waiting: EVER does the bookings and paperwork.</p></div></div>
+  <div class="fcard" style="background-image:url(../../img/red-sea-anthias.jpg)"><div class="o"><small>02</small><b>No chasing money</b><p>Your divers book and pay EVER themselves. You never collect names or deposits.</p></div></div>
+  <div class="fcard" style="background-image:url(../../img/divers-group.jpg)"><div class="o"><small>03</small><b>Trips that fill</b><p>See how many of your divers want each dive, share live spots, and EVER fills spare places.</p></div></div>
+  <div class="fcard" style="background-image:url(../../img/blue-hole.jpg)"><div class="o"><small>04</small><b>Paid sooner</b><p>Commission on every trip, paid once deposits are non-refundable, not months after travel.</p></div></div>
+  <div class="fcard" style="background-image:url(../../img/whale-shark.jpg)"><div class="o"><small>05</small><b>Students for life</b><p>When a diver needs a course, EVER refers them to your shop, and you keep 100% of what they pay you.</p></div></div>
+ </div>
+ <div class="wrap sfoot"><div class="sbar"><i id="sbar"></i></div><a class="scta" href="#join">Become a partner shop</a></div>
+</section>
+
+
+<!-- Founders -->
+<section class="fds" id="founders"><div class="wrap">
+ <div class="fhd"><div><div class="tg">\\ The founders</div><h2>Made By Divers&nbsp;-<br>For Divers</h2></div>
+  <p class="rv">We’ve spent years watching divers put off the dive at the top of their list because booking it was too hard. EVER is the fix: the world’s best dives, priced, planned and looked after by people who dive them.</p></div>
+ <div class="fg">
+  <div class="fperson rv"><i style="background-image:linear-gradient(#2558D933,#2558D933)"></i><b>Rachel</b><span>Co-founder · brand and product</span>
+   <p>Rachel has spent years in dive travel, working side by side with dive shops across Australia and New Zealand. She shapes how EVER looks, feels and works, so booking the dive of a lifetime feels as good as doing it.</p></div>
+  <div class="fperson rv"><i class="ph">Photo to come</i><b>Ian</b><span>Co-founder · destinations and every trip on the List</span>
+   <p>Ian plans dive trips for a living and has sent divers to the world’s best sites for years. He chooses every dive on the List and the operators behind it, and he is one message away for anyone travelling with EVER.</p></div>
+ </div>
+ <span class="dr">Draft words, for Rachel and Ian to write</span>
+</div></section>
+<footer id="join"><div class="wrap">
+ <div class="g">
+  <div class="sub"><svg width="22" height="22" viewBox="0 0 100 100"><circle cx="42" cy="66" r="17" fill="none" stroke="#fff" stroke-width="8"/><circle cx="62" cy="37" r="10" fill="none" stroke="#fff" stroke-width="7"/><circle cx="47" cy="17" r="5.5" fill="#fff"/></svg><p>Join the beta for first pick of departures and the lowest pin numbers.</p>
+   <div class="ff">
+   <input type="email" placeholder="Email address" aria-label="Email address"><button class="jb">Join the beta</button></div></div>
+  <div class="fl"><ul><li>The List</li><li>Your trip</li><li>The pin</li><li>For dive shops</li></ul><ul><li>Prices and payments</li><li>Questions</li><li>Booking terms</li><li>Privacy</li></ul></div>
+ </div>
+ <div class="ln2"></div>
+ <div class="mark" id="mark"><div class="lm">Dive into memories that last for</div><b>EVER</b><i>EVER is a working name · Mock-up, December 2026 · Prices and dates are samples</i></div>
+</div></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv,#bigh,#cp,#mark').forEach(e=>io.observe(e));
+requestAnimationFrame(()=>setTimeout(()=>{$('.hero').classList.add('in');$$('.hero .rv').forEach((e,i)=>{e.style.transitionDelay=(0.8+i*.12)+'s';e.classList.add('in')})},80));
+addEventListener('scroll',()=>$('#nav').classList.toggle('s',scrollY>40),{passive:true});
+// you can dive...
+const RT=$$('#rot>span');let ri=0;setInterval(()=>{RT[ri].classList.remove('on');RT[ri].classList.add('out');const o=RT[ri];setTimeout(()=>o.classList.remove('out'),1000);ri=(ri+1)%RT.length;RT[ri].classList.add('on')},2600);
+// the List, full bleed
+const R=[['silfra-wide-xl.jpg','55% 50%','Silfra, Iceland','The water is two degrees. You can see a hundred metres. You are floating between two continents.',[['2 to 4°C','water'],['100 m+','visibility'],['Drysuit','required']],'A$4,890'],
+ ['red-sea-xl.jpg','50% 50%','Ras Mohammed, Egypt','A wall drops into the blue. Thousands of anthias turn at once, and the current carries you past it all.',[['24 to 28°C','water'],['Drift','diving'],['Boat','dives']],'A$3,290'],
+ ['blue-hole-xl.jpg','50% 50%','The Blue Hole, Belize','From the air, a perfect circle. At forty metres, ancient stalactites hang in the dark.',[['40 m','depth'],['Advanced','divers'],['Boat','dives']],'A$4,150'],
+ ['whale-shark-xl.jpg','40% 50%','Saint Helena, South Atlantic','Halfway across the Atlantic, the biggest fish in the sea swims right up to you.',[['Whale sharks','in season'],['December to April','best months'],['Remote','island']],'A$5,600']];
+const SL=$('#slides'),SAY=$('#say'),WH=$('#where'),FA=$('#facts'),FR=$('#from'),DT=$('#dots');
+SL.innerHTML=R.map(r=>`<div class="slide" style="background-image:url(../../img/${r[0]});background-position:${r[1]}"></div>`).join('');
+DT.innerHTML=R.map((r,i)=>`<button class="dot" data-i="${i}"><i></i>${r[2].split(',')[0]}</button>`).join('');
+const SS=[...SL.children],DD=[...DT.children];let rc=-1,rtimer;
+function showR(i){rc=i;SS.forEach((x,k)=>x.classList.toggle('on',k===i));DD.forEach((d,k)=>{d.classList.remove('on');d.classList.toggle('done',k<i)});void DT.offsetWidth;DD[i].classList.add('on');
+ const r=R[i];WH.textContent='\\\\ '+r[2];SAY.classList.remove('go');SAY.innerHTML=r[3].split(' ').map((w,k)=>`<span style="transition-delay:${k*45}ms">${w}</span>`).join(' ');
+ FA.innerHTML=r[4].map(f=>`<span><b>${f[0]}</b> ${f[1]}</span>`).join('')+`<span class="fp2">Signature from <b>${r[5]}</b></span>`;
+ 
+ requestAnimationFrame(()=>requestAnimationFrame(()=>SAY.classList.add('go')));clearTimeout(rtimer);if(!reduce)rtimer=setTimeout(()=>showR((rc+1)%R.length),7000)}
+DD.forEach(d=>d.addEventListener('click',()=>showR(+d.dataset.i)));showR(0);
+// trip
+const trip=$('#trip'),cards=$$('.fc'),tph=$('#tphone'),tstage=$('#tstage');let TS=1;
+function sizeTrip(){const H=tstage.clientHeight,W=tstage.clientWidth;const w=Math.min(300,(H-14)*740/1658+14);tph.style.width=w+'px';const sc=tph.querySelector('.scrn'),ms=tph.querySelector('.ms');ms.style.transform=`scale(${sc.clientWidth/208})`;TS=Math.max(.6,Math.min(1.15,Math.min(H/500,W/1100)));}
+addEventListener('resize',sizeTrip);sizeTrip();
+const ease=t=>1-Math.pow(1-t,3);
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return Math.min(.9999,Math.max(0,-r.top/h))}
+let tpRun=0;function tripPlay(){if(reduce){tripMotion(1);return}const id=++tpRun,t0=performance.now();const f=t=>{if(id!==tpRun)return;const k=Math.min(1,(t-t0)/3600);tripMotion(k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+new IntersectionObserver(es=>{if(es[0].isIntersecting)tripPlay();else{tpRun++;tripMotion(0)}},{threshold:.45}).observe(trip);
+function tripMotion(p){tph.style.transform=`translate(-50%,-50%) rotateY(${(p-.5)*-14}deg) rotateX(${6-p*6}deg) scale(${1-.04*Math.min(1,p*2)})`;
+ cards.forEach((c,i)=>{const s=.08+i*.14,k=ease(Math.min(1,Math.max(0,(p-s)/.26)));const x=+c.dataset.x*k*Math.max(TS,.85),y=+c.dataset.y*k*TS,r=+c.dataset.r*k;c.style.opacity=Math.min(1,k*2.2);c.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) translateZ(${k*80}px) rotateY(${r*1.4}deg) rotateZ(${r*.35}deg) scale(${(.55+.45*k)*Math.min(1,TS)})`;});}
+
+// how it works: scroll drives the app, one diver's Silfra trip
+const how=$('#hrun'),HS=$$('#hs > .st2'),TK=$$('#ticks i'),APF=$$('#app .f'),APP=$('#app');let fcur=0;
+function sizeApp(){const sc=$('.dev2 .scrn');APP.style.transform=`scale(${sc.clientWidth/300})`}addEventListener('resize',sizeApp);sizeApp();addEventListener('load',sizeApp);new ResizeObserver(sizeApp).observe($('.dev2 .scrn'));
+let cdT=null,pnT=null;
+function countTo(el,from,to,ms,pad){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);const v=Math.round(from+(to-from)*e);el.textContent=pad?String(v).padStart(4,'0'):v;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function showF(i){if(i===fcur)return;APF[fcur].classList.remove('on');APF[fcur].classList.toggle('gone-l',i>fcur);fcur=i;APF[i].classList.remove('gone-l');APF[i].classList.add('on');APP.classList.toggle('dk',APF[i].classList.contains('dark'));
+ if(i===6)countTo($('#cd3'),284,120,1400);if(i===7)countTo($('#pn3'),1,347,1600,true);}
+function howMotion(p){let st,sp,f;if(p<.48){st=0;sp=p/.48;f=Math.min(5,Math.floor(sp*6))}else if(p<.64){st=1;sp=(p-.48)/.16;f=6}else if(p<.8){st=2;sp=(p-.64)/.16;f=7}else{st=3;sp=(p-.8)/.2;f=8}
+ HS.forEach((l,j)=>l.classList.toggle('on',j===st));TK.forEach((t,j)=>{t.classList.toggle('done',j<st);t.style.setProperty('--p',j===st?(sp*100)+'%':'0%')});showF(f);
+ const was=askOn;askOn=st===3;if(askOn&&!was)runQ(qi);if(!askOn&&was)qi=(qi+1)%QA.length}
+// on phones the steps play by themselves
+const mob=matchMedia('(max-width:1000px)');let autoP=0;setInterval(()=>{if(mob.matches){autoP=(autoP+.025)%1;howMotion(autoP)}},400);
+
+// Ask EVER: the question types, the answer streams in, then the next
+const QA=[['What do I need to pack for Silfra in September?','Expect 2 to 4°C water and air near freezing. Bring your thickest undersuit layers and a warm hat for between dives. Your operator supplies the drysuit, hood and gloves.','Based on your Silfra trip, 15 September'],
+['Am I ready for Ras Mohammed?','Yes. With Advanced and 46 logged dives you’re ready. Expect current on the point, so your guide briefs you on drift diving before the first dive.','Based on your certification and log'],
+['Where can I dive in October?','Ras Mohammed is at its best: 27°C water and calm seas. 6 spots left on the 18 October departure, Signature from A$3,290.','Based on the List and your experience']];
+const AQ=$('#aq'),AA=$('#aa'),AF=$('#af'),WV=$('#wv');for(let i=0;i<22;i++)WV.appendChild(document.createElement('i'));const WB=[...WV.children];
+setInterval(()=>WB.forEach((b,i)=>b.style.height=(6+Math.abs(Math.sin(Date.now()/240+i*.7))*(i>4&&i<17?30:12))+'px'),180);
+
+let qi=0,qtimers=[],askOn=false,qStart=0;
+function runQ(i){qtimers.forEach(clearTimeout);qtimers=[];qi=i;qStart=performance.now();const [q,a,f]=QA[i];AQ.textContent='';AQ.classList.remove('done');AA.innerHTML='';AF.textContent=f;
+ [...q].forEach((ch,k)=>qtimers.push(setTimeout(()=>{AQ.textContent+=ch;if(k===q.length-1)AQ.classList.add('done')},300+k*38)));
+ const t0=300+q.length*38+500;a.split(' ').forEach((w,k)=>{const sp=document.createElement('span');sp.textContent=w+' ';AA.appendChild(sp);qtimers.push(setTimeout(()=>sp.classList.add('on'),t0+k*70))});
+ qtimers.push(setTimeout(()=>{if(askOn)runQ((qi+1)%QA.length)},t0+a.split(' ').length*70+3200));}
+
+
+// dive shops: the fan, and the visitor moves through it 01 to 05 (arrows, swipe, trackpad, click or keys)
+const FC=$$('.fcard'),SCN=$('#scn'),SBAR=$('#sbar'),FAN=$('#fan');let sA=0;
+function shops(n){sA=Math.max(0,Math.min(4,n));const sp=innerWidth<700?150:300;SBAR.style.width=((sA+1)/5*100)+'%';SCN.textContent='0'+(sA+1);$('#sprev').disabled=sA===0;$('#snext').disabled=sA===4;
+ FC.forEach((c,i)=>{const o=i-sA,on=o===0;c.style.transform=`translateX(calc(-50% + ${o*sp}px)) translateY(${on?-30:Math.abs(o)*34}px) rotate(${o*5}deg) scale(${on?1.06:.94})`;c.style.filter=on?'none':'brightness(.55)';c.style.zIndex=10-Math.abs(o);c.classList.toggle('act',on)})}
+$('#sprev').onclick=()=>shops(sA-1);$('#snext').onclick=()=>shops(sA+1);
+let swiped=false;FC.forEach((c,i)=>c.addEventListener('click',()=>{if(swiped){swiped=false;return}shops(i)}));
+FAN.addEventListener('keydown',e=>{if(e.key==='ArrowRight')shops(sA+1);if(e.key==='ArrowLeft')shops(sA-1)});
+let wAcc=0,wT=0;FAN.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const t=performance.now();if(t-wT<450)return;wAcc+=e.deltaX;if(Math.abs(wAcc)>30){shops(sA+(wAcc>0?1:-1));wAcc=0;wT=t}},{passive:false});
+let sx=null;FAN.addEventListener('pointerdown',e=>{sx=e.clientX});addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40){swiped=true;setTimeout(()=>swiped=false,50);shops(sA+(d<0?1:-1))}});
+addEventListener('resize',()=>shops(sA));shops(0);
+// the pin line: the cursor writes it, rubs it out, writes it again
+const PQ=$('#pq'),PTXT=PQ.textContent;let pqOn=false,pqRun=false;PQ.textContent='';
+async function pqLoop(){if(pqRun)return;pqRun=true;const w=ms=>new Promise(r=>setTimeout(r,ms));
+ while(pqOn){for(let i=1;i<=PTXT.length;i++){PQ.textContent=PTXT.slice(0,i);await w(34)}await w(3200);for(let i=PTXT.length;i>=0;i--){PQ.textContent=PTXT.slice(0,i);await w(12)}await w(500)}pqRun=false;PQ.textContent=PTXT}
+new IntersectionObserver(es=>{pqOn=es[0].isIntersecting;if(reduce){PQ.textContent=PTXT;return}if(pqOn)pqLoop()},{threshold:.3}).observe($('#pin'));
+function onScroll(){const y=scrollY;
+ if(!reduce){const k=Math.min(1,y/innerHeight);$('#w1').style.transform=`translateX(${-k*12}vw)`;$('#w2').style.transform=`translateX(${k*12}vw)`;$('#fig').style.transform=`translateY(${k*90}px) scale(${1+k*.06})`;
+  
+  
+  } else {tripMotion(1)}
+ if(!mob.matches)howMotion(reduce?0:prog(how));}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+let pd=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!pd){pd=true;const el=$('#pc'),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/2200),v=Math.round(1+346*(1-Math.pow(1-k,4)));el.textContent=String(v).padStart(4,'0');if(k<1)requestAnimationFrame(f)};reduce?el.textContent='0347':requestAnimationFrame(f)}},{threshold:.5}).observe($('#pc'));
+// footer wordmark: fill the column exactly, flush with the left edge
+function fitMark(){const m=$('#mark'),b=m.querySelector('b');const W=m.clientWidth;const c=document.createElement('canvas').getContext('2d');
+ const fs=200,sp=-.06*fs;c.font=`200 ${fs}px Inter`;const t='EVER';let x=0;for(let i=0;i<3;i++)x+=c.measureText(t[i]).width+sp;
+ const L=c.measureText('E').actualBoundingBoxLeft,R=c.measureText('R').actualBoundingBoxRight;const ink=L+x+R;const k=W/ink;
+ b.style.fontSize=(fs*k)+'px';b.style.marginLeft=(L*k)+'px'}
+document.fonts.ready.then(fitMark);addEventListener('resize',fitMark);
+if(location.hash==='#still'){$$('.rv,#bigh,#cp,#mark').forEach(e=>e.classList.add('in'))}
+</script>
+</body>
+</html>

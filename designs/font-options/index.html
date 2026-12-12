@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EVER font options</title>
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Instrument Serif';src:url(../../fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Instrument Serif';src:url(../../fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic}
+@font-face{font-family:'Cormorant Garamond';src:url(../../fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Cormorant Garamond';src:url(../../fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-300-normal.woff2) format('woff2');font-weight:300}
+@font-face{font-family:Manrope;src:url(../../fonts/manrope-latin-400-normal.woff2) format('woff2');font-weight:400}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#071746;color:#fff;font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{max-width:1320px;margin:0 auto;padding:56px 40px 10px}
+header h1{font:300 34px/1.1 Inter;letter-spacing:-.03em}
+header p{color:rgba(255,255,255,.7);margin-top:10px;max-width:640px}
+.opt{max-width:1320px;margin:0 auto;padding:40px 40px 20px}
+.lab{display:flex;gap:18px;align-items:flex-start;margin-bottom:18px}
+.lab b{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#2558D9;display:grid;place-items:center;font:600 16px Inter}
+.lab h2{font:500 20px Inter;letter-spacing:-.01em}
+.lab p{color:rgba(255,255,255,.7);font-size:14px;margin-top:2px;max-width:700px}
+.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.hero{position:relative;height:440px;border-radius:14px;overflow:hidden;background:url(../../img/hero-photo.jpg) 55% 42%/cover;padding:24px}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,23,70,.25),rgba(7,23,70,0) 30%,rgba(7,23,70,.1) 55%,rgba(7,23,70,.85))}
+.hero>*{position:relative;z-index:1}
+.wm{display:flex;justify-content:space-between;font-family:var(--ff);font-weight:var(--w);letter-spacing:var(--ls);font-size:calc(130px*var(--sc));line-height:.85}
+.wm span:last-child{margin-top:70px}
+.hl{position:absolute;left:24px;right:24px;bottom:76px;font-family:var(--ff);font-weight:var(--w);letter-spacing:var(--ls);font-size:calc(34px*var(--sc));line-height:1.05}
+.hero p{position:absolute;left:24px;bottom:22px;max-width:420px;font-size:13px;color:rgba(255,255,255,.85)}
+.hero p em,.blue em{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.12em;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.blue{height:440px;border-radius:14px;background:#2558D9;padding:28px}
+.blue small{display:block;font-size:12px;color:rgba(255,255,255,.75)}
+.hl2{font-family:var(--ff);font-weight:var(--w);letter-spacing:var(--ls);font-size:calc(34px*var(--sc));line-height:1.06;margin-top:10px}
+.sub{display:grid;grid-template-columns:1fr 150px;gap:18px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.25)}
+.hl3{font-family:var(--ff);font-weight:var(--w);letter-spacing:var(--ls);font-size:calc(40px*var(--sc));line-height:1;margin-top:8px}
+.sub p{font-size:13px;color:rgba(255,255,255,.85);margin-top:10px}
+.sub i{height:150px;border-radius:12px;background-size:cover;background-position:center}
+footer{max-width:1320px;margin:0 auto;padding:30px 40px 60px;color:rgba(255,255,255,.6);font-size:13px}
+@media(max-width:900px){.pair{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>EVER headline font options</h1><p>The same hero and section in four fonts. Body text stays Inter in every option, so only the headlines change.</p></header>
+
+<section class="opt">
+ <div class="lab"><b>A</b><div><h2>Now: Inter thin</h2><p>The current look. Clean and modern, but reads sporty, and Inter is used by many apps.</p></div></div>
+ <div class="pair">
+  <div class="hero" style="--ff:'Inter';--w:200;--ls:-.05em;--sc:1.0">
+   <div class="wm"><span>EV</span><span>ER</span></div>
+   <div class="hl">You can dive the edge of the Blue Hole.</div>
+   <p>The world’s best dive trips, planned, priced and ready to book, with memories made for<em>ever</em>.</p>
+  </div>
+  <div class="blue" style="--ff:'Inter';--w:200;--ls:-.05em;--sc:1.0">
+   <small>\\ Meet EVER</small>
+   <div class="hl2">One app that will take you from the dive you dream about to the dive you’ll never forget.</div>
+   <div class="sub">
+    <div><small>03 · Love it</small><div class="hl3">Memories, Made Forever</div><p>Every dive on the List has its own numbered pin, earned in the water and never bought.</p></div>
+    <i style="background-image:url(../../img/pin-divers.jpg)"></i>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="opt">
+ <div class="lab"><b>B</b><div><h2>Recommended: Instrument Serif</h2><p>An elegant serif for headlines, with Inter for everything else. Luxury travel, and it matches the italic “ever”.</p></div></div>
+ <div class="pair">
+  <div class="hero" style="--ff:'Instrument Serif';--w:400;--ls:-.02em;--sc:1.08">
+   <div class="wm"><span>EV</span><span>ER</span></div>
+   <div class="hl">You can dive the edge of the Blue Hole.</div>
+   <p>The world’s best dive trips, planned, priced and ready to book, with memories made for<em>ever</em>.</p>
+  </div>
+  <div class="blue" style="--ff:'Instrument Serif';--w:400;--ls:-.02em;--sc:1.08">
+   <small>\\ Meet EVER</small>
+   <div class="hl2">One app that will take you from the dive you dream about to the dive you’ll never forget.</div>
+   <div class="sub">
+    <div><small>03 · Love it</small><div class="hl3">Memories, Made Forever</div><p>Every dive on the List has its own numbered pin, earned in the water and never bought.</p></div>
+    <i style="background-image:url(../../img/pin-divers.jpg)"></i>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="opt">
+ <div class="lab"><b>C</b><div><h2>Classic serif: Cormorant Garamond</h2><p>More traditional and refined, like a five-star hotel. The most “old-world luxury” of the four.</p></div></div>
+ <div class="pair">
+  <div class="hero" style="--ff:'Cormorant Garamond';--w:500;--ls:-.01em;--sc:1.12">
+   <div class="wm"><span>EV</span><span>ER</span></div>
+   <div class="hl">You can dive the edge of the Blue Hole.</div>
+   <p>The world’s best dive trips, planned, priced and ready to book, with memories made for<em>ever</em>.</p>
+  </div>
+  <div class="blue" style="--ff:'Cormorant Garamond';--w:500;--ls:-.01em;--sc:1.12">
+   <small>\\ Meet EVER</small>
+   <div class="hl2">One app that will take you from the dive you dream about to the dive you’ll never forget.</div>
+   <div class="sub">
+    <div><small>03 · Love it</small><div class="hl3">Memories, Made Forever</div><p>Every dive on the List has its own numbered pin, earned in the water and never bought.</p></div>
+    <i style="background-image:url(../../img/pin-divers.jpg)"></i>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="opt">
+ <div class="lab"><b>D</b><div><h2>Softer sans: Manrope</h2><p>A modern sans-serif with rounder, warmer shapes. Lifestyle brand rather than sports brand.</p></div></div>
+ <div class="pair">
+  <div class="hero" style="--ff:'Manrope';--w:300;--ls:-.04em;--sc:0.98">
+   <div class="wm"><span>EV</span><span>ER</span></div>
+   <div class="hl">You can dive the edge of the Blue Hole.</div>
+   <p>The world’s best dive trips, planned, priced and ready to book, with memories made for<em>ever</em>.</p>
+  </div>
+  <div class="blue" style="--ff:'Manrope';--w:300;--ls:-.04em;--sc:0.98">
+   <small>\\ Meet EVER</small>
+   <div class="hl2">One app that will take you from the dive you dream about to the dive you’ll never forget.</div>
+   <div class="sub">
+    <div><small>03 · Love it</small><div class="hl3">Memories, Made Forever</div><p>Every dive on the List has its own numbered pin, earned in the water and never bought.</p></div>
+    <i style="background-image:url(../../img/pin-divers.jpg)"></i>
+   </div>
+  </div>
+ </div>
+</section>
+<footer>EVER is a working name · Font comparison, December 2026</footer>
+</body></html>

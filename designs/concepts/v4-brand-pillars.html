@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EVER v4 brand pillars</title>
+<style>
+:root{--abyss:#04101a;--deep:#012850;--blue:#2c83ae;--glow:#3ef2d6;--glowInk:#02261f;--sand:#bfb8a8;--mist:#f3f6f7;--ink:#0b1b24;--mute:#6b7d86;--dmute:#8fa9b6;--dline:rgba(255,255,255,.12);--lline:rgba(11,27,36,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:2140px;background:#dde3e6;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:64px 70px 56px;color:var(--ink)}
+.title{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px}
+.title h1{font:600 34px 'Inter Display',Inter;letter-spacing:-.02em}
+.title p{font:400 16px Inter;color:#5d6f78;margin-top:6px}
+.sw{display:flex;gap:10px}
+.sw div{width:96px;font:500 12px Inter;color:#34454d}
+.sw i{display:block;height:44px;border-radius:12px;margin-bottom:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.row{display:flex;gap:40px;align-items:flex-start}
+.dev{width:372px;height:806px;border-radius:62px;background:#0d0d0d;padding:10px;box-shadow:0 44px 80px -34px rgba(4,16,26,.55),inset 0 0 0 2px #2a2a2a;flex:none}
+.scr{width:100%;height:100%;border-radius:52px;overflow:hidden;position:relative}
+.dark{background:var(--abyss);color:#fff}.light{background:var(--mist);color:var(--ink)}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#000;z-index:30}
+.sb{position:absolute;top:0;left:0;right:0;height:56px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 40px;font:600 15px Inter;z-index:29}
+.sb .ic{display:flex;gap:6px;align-items:center}
+.bar{display:inline-block;width:3px;border-radius:1px;background:currentColor;margin-right:1px}
+.batt{width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative}
+.batt:after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1.5px}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:currentColor;z-index:30}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.a{position:absolute}
+.wm{font:600 13px Inter;letter-spacing:.34em}
+.h1{font:500 34px/1.06 'Inter Display',Inter;letter-spacing:-.025em}
+.h2{font:500 28px/1.1 'Inter Display',Inter;letter-spacing:-.02em}
+.glass{background:rgba(255,255,255,.12);backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.24)}
+.glassd{background:rgba(4,16,26,.5);backdrop-filter:blur(24px) saturate(1.3);border:1px solid rgba(255,255,255,.14)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:27px;font:600 16px Inter}
+.bglow{background:var(--glow);color:var(--glowInk);box-shadow:0 10px 30px -8px rgba(62,242,214,.55)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cap{margin-top:20px;text-align:center}
+.cap b{display:block;font:600 16px Inter;color:#1d2d35}
+.cap span{display:block;font:400 14px Inter;color:#5d6f78;margin-top:3px}
+.cap em{font-style:normal;color:#0f8f80;font-weight:600}
+.tab{position:absolute;left:18px;right:18px;bottom:24px;height:66px;border-radius:33px;display:flex;align-items:center;justify-content:space-around;padding:0 6px;z-index:20}
+.ti{display:flex;flex-direction:column;align-items:center;gap:3px;font:500 11px Inter}
+.mic{width:50px;height:50px;border-radius:50%;display:grid;place-items:center}
+.k{font:400 12px Inter}
+.foot{font:400 15px Inter;color:#6b7d86;margin-top:44px}
+</style>
+</head>
+<body>
+
+<div class="title">
+ <div><h1>EVER · Concept design v4</h1><p>The four brand pillars, one screen family. Dive photography is the hero, the interface is the glass and light around it.</p></div>
+ <div class="sw">
+  <div><i style="background:#04101a"></i>Abyss</div><div><i style="background:#012850"></i>Deep blue</div><div><i style="background:#2c83ae"></i>Blue</div><div><i style="background:#3ef2d6"></i>Glow</div><div><i style="background:#bfb8a8"></i>Sand light</div><div><i style="background:#f3f6f7"></i>Mist</div>
+ </div>
+</div>
+
+<div class="row" id="r1"></div>
+<div class="row" id="r2" style="margin-top:70px"></div>
+<div class="foot">EVER (working name) · Concept design v4 · Sample content, prices left blank · Photography from Unsplash (credits in design/photos/CREDITS.md)</div>
+
+<script>
+{
+const IC={
+ mic:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>',
+ arrow:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ back:'<svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',
+ close:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ save:'<svg class="i" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>',
+ waves:'<svg class="i" viewBox="0 0 24 24"><path d="M3 12c2.5-3 5.5-3 8 0s5.5 3 8 0M3 17c2.5-3 5.5-3 8 0s5.5 3 8 0M3 7c2.5-3 5.5-3 8 0s5.5 3 8 0"/></svg>',
+ plane:'<svg class="i" viewBox="0 0 24 24"><path d="M2 16l20-8-6 12-3-5-5-1z"/></svg>',
+ pin:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"/></svg>',
+ you:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+ spark:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',
+ check:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',
+ doc:'<svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>',
+ chat:'<svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ grid:'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+ users:'<svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 010 7M18 15c2 .6 3.2 2.2 3.7 5"/></svg>',
+ flag:'<svg class="i" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+ cap:'<svg class="i" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
+ coin:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/></svg>'
+};
+const sb=c=>`<div class="island"></div><div class="sb" style="color:${c}"><span>9:41</span><span class="ic"><span><i class="bar" style="height:5px"></i><i class="bar" style="height:7px"></i><i class="bar" style="height:9px"></i><i class="bar" style="height:11px"></i></span><span class="batt"></span></span></div>`;
+const tabs=(dark,active)=>{
+ const items=[['waves','Dive it'],['plane','Live it'],null,['pin','Love it'],['you','You']];
+ const on=dark?'#fff':'#0b1b24',off=dark?'#6f8c99':'#97a6ad';
+ return `<div class="tab ${dark?'glassd':''}" style="${dark?'':'background:rgba(255,255,255,.85);backdrop-filter:blur(20px);box-shadow:0 14px 30px -14px rgba(11,27,36,.25);border:1px solid var(--lline)'}">${items.map((x,i)=>x?`<div class="ti" style="color:${i===active?(dark?'var(--glow)':on):off}">${IC[x[0]]}${x[1]}</div>`:`<div class="mic bglow">${IC.mic}</div>`).join('')}</div>`};
+const orb=(s,x,y)=>`<div class="a" style="left:${x-s*1.3}px;top:${y-s*1.3}px;width:${s*2.6}px;height:${s*2.6}px;border-radius:50%;background:radial-gradient(circle,rgba(62,242,214,.32),rgba(44,131,174,.16) 40%,transparent 68%)"></div>
+ <div class="a" style="left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#f2fffd 0%,#9ff8ec 12%,#3ef2d6 30%,#2c83ae 58%,#012850 84%,#04101a 100%);box-shadow:0 0 ${s*.45}px rgba(62,242,214,.45),inset -${s*.08}px -${s*.12}px ${s*.24}px rgba(1,16,40,.6)"></div>
+ <div class="a" style="left:${x-s*.36}px;top:${y-s*.4}px;width:${s*.42}px;height:${s*.18}px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(${s*.04}px);transform:rotate(-24deg)"></div>
+ <svg class="a" style="left:${x-s/2}px;top:${y-s/2}px" width="${s}" height="${s}" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".8"><path d="M14 58q18-10 36 0t36 0"/><path d="M18 68q16-8 32 0t32 0"/></g></svg>`;
+
+/* 1 Launch: Aspirational */
+const s1=`<div class="scr dark">
+ <div class="ph" style="background-image:url(../../img/welcome-freediver.jpg)"></div>
+ <div class="ph" style="background:linear-gradient(180deg,rgba(4,16,26,.3) 0%,rgba(4,16,26,0) 20%,rgba(4,16,26,0) 46%,rgba(4,16,26,.8) 70%,#04101a 100%)"></div>
+ ${sb('#fff')}
+ <div class="a wm" style="top:82px;left:0;right:0;text-align:center">EVER</div>
+ <div class="a" style="left:28px;right:28px;bottom:206px">
+  <div class="h1">Every diver<br>has a list.</div>
+  <div style="font:400 16px/1.45 Inter;color:#b9ccd4;margin-top:12px">Silfra. Ras Mohammed. The Blue Hole. The dives you'll talk about forever. Let's start yours.</div>
+ </div>
+ <div class="a btn bglow" style="left:24px;right:24px;bottom:118px">Start my list</div>
+ <div class="a" style="left:0;right:0;bottom:70px;text-align:center;font:500 15px Inter;color:#b9ccd4">I'm a dive shop</div>
+ <div class="a" style="left:0;right:0;bottom:36px;text-align:center;font:500 12px Inter;letter-spacing:.06em;color:#6f8c99">Live it, love it, dive it</div>
+ <div class="home" style="color:#fff"></div></div>`;
+
+/* 2 Home: Attainable */
+const s2=`<div class="scr light">${sb('#0b1b24')}
+ <div class="a" style="top:66px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center"><span class="wm">EVER</span><span style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f6c7a8,#c98a6e);display:grid;place-items:center;color:#fff;font:600 14px Inter">R</span></div>
+ <div class="a" style="top:118px;left:22px;right:22px"><div class="h2" style="color:#97a6ad;font-weight:400">Hi Rachel,</div><div class="h2">where to next?</div></div>
+ <div class="a" style="top:204px;left:16px;right:16px;height:52px;border-radius:26px;background:#fff;border:1px solid var(--lline);display:flex;align-items:center;gap:10px;padding:0 5px 0 18px;color:#6b7d86;font:400 15px Inter">${IC.spark}<span style="flex:1">Ask EVER about any dive</span><span class="mic bglow" style="width:42px;height:42px">${IC.mic}</span></div>
+ <div class="a" style="top:270px;left:16px;right:16px;height:190px;border-radius:28px;overflow:hidden">
+  <div class="ph" style="background-image:url(../../img/red-sea-anthias.jpg)"></div>
+  <div class="a glass" style="left:10px;right:10px;bottom:10px;border-radius:20px;padding:12px 14px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end">
+   <div><div class="k" style="opacity:.85">Your next dive</div><div style="font:600 19px Inter">Ras Mohammed</div><div class="k" style="opacity:.85">Red Sea, Egypt</div></div>
+   <div style="text-align:right"><div style="font:500 38px/1 'Inter Display',Inter;letter-spacing:-.03em">42</div><div class="k" style="opacity:.85">days to go</div></div></div></div>
+ <div class="a" style="top:474px;left:16px;right:16px;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:22px;border:1px solid var(--lline)">
+  ${[['4 of 6','ready now'],['46','logged dives'],['3','pins kept']].map((x,i)=>`<div style="padding:12px 14px;${i?'border-left:1px solid var(--lline)':''}"><div style="font:600 19px Inter">${x[0]}</div><div class="k" style="color:#6b7d86">${x[1]}</div></div>`).join('')}</div>
+ <div class="a" style="top:552px;left:16px;right:16px;background:#fff;border-radius:22px;border:1px solid var(--lline);padding:14px 16px">
+  <div style="display:flex;justify-content:space-between;font:600 14px Inter"><span>Your path to Silfra</span><span style="color:#6b7d86;font-weight:500">2 steps</span></div>
+  <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+   <div style="flex:1"><div style="height:4px;border-radius:2px;background:linear-gradient(90deg,#3ef2d6 50%,#e3e9eb 50%)"></div>
+   <div style="display:flex;justify-content:space-between;margin-top:8px" class="k"><span><b style="font-weight:600">Drysuit course</b> · Feb</span><span style="color:#6b7d86">Silfra · Mar</span></div></div></div></div>
+ ${tabs(false,0)}<div class="home" style="color:#0b1b24"></div></div>`;
+
+/* 3 Dive page: Aspirational + Attainable */
+const s3=`<div class="scr dark" style="background:#041a29">
+ <div class="ph" style="bottom:auto;height:470px;background-image:url(../../img/silfra-hero.jpg)"></div>
+ <div class="ph" style="background:linear-gradient(180deg,rgba(4,16,26,.35) 0%,rgba(4,16,26,0) 14%,rgba(4,16,26,0) 30%,rgba(5,26,44,.88) 46%,#06223a 58%,#04101a 100%)"></div>
+ ${sb('#fff')}
+ <div class="a" style="top:64px;left:20px;right:20px;display:flex;justify-content:space-between"><span class="glass" style="width:42px;height:42px;border-radius:50%;display:grid;place-items:center">${IC.back}</span><span class="glass" style="width:42px;height:42px;border-radius:50%;display:grid;place-items:center">${IC.save}</span></div>
+ <div class="a" style="left:22px;right:22px;top:330px">
+  <div style="font:500 13px Inter;color:#9fe9df">Thingvellir, Iceland</div>
+  <div style="font:500 40px/1 'Inter Display',Inter;letter-spacing:-.03em;margin-top:6px">Silfra</div>
+  <div style="font:400 14px/1.45 Inter;color:#c9dbe2;margin-top:8px">Glacial water so clear it feels like flying, in the crack between two continents. Cold, at 2 to 4°C, and drysuit only.</div></div>
+ <div class="a glassd" style="left:12px;right:12px;bottom:14px;border-radius:30px;padding:16px 18px 16px">
+  <div style="font:600 13px Inter;color:#8fa9b6;margin-bottom:10px">Your path</div>
+  ${[['Drysuit course','Deep Blue Divers, Melbourne · February',true],['Silfra','2 dives with your EVER host · March',false]].map((x,i)=>`<div style="display:flex;gap:12px;align-items:center;${i?'margin-top:10px':''}"><span style="width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;${x[2]?'background:rgba(62,242,214,.16);color:#3ef2d6':'border:1px solid rgba(255,255,255,.25);color:#8fa9b6;font:600 12px Inter'}">${x[2]?'1':'2'}</span><div><div style="font:600 15px Inter">${x[0]}</div><div class="k" style="color:#8fa9b6">${x[1]}</div></div></div>`).join('')}
+  <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--dline);margin:14px 0 12px;padding-top:12px"><span class="k" style="color:#8fa9b6">From A$[PRICE] per person</span><span style="font:600 14px Inter">or 6 payments</span></div>
+  <div class="btn bglow">Start my path</div></div>
+ <div class="home" style="color:#fff"></div></div>`;
+
+/* 4 Ask EVER voice: Immersive */
+const s4=`<div class="scr dark" style="background:radial-gradient(100% 60% at 50% 38%,#063049 0%,#04101a 70%)">${sb('#fff')}
+ <div class="a" style="top:62px;left:18px;right:18px;display:flex;align-items:center;gap:10px"><span style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--dline)">${IC.back}</span><div style="flex:1"><div style="font:600 15px Inter">Ask EVER</div><div class="k" style="color:#8fa9b6">Your dive concierge</div></div></div>
+ ${orb(160,176,310)}
+ <div class="a" style="top:478px;left:0;right:0;display:flex;justify-content:center;gap:4px;align-items:center;height:30px">${[6,12,20,14,26,18,10,22,28,16,9,19,12,6].map(h=>`<i style="width:4px;height:${h}px;border-radius:2px;background:#3ef2d6;opacity:.85"></i>`).join('')}</div>
+ <div class="a" style="top:530px;left:30px;right:30px;text-align:center;font:500 21px/1.3 'Inter Display',Inter;letter-spacing:-.01em">What's Ras Mohammed like <span style="color:#6f8c99">in October?</span></div>
+ <div class="a" style="left:0;right:0;bottom:56px;display:flex;justify-content:center;align-items:center;gap:52px;color:#8fa9b6">${IC.chat}<span class="mic bglow" style="width:74px;height:74px"><svg class="i" viewBox="0 0 24 24" style="width:28px;height:28px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span>${IC.close}</div>
+ <div class="home" style="color:#fff"></div></div>`;
+
+/* 5 Love it: Immortal */
+const pins=[['Silfra','0347','#9ff3ff','#1aa6d6','#04304a'],['Ras Mohammed','1182','#ffd7bf','#e98a62','#5a2414'],['Zanzibar','0091','#d8ffd0','#4fb88a','#0e3b2c']];
+const pin=(p,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 88 88"><defs><radialGradient id="g${p[1]}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${p[2]}"/><stop offset=".55" stop-color="${p[3]}"/><stop offset="1" stop-color="${p[4]}"/></radialGradient></defs><circle cx="44" cy="47" r="38" fill="#000" opacity=".35"/><circle cx="44" cy="42" r="38" fill="url(#g${p[1]})"/><circle cx="44" cy="42" r="37.5" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M24 48q10-9 20 0t20 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/><ellipse cx="32" cy="24" rx="14" ry="7" fill="#fff" opacity=".45" transform="rotate(-25 32 24)"/></svg>`;
+const s5=`<div class="scr dark">
+ <div class="a" style="left:-80px;top:-60px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(44,131,174,.35),transparent 65%)"></div>
+ ${sb('#fff')}
+ <div class="a" style="top:68px;left:24px;right:24px"><div style="font:500 13px Inter;color:#8fa9b6">Love it</div><div class="h2" style="margin-top:4px">Kept forever</div></div>
+ <div class="a" style="top:150px;left:14px;right:14px;height:356px;border-radius:30px;overflow:hidden">
+  <div class="ph" style="background-image:url(../../img/silfra-hero.jpg);background-position:60% 45%"></div>
+  <div class="ph" style="background:linear-gradient(180deg,rgba(4,16,26,0) 45%,rgba(4,16,26,.85))"></div>
+  <div class="a" style="right:14px;top:14px">${pin(pins[0],70)}</div>
+  <div class="a" style="left:18px;right:18px;bottom:16px">
+   <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:600 22px Inter">Silfra</span><span style="font:600 15px Inter;color:#3ef2d6">No. 0347</span></div>
+   <div class="k" style="color:#c9dbe2;margin-top:3px">14 March 2027 · 18 m · 3°C · with Sam</div>
+   <div style="font:400 13px/1.4 Inter;color:#e4eef1;margin-top:8px">"Touched two continents at once. Best visibility of my life."</div></div></div>
+ <div class="a" style="top:520px;left:14px;right:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="btn bglow" style="height:46px;font-size:15px">Share</div><div class="btn" style="height:46px;font-size:15px;border:1px solid rgba(255,255,255,.3)">Relive</div></div>
+ <div class="a" style="top:584px;left:24px;right:24px;display:flex;justify-content:space-between;font:600 14px Inter"><span>Your collection</span><span style="color:#8fa9b6;font-weight:500">3 of 6</span></div>
+ <div class="a" style="top:612px;left:22px;right:22px;display:flex;justify-content:space-between">${pins.map(p=>pin(p,44)).join('')}${[0,1,2].map(()=>`<svg width="44" height="44" viewBox="0 0 88 88"><circle cx="44" cy="42" r="37" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 5"/></svg>`).join('')}</div>
+ ${tabs(true,3)}<div class="home" style="color:#fff"></div></div>`;
+
+/* 6 Live it: Immersive */
+const s6=`<div class="scr light">
+ <div class="a" style="left:0;right:0;top:0;height:330px;overflow:hidden"><div class="ph" style="background-image:url(../../img/red-sea-anthias.jpg)"></div><div class="ph" style="background:linear-gradient(180deg,rgba(4,16,26,.35),rgba(4,16,26,0) 30%,rgba(243,246,247,0) 70%,#f3f6f7)"></div></div>
+ ${sb('#fff')}
+ <div class="a" style="top:70px;left:22px;color:#fff"><div style="font:500 13px Inter;opacity:.9">Live it</div></div>
+ <div class="a" style="top:236px;left:16px;right:16px;border-radius:26px;background:#fff;border:1px solid var(--lline);box-shadow:0 18px 40px -24px rgba(11,27,36,.35);padding:16px 18px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="k" style="color:#6b7d86">Ras Mohammed, Red Sea</div><div style="font:600 20px Inter;margin-top:2px">12 to 19 October</div></div>
+  <div style="text-align:right"><div style="font:500 40px/1 'Inter Display',Inter;letter-spacing:-.03em">42</div><div class="k" style="color:#6b7d86">days to go</div></div></div>
+  <div style="height:4px;border-radius:2px;background:linear-gradient(90deg,#3ef2d6 72%,#e3e9eb 72%);margin-top:14px"></div></div>
+ <div class="a" style="top:376px;left:16px;right:16px;background:#fff;border-radius:24px;border:1px solid var(--lline);padding:4px 16px">
+  ${[['users','Meet your host','Sam, EVER host · 1,200+ dives'],['doc','Documents','Flights and transfers ready'],['flag','Dive briefing','Opens 14 days before you fly'],['waves','Conditions in October','Water around 26°C, some current']].map((x,i)=>`<div style="display:flex;gap:12px;align-items:center;padding:12px 0;${i?'border-top:1px solid var(--lline)':''}"><span style="width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#eef3f4;color:#0b1b24;flex:none">${IC[x[0]]}</span><div style="flex:1"><div style="font:600 14px Inter">${x[1]}</div><div class="k" style="color:#6b7d86">${x[2]}</div></div><span style="color:#b3c0c5">${IC.arrow}</span></div>`).join('')}</div>
+ ${tabs(false,1)}<div class="home" style="color:#0b1b24"></div></div>`;
+
+/* Tablet: dive shop partner */
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const vals=[3,4,6,5,7,9,8,11,10,14,12,16];
+const bars=vals.map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:flex-end;height:100%"><div style="width:16px;height:${v*15}px;border-radius:8px;background:${i===11?'#3ef2d6':'linear-gradient(180deg,#2c83ae,#012850)'};${i===11?'box-shadow:0 0 18px rgba(62,242,214,.6)':''}"></div><span style="font:400 11px Inter;color:#8fa9b6">${months[i]}</span></div>`).join('');
+const tab=`<div style="width:1130px;height:800px;border-radius:46px;background:#0d0d0d;padding:16px;box-shadow:0 44px 80px -34px rgba(4,16,26,.55),inset 0 0 0 2px #2a2a2a;flex:none">
+ <div class="scr dark" style="border-radius:32px;display:flex">
+  <div style="width:220px;padding:28px 18px;border-right:1px solid var(--dline);display:flex;flex-direction:column;gap:4px">
+   <div class="wm" style="margin:0 10px 26px">EVER <span style="letter-spacing:.1em;color:#6f8c99;font-weight:500">PARTNER</span></div>
+   ${[['grid','Overview',1],['users','Divers'],['flag','Groups'],['cap','Courses'],['coin','Earnings']].map(x=>`<div style="display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:14px;font:500 14px Inter;${x[2]?'background:rgba(62,242,214,.1);color:#3ef2d6':'color:#8fa9b6'}">${IC[x[0]]}${x[1]}</div>`).join('')}
+  </div>
+  <div style="flex:1;padding:28px 30px;position:relative;overflow:hidden">
+   <div class="a" style="right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(44,131,174,.3),transparent 65%)"></div>
+   <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font:500 13px Inter;color:#8fa9b6">Good morning</div><div class="h2" style="margin-top:4px">Deep Blue Divers</div></div>
+    <div class="btn bglow" style="height:46px;padding:0 22px;font-size:15px">Start a group</div></div>
+   <div style="position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px">
+    ${[['Linked divers','112','+9 this month'],['Earned this month','A$2,340','Referrals and groups'],['Course referrals','6','Drysuit and deep']].map(x=>`<div style="border-radius:22px;padding:16px 18px;background:rgba(255,255,255,.05);border:1px solid var(--dline)"><div class="k" style="color:#8fa9b6">${x[0]}</div><div style="font:500 30px/1.1 'Inter Display',Inter;letter-spacing:-.02em;margin-top:6px">${x[1]}</div><div class="k" style="color:#6f8c99;margin-top:4px">${x[2]}</div></div>`).join('')}</div>
+   <div style="position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px">
+    <div style="border-radius:22px;padding:18px 20px;background:rgba(255,255,255,.05);border:1px solid var(--dline);height:482px;display:flex;flex-direction:column">
+     <div style="display:flex;justify-content:space-between"><span style="font:600 15px Inter">Bookings by your divers</span><span class="k" style="color:#8fa9b6">2027</span></div>
+     <div style="font:500 13px Inter;color:#3ef2d6;margin-top:4px">December is your best month yet</div>
+     <div style="flex:1;display:flex;gap:6px;align-items:flex-end;padding-top:20px">${bars}</div></div>
+    <div style="border-radius:22px;overflow:hidden;position:relative;height:482px">
+     <div class="ph" style="background-image:url(../../img/divers-group.jpg)"></div>
+     <div class="ph" style="background:linear-gradient(180deg,rgba(4,16,26,.2),rgba(4,16,26,.85))"></div>
+     <div class="a" style="left:18px;right:18px;bottom:18px">
+      <div class="k" style="color:#c9dbe2">Demand from your divers</div>
+      <div style="font:500 44px/1 'Inter Display',Inter;letter-spacing:-.03em;margin-top:6px">14</div>
+      <div style="font:400 14px Inter;color:#e4eef1;margin-top:4px">want Ras Mohammed next year</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">${[['thumb-silfra','Silfra','9 divers, 6 need a drysuit course'],['thumb-blue-hole','Blue Hole, Belize','5 divers, all ready now']].map(x=>`<div class="glass" style="display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px"><span style="width:34px;height:34px;border-radius:10px;background:url(../../img/${x[0]}.jpg) center/cover;flex:none"></span><div><div style="font:600 13px Inter">${x[1]}</div><div style="font:400 11px Inter;color:#c9dbe2">${x[2]}</div></div></div>`).join('')}</div></div></div>
+   </div>
+  </div>
+ </div></div>`;
+
+const cap=(t,p,d)=>`<div class="cap"><b>${t}</b><span><em>${p}</em> · ${d}</span></div>`;
+const ph=(s,c)=>`<div><div class="dev">${s}</div>${c}</div>`;
+document.getElementById('r1').innerHTML=[
+ ph(s1,cap('Launch','Aspirational','one real dive, full screen')),
+ ph(s2,cap('Home','Attainable','ready now, and the path to the rest')),
+ ph(s3,cap('Dive page','Aspirational and attainable','the place, then the plan and payments')),
+ ph(s4,cap('Ask EVER','Immersive','a voice concierge for any dive')),
+ ph(s5,cap('Love it','Immortal','the dive kept, numbered and shared'))].join('');
+document.getElementById('r2').innerHTML=`<div>${tab}<div class="cap"><b>Dive shop partner, on tablet</b><span>Same family for shops: demand, groups, courses and earnings</span></div></div>`+ph(s6,cap('Live it','Immersive','the trip comes alive before you fly'))+
+`<div style="flex:1;align-self:center;padding-left:10px">
+ ${[['Aspirational','The List and full-screen photography of the real place. The first thing you see is a dive worth wanting.'],['Attainable','Every locked dive shows its path: the course, the shop, the month, and a payment plan.'],['Immersive','Live it and Ask EVER put you in the trip early: your host, the conditions, a voice that knows the dive.'],['Immortal','Each dive becomes a numbered pin and a memory card that lasts: the photo, the depth, the buddy, the line you said after.']].map(x=>`<div style="margin-bottom:26px"><div style="font:600 18px Inter;color:#1d2d35">${x[0]}</div><div style="font:400 15px/1.5 Inter;color:#4d5f68;margin-top:4px;max-width:330px">${x[1]}</div></div>`).join('')}
+</div>`;
+}
+</script>
+</body>
+</html>
