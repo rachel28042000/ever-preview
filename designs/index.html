@@ -20,6 +20,20 @@ a.row b{display:block;font-weight:400;font-size:20px;letter-spacing:-.01em}
 a.row span{color:#B8C4E6;font-size:14px}
 a.row em{font-style:normal;font-size:14px;color:#8FB2FF}
 a.row:hover b{text-decoration:underline;text-underline-offset:4px}
+h2{font-weight:200;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.05;margin:88px 0 10px}
+h2+p{color:#B8C4E6;max-width:620px;margin-bottom:28px}
+a.ref{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;padding:20px 0;border-top:1px solid rgba(255,255,255,.12);color:inherit;text-decoration:none}
+a.ref b{display:block;font-weight:400;font-size:20px;letter-spacing:-.01em}
+a.ref span{color:#B8C4E6;font-size:14px}
+a.ref em{font-style:normal;font-size:14px;color:#8FB2FF;white-space:nowrap}
+a.ref:hover b{text-decoration:underline;text-underline-offset:4px}
+.refs{border-bottom:1px solid rgba(255,255,255,.12)}
+dl{border-top:1px solid rgba(255,255,255,.12)}
+dl div{display:grid;grid-template-columns:200px 1fr;gap:22px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+dt{font-size:16px}
+dd{margin:0;color:#B8C4E6;font-size:14px}
+h3{font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8FA3D9;margin:40px 0 12px}
+@media(max-width:600px){dl div{grid-template-columns:1fr;gap:4px}}
 @media(max-width:600px){a.row{grid-template-columns:88px 1fr}a.row i{height:64px}a.row em{display:none}}
 </style>
 </head>
@@ -33,6 +47,33 @@ a.row:hover b{text-decoration:underline;text-underline-offset:4px}
  <a class="row" href="look-closer/"><i style="background-image:url(../img/red-sea-xl.jpg)"></i><div><b>Look closer</b><span>The opening through the dive mask, then the dives, the world and how it works.</span></div><em>Open</em></a>
  <a class="row" href="flagship/"><i style="background-image:url(../img/whale-shark-xl.jpg)"></i><div><b>Flagship</b><span>The 3D globe of dives, live bookings and the pin.</span></div><em>Open</em></a>
  <a class="row" href="booking-demo/"><i style="background-image:url(../img/blue-hole-xl.jpg)"></i><div><b>Booking demo</b><span>Home, a dive page, checkout, booked and My trip.</span></div><em>Open</em></a>
+ <h2>Sites to learn from</h2>
+ <p>Linked for how they move, not to copy. Both scroll smoothly, react straight away and feel like one continuous scene.</p>
+ <div class="refs">
+  <a class="ref" href="https://agneseb19.github.io/oblo/" target="_blank" rel="noopener"><div><b>Obl&ograve;</b><span>A travel site with a 3D globe. Built with Three.js, GSAP ScrollTrigger and Lenis smooth scroll, all driven by the one scroll.</span></div><em>Open site</em></a>
+  <a class="ref" href="https://www.igloo.inc/" target="_blank" rel="noopener"><div><b>Igloo Inc.</b><span>One immersive 3D world. Built with Three.js, its own shaders, GSAP, compressed 3D models and textures, background loading and sound.</span></div><em>Open site</em></a>
+ </div>
+
+ <h2>Tech notes for EVER</h2>
+ <p>What we have talked about, and what I would add to make EVER feel that smooth.</p>
+ <h3>Already discussed</h3>
+ <dl>
+  <div><dt>WebGL</dt><dd>Lets the browser draw 3D on the graphics card. Both sites above run on it, and so does the EVER globe.</dd></div>
+  <div><dt>Three.js</dt><dd>The library that makes WebGL practical. Obl&ograve; and Igloo both use it, and the EVER globe is already built with it.</dd></div>
+  <div><dt>Rive (noted as Ruby)</dt><dd>An editor for small interactive animations that react to scrolling, hovering and tapping, such as the mask opening, buttons and the dive watch. Ruby is a language for servers, so Rive is the one for this.</dd></div>
+  <div><dt>JavaScript</dt><dd>Yes. Everything that moves on the site, the globe, the scroll and the animations, is JavaScript in the browser.</dd></div>
+ </dl>
+ <h3>Worth adding</h3>
+ <dl>
+  <div><dt>GSAP with ScrollTrigger</dt><dd>Ties each animation to how far you have scrolled, and can hold a section in place while it plays. Both sites use GSAP.</dd></div>
+  <div><dt>Lenis, in one loop</dt><dd>EVER already has Lenis smooth scroll. The step that removes stutter is running Lenis, GSAP and Three.js from one shared frame loop, as Obl&ograve; does.</dd></div>
+  <div><dt>GLSL shaders</dt><dd>Small programs on the graphics card for water, light rays, moving caustics and soft fades between scenes. Most of Igloo's look comes from these.</dd></div>
+  <div><dt>Compressed 3D files</dt><dd>Draco for models and KTX2 for textures, both used by Igloo. Files stay small, so pages load fast and scrolling stays smooth.</dd></div>
+  <div><dt>Background loading</dt><dd>Web workers load and unpack heavy files off to the side, so scrolling never waits for them. Igloo does this.</dd></div>
+  <div><dt>Sound, off by default</dt><dd>Igloo pairs movement with sound. EVER could have a quiet underwater sound that only starts when a diver turns it on.</dd></div>
+  <div><dt>Phones and reduced motion</dt><dd>A lighter version for phones and a still version for people who turn motion off, so the site works for everyone.</dd></div>
+  <div><dt>A speed check</dt><dd>Test every change on a mid-range phone, aiming for a steady 60 frames a second before it ships.</dd></div>
+ </dl>
 </main>
 </body>
 </html>
