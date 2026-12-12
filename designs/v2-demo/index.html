@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVER · The world's best dives, ready to book</title>
+<meta name="description" content="Book the world's best dive trips: Silfra, Ras Mohammed, the Blue Hole, Raja Ampat, Truk Lagoon and more, priced in your currency and looked after by real divers.">
+<meta name="theme-color" content="#050F33">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/extras.css">
+</head>
+<body class="home">
+<div class="pre" id="pre" aria-hidden="true"><div class="pre-in"><svg width="34" height="34" viewBox="0 0 100 100"><circle cx="42" cy="66" r="17" fill="none" stroke="#fff" stroke-width="8"/><circle cx="62" cy="37" r="10" fill="none" stroke="#fff" stroke-width="7"/><circle cx="47" cy="17" r="5.5" fill="#fff"/></svg><b id="preM">0 m</b><span>Descending</span><i><em id="preBar"></em></i></div></div>
+<div class="curtain" id="curtain" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 100 100"><circle cx="42" cy="66" r="17" fill="none" stroke="#fff" stroke-width="8"/><circle cx="62" cy="37" r="10" fill="none" stroke="#fff" stroke-width="7"/><circle cx="47" cy="17" r="5.5" fill="#fff"/></svg></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div class="util"><div class="wrap">
+ <nav class="jl" aria-label="Demo: customer journey"><em>Demo</em><a href="#/" data-v="home">Home</a><a href="#/dive/bh" data-v="dive">A dive</a><a href="#/checkout" data-v="checkout">Checkout</a><a href="#/booked" data-v="booked">Booked</a><a href="#/trip" data-v="trip">My trip</a><a href="#/drops" data-v="drops">Drops</a><a href="#/shops" data-v="shops">Shop portal</a></nav>
+ <div class="ur"><span class="hide-s">Real divers, 7 days a week</span><label class="cur">Prices in <select id="cur" aria-label="Currency"><option>AUD</option><option>NZD</option><option>USD</option><option>GBP</option><option>EUR</option></select></label></div>
+</div></div>
+<header class="hdr" id="hdr"><div class="wrap">
+ <a class="brand" href="#/"><svg width="24" height="24" viewBox="0 0 100 100"><circle cx="42" cy="66" r="17" fill="none" stroke-width="8"/><circle cx="62" cy="37" r="10" fill="none" stroke-width="7"/><circle cx="47" cy="17" r="5.5"/></svg>EVER</a>
+ <div class="hud" id="hud" aria-hidden="true"><div class="bar"><i id="hudDot"></i></div><b id="hudM">0 m</b><span class="mono" id="hudS">Descending</span></div>
+ <nav class="menu"><a data-to="list">The List</a><a href="#/drops">The drop</a><a data-to="how">How it works</a><a data-to="ways">Ways to go</a><a href="#/shops">Dive shops</a></nav>
+ <button class="mini" id="mini" data-to="search" aria-label="Search 20 dives"><span>Where do you want to dive?</span><b>Search</b></button>
+ <div class="hb2"><a class="btn g sm" href="#/trip" id="signin">Sign in</a><a class="btn w sm" data-to="list">Find your dive</a></div>
+</div></header>
+
+<!-- ======================= HOME ======================= -->
+<main class="view" id="v-home">
+ <!-- 1. Look closer: the world map of dives. Dives ping as people book; click one to zoom into the trip -->
+ <section id="intro" class="scn"><div class="stk">
+  <div class="wmap" id="wmap"></div>
+  <div class="look" id="look"><h1>Look closer.</h1><p>The world’s best dive trips, planned, priced and ready to book, with memories made for<span class="ev">ever</span>.</p>
+   <button class="pill" data-to="search">Where do you want to dive?<span>Search 20 dives</span></button></div>
+  <div class="cue" id="cue"><span class="mono">Scroll to dive in</span><i></i></div>
+  <div class="hero" id="hero"><div class="wrap">
+   <span class="mono tg">Twenty of the world’s best dives</span>
+   <h1>The world’s best dives. <span class="ev">Ready</span> to book.</h1>
+   <p class="sub">Priced in your currency, held with a deposit, and looked after by real divers from the day you book to the day you dive.</p>
+   <div class="live"><i></i><span id="liveTxt">Divers are booking right now</span></div>
+  </div></div>
+ </div></section>
+
+ <div class="wrap swrap" id="search"><div class="search" id="sbox">
+  <div class="stabs"><button class="on" data-t="trip">Dive trips</button><button data-t="lb">Liveaboards</button><button data-t="ask">Ask EVER</button></div>
+  <div class="sfields">
+   <label class="sf"><small>Dive or destination</small><input id="dq" placeholder="Silfra, Raja Ampat, sharks, wrecks" autocomplete="off"></label>
+   <label class="sf"><small>When</small><select id="dm"><option value="">Any month</option></select></label>
+   <label class="sf"><small>Divers</small><select id="dn"><option value="1">1 diver</option><option value="2" selected>2 divers</option><option value="3">3 divers</option><option value="4">4 divers</option></select></label>
+   <label class="sf"><small>Your level</small><select id="dl"><option value="">Any level</option><option value="ow">Open Water</option><option value="adv">Advanced</option></select></label>
+   <div class="sgo"><button class="btn b" id="sgo">Search</button></div>
+  </div>
+  <div class="ask"><label class="sf"><small>Describe the dive you dream about</small><input id="askin" placeholder="Big animals in March, warm water, I have 40 dives"></label><div class="sgo"><button class="btn b" id="askgo">Ask EVER</button></div></div>
+  <div class="asug" id="asug" hidden>Try: <a data-q>Where can I dive in October?</a><a data-q>Am I ready for the Blue Hole?</a><a data-q>Sharks, warm water, 40 dives</a><a data-q>Something close to Australia</a></div>
+  <div class="askres" id="askres" hidden><div class="q" id="askq"></div><div class="a"><i>EVER</i><div class="t" id="askt"></div></div><div class="amini" id="askd"></div><div class="more"><span>Ask EVER suggests. A real diver confirms before you book.</span><a href="#/trip">Message Rachel or Ian</a></div></div>
+ </div></div>
+
+ <!-- 2. The List: the deals -->
+ <section id="list"><div class="wrap">
+  <div class="sh rv"><div><span class="mono tg">Open for booking</span><h2>On the List right now</h2><p id="listSub">Small groups, real departures, limited places. Hold yours with a deposit.</p></div>
+   <label class="sort">Sort <select id="sort"><option value="rec">Recommended</option><option value="soon">Almost full first</option><option value="date">Soonest departure</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select></label></div>
+  <div class="cats" id="cats" role="tablist"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more-row"><button class="btn g" id="showAll">Show all 20 dives</button></div>
+ </div></section>
+
+ <section id="recent" hidden style="padding-top:0"><div class="wrap"><div class="sh"><div><span class="mono tg">Pick up where you left off</span><h2 class="h3">Recently viewed</h2></div></div><div class="track" id="recentT"></div></div></section>
+
+ <!-- 3. Members first -->
+ <section id="members" style="padding-top:0"><div class="wrap">
+  <div class="first rv">
+   <div class="t"><span class="mono tg">EVER members first</span><h2>New dives open to members first</h2>
+    <p>When a new dive joins the List, members get 48 hours to book before anyone else. Same price, just first in line. Members also save dives, get price alerts and keep their pins in one place.</p>
+    <div class="cdown"><div><b id="ch">41</b>hours</div><div><b id="cm">16</b>minutes</div><div><b id="cs">01</b>seconds</div></div>
+    <div class="acts"><a class="btn w" data-to="outro">Join EVER, it’s free</a><a class="btn g" href="#/trip">Sign in</a></div></div>
+   <div class="locked"><div class="lk"><div class="lc"><small>Opening soon · Indian Ocean</small><div class="bar"></div><div class="bar s"></div><p>Sign in to see where it is, the dates and the price.</p></div></div></div>
+  </div>
+ </div></section>
+
+ <!-- 4. How it works: the dive log and the pin -->
+ <section id="how" class="scn"><div class="stk"><div class="wrap howw">
+  <div class="log" id="log">
+   <div class="lg">
+    <div class="lmain">
+     <div class="lrow"><div class="ltitle"><svg width="18" height="18" viewBox="0 0 100 100"><circle cx="42" cy="66" r="17" fill="none" stroke="#2558D9" stroke-width="9"/><circle cx="62" cy="37" r="10" fill="none" stroke="#2558D9" stroke-width="8"/><circle cx="47" cy="17" r="5.5" fill="#2558D9"/></svg>EVER DIVE LOG</div><span class="mono">How it works</span></div>
+     <div class="route"><div><small>From</small><b>Your list</b></div><div class="ln" id="lnr"><i></i></div><div style="text-align:right"><small>To</small><b>The dive</b></div></div>
+     <div class="lsteps" id="lsteps">
+      <div><b>Minutes</b><strong>Pick your dive</strong>Twenty of the world’s best, each checked in person by our team.</div>
+      <div><b>A$1,000</b><strong>Hold your place</strong>A deposit in your currency. Pay the rest in any amounts until it’s due.</div>
+      <div><b>7 days</b><strong>We handle the rest</strong>Documents, your guide and a real person to message, all in My trip.</div>
+     </div>
+     <div class="lfields"><div><small>Diver</small><b>You</b></div><div><small>Buddy</small><b>Bring one</b></div><div><small>Depth</small><b>Your level</b></div><div><small>Date</small><b>When you like</b></div></div>
+    </div>
+    <div class="stub" id="stub"><div><span class="mono">Your pin</span><b>0347</b></div><p>Numbered in the order EVER divers complete each dive. Yours on the day you dive it.</p></div>
+   </div>
+  </div>
+ </div></div></section>
+
+ <!-- 5. Ways to go -->
+ <section id="ways"><div class="wrap">
+  <div class="sh rv"><div><span class="mono tg">Ways to go</span><h2>Same dive. Your way.</h2><p>Every dive on the List comes three ways. Pick the one that suits how you like to travel.</p></div></div>
+  <div class="wg">
+   <div class="wy rv"><div class="n">01</div><h3>Signature</h3><p>Everything you need, done properly.</p><ul><li>Boutique stay</li><li>Small group</li><li>Guided dives and transfers</li></ul></div>
+   <div class="wy mid rv"><div class="n">02</div><h3>Premium</h3><p>More room, more comfort, more time.</p><ul><li>The best stay at the site</li><li>Private transfers</li><li>Dive photographer on your dives</li></ul></div>
+   <div class="wy rv"><div class="n">03</div><h3>Private</h3><p>Your trip, your dates, your pace.</p><ul><li>Your own guide and boat</li><li>Any dates you choose</li><li>Planned around you</li></ul></div>
+  </div>
+ </div></section>
+
+ <!-- 6. Bring a buddy, gift a dive -->
+ <section id="gift" style="padding-top:0"><div class="wrap duo">
+  <div class="band rv"><span class="mono tg">Bring a buddy</span><h2>Give A$250, get A$250</h2><p>Your buddy gets A$250 off their first EVER trip, and when they dive, you get A$250 EVER credit.</p><div class="acts"><a class="btn w" href="#/trip">Get your link</a></div></div>
+  <div class="band blue rv"><span class="mono" style="color:rgba(255,255,255,.75)">Gift a dive</span><h2>The best present a diver can get</h2><p>An EVER gift card from A$250, or a whole dive on the List, with a printable card.</p><div class="acts"><a class="btn w">Gift a dive</a></div></div>
+ </div></section>
+
+ <!-- 7. Founders -->
+ <section id="founders" style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><div><span class="mono tg">The founders</span><h2>Made by divers, for divers</h2></div></div>
+  <div class="fg">
+   <div class="fp rv"><i>Photo to come</i><div><b>Rachel</b><span>Co-founder · brand and product</span><p>Years in dive travel, side by side with dive shops across Australia and New Zealand. She makes booking the dive of a lifetime feel as good as doing it.</p></div></div>
+   <div class="fp rv"><i>Photo to come</i><div><b>Ian</b><span>Co-founder · every dive on the List</span><p>Plans dive trips for a living, chooses every dive on the List and the operators behind it, and is one message away when you travel.</p></div></div>
+  </div>
+ </div></section>
+
+ <!-- 8. Back on the boat, the map again -->
+ <section id="outro" class="scn"><div class="stk">
+  <div class="wmap faint" id="wmap2"></div>
+  <div class="next" id="next"><div><span class="mono tg">Back on the boat</span><h2>The next dive<br>is yours.</h2></div>
+   <form class="jf" id="jf"><select aria-label="The dive at the top of your list" id="jdive"></select><input type="email" placeholder="Your email" aria-label="Email" required><button class="btn w">Join EVER</button></form></div>
+ </div></section>
+</main>
+
+<!-- ======================= A DIVE ======================= -->
+<main class="view" id="v-dive"></main>
+<!-- ======================= CHECKOUT ======================= -->
+<main class="view light" id="v-checkout"></main>
+<!-- ======================= BOOKED ======================= -->
+<main class="view" id="v-booked"></main>
+<main class="view" id="v-drops"></main>
+<main class="view light" id="v-shops"></main>
+<main class="view group" id="v-group"></main>
+<!-- ======================= MY TRIP ======================= -->
+<main class="view light" id="v-trip"></main>
+
+<footer class="foot" id="foot"><div class="wrap">
+ <div class="fcols">
+  <div><b>Dive</b><a data-to="list">The List</a><a>Liveaboards</a><a>By month</a><a>Private trips</a></div>
+  <div><b>EVER</b><a data-to="how">How it works</a><a>The pin</a><a data-to="founders">Founders</a><a>Journal</a></div>
+  <div><b>Help</b><a href="#/trip">Chat with us</a><a>Booking terms</a><a>Deposits and payments</a></div>
+  <div><b>Partners</b><a href="#/shops">Dive shop portal</a><a>Operators</a><a data-to="gift">Gift cards</a></div>
+ </div>
+ <div class="mark"><small>Dive into memories that last for</small><span id="markw">EVER</span></div>
+ <div class="legal"><span>EVER is a working name · Demo only · sample dives, dates, prices and bookings · nothing is charged or sent</span><span>Privacy · Terms</span></div>
+</div></footer>
+
+<div class="zoomer" id="zoomer" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><div class="im" id="tim"></div><div><b id="tt"></b><span id="ts"></span></div></div>
+<div class="capture" id="capture" hidden><button class="x" id="capx" aria-label="Close">&#10005;</button><span class="mono">First access</span><b>Which dive is at the top of your list?</b><p>We’ll send dates and prices, and you’ll hear first when it opens.</p><form id="capf"><select id="capdive"></select><input type="email" placeholder="Your email" required aria-label="Email"><button class="btn b">Get first access</button></form></div>
+<div class="mbar" id="mbar" hidden><div><small>From, per person</small><b id="mbp"></b></div><a class="btn b" id="mbb">Choose dates</a></div>
+
+<script src="js/data.js"></script>
+<script src="../../js/land.js"></script>
+<script src="../../js/lenis.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/reviews.js"></script>
+<script src="js/map.js"></script>
+<script src="js/scene.bundle.js"></script>
+</body>
+</html>

@@ -11,3 +11,7 @@ npx esbuild src/globe.js --bundle --format=iife --minify --outfile=js/globe.bund
 ```
 
 It needs `three@0.170.0` and `esbuild` installed.
+
+## Design previews
+
+Earlier EVER designs live in `designs/`, one folder each, with `designs/index.html` linking them all. They share the images, fonts and scripts at the root, and are kept as they were saved, apart from leaving out personal details.

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVER · Look closer</title>
+<meta name="theme-color" content="#071746">
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'Instrument Serif';src:url(../../fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:block}
+:root{--blue:#2558D9;--deep:#0A1F5C;--deepest:#071746;--night:#030A22;--ice:#CFE0FF;--glow:#8FB2FF;--sans:Inter,system-ui,sans-serif;--g:clamp(20px,3.2vw,48px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--sans);background:var(--deepest);color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button,input,select{font:inherit;color:inherit}
+.ev{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.mono{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:200;letter-spacing:-.045em;line-height:.95}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;height:80px;display:flex;align-items:center;padding:0 var(--g);transition:background .5s,backdrop-filter .5s}
+.hdr.solid{background:rgba(7,23,70,.55);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:300;font-size:21px;letter-spacing:.2em}
+.menu{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:30px;font-size:14px;color:rgba(255,255,255,.85)}
+.menu a:hover{color:#fff}
+.hr{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:13px;color:rgba(255,255,255,.75)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:22px;font-weight:600;font-size:14px;border:0;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
+.btn.w{background:#fff;color:var(--blue)}.btn.w:hover{background:var(--ice)}
+.btn.b{background:var(--blue);color:#fff}.btn.b:hover{background:#3a6bf0}
+.btn.g{border:1px solid rgba(255,255,255,.4);background:none;color:#fff}.btn.g:hover{background:rgba(255,255,255,.1)}
+
+/* depth gauge, the thread through the page */
+.hud{position:fixed;right:var(--g);top:50%;transform:translateY(-50%);z-index:40;text-align:right;opacity:0;transition:opacity .6s;pointer-events:none}
+.hud.on{opacity:1}
+.hud .bar{position:absolute;right:-16px;top:-90px;width:1px;height:180px;background:rgba(255,255,255,.22)}
+.hud .bar i{position:absolute;right:-3px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--glow);transform:translateY(-50%)}
+.hud b{display:block;font-weight:200;font-size:40px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.hud .mono{color:rgba(255,255,255,.65);margin-top:8px;display:block}
+
+.scn{position:relative}
+.stk{position:sticky;top:0;height:100vh;overflow:hidden}
+.fill{position:absolute;inset:0}
+
+/* 1. through the mask */
+#s1{height:340vh}
+#s1 .photo{position:absolute;inset:-4%;background:url(../../img/hero-photo.jpg) 55% 40%/cover;will-change:transform,filter}
+#s1 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,23,70,.7),rgba(7,23,70,0) 60%)}
+#s1 svg{position:absolute;inset:0;width:100%;height:100%}
+.look{position:absolute;left:var(--g);bottom:7vh;z-index:3}
+.look h1{font-size:clamp(56px,min(10vw,17vh),168px)}
+.look p{font-size:clamp(15px,1.3vw,18px);color:rgba(255,255,255,.8);margin-top:18px;max-width:440px;line-height:1.5}
+.cue{position:absolute;right:var(--g);bottom:7vh;z-index:3;display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.8)}
+.cue i{display:block;width:1px;height:56px;background:linear-gradient(rgba(255,255,255,0),#fff);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.start{position:absolute;left:var(--g);top:50%;transform:translateY(-40%);z-index:3;max-width:620px;opacity:0}
+.start h2{font-size:clamp(48px,6.4vw,104px)}
+.start p{font-size:clamp(16px,1.4vw,20px);line-height:1.55;color:rgba(255,255,255,.88);margin-top:22px;max-width:480px}
+.bub{position:absolute;inset:0;pointer-events:none;z-index:2}
+.bub span{position:absolute;bottom:-20px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,.05) 60%);animation:rise linear infinite}
+@keyframes rise{to{transform:translate3d(var(--dx),-115vh,0)}}
+.rays{position:absolute;inset:-20% -10% 0;pointer-events:none;background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 60px,rgba(255,255,255,.07) 80px,rgba(255,255,255,0) 120px);mask-image:linear-gradient(#000,transparent 75%);-webkit-mask-image:linear-gradient(#000,transparent 75%);animation:sway 9s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes sway{to{transform:translateX(-60px) skewX(-4deg)}}
+
+/* 2. the dives, the globe, the map, the log */
+#s2{height:1500vh;background:var(--deepest)}
+#s2 .stk{background:radial-gradient(120% 90% at 50% 0%,#0E2A7A,var(--deepest) 60%,#040E33)}
+.cards{position:absolute;inset:0}
+.card{position:absolute;left:50%;top:50%;width:min(1120px,88vw);height:min(66vh,640px);margin-left:calc(min(1120px,88vw)/-2);margin-top:calc(min(66vh,640px)/-2 + 30px);border-radius:24px;overflow:hidden;background:#0A1F5C center/cover;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);will-change:transform,opacity;transform-origin:50% 50%}
+.card:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,14,51,.85),rgba(4,14,51,.05) 55%)}
+.card>*{position:absolute;z-index:2}
+.card .n{left:30px;top:26px}
+.card .w{right:30px;top:26px;text-align:right}
+.card .t{left:30px;right:30px;bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.card h3{font-size:clamp(52px,7vw,120px)}
+.card .t p{font-size:15px;color:rgba(255,255,255,.85);margin-top:12px;max-width:440px;line-height:1.5}
+.card .pr{text-align:right;font-size:13px;color:rgba(255,255,255,.75);white-space:nowrap}
+.card .pr b{display:block;font-weight:300;font-size:30px;letter-spacing:-.03em;color:#fff}
+.dhead{position:absolute;left:var(--g);top:110px;z-index:5}
+.dhead h2{font-size:clamp(34px,3.6vw,56px)}
+.dhead .mono{color:rgba(255,255,255,.65);margin-bottom:12px;display:block}
+#globe{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.wtext{position:absolute;left:var(--g);bottom:9vh;z-index:5;max-width:420px;opacity:0}
+.wtext .mono{color:rgba(255,255,255,.6)}
+.wtext .big{font-weight:200;font-size:clamp(64px,7vw,120px);letter-spacing:-.05em;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}
+.wtext p{font-size:16px;color:rgba(255,255,255,.82);margin-top:8px;line-height:1.5}
+.wnow{position:absolute;right:calc(var(--g) + 90px);bottom:9vh;z-index:5;text-align:right;opacity:0}
+.wnow b{display:block;font-weight:300;font-size:34px;letter-spacing:-.03em;margin-top:8px}
+.wnow span{font-size:13px;color:rgba(255,255,255,.7)}
+
+/* the dive log */
+.log{position:absolute;left:50%;top:50%;width:min(940px,92vw);transform:translate(-50%,-50%);z-index:6;perspective:1600px;opacity:0}
+.lg{display:grid;grid-template-columns:1fr 190px;color:var(--deep);filter:drop-shadow(0 40px 60px rgba(0,0,0,.45));transform-origin:50% 0}
+.lmain{background:#F7F9FE;border-radius:18px 0 0 18px}
+.stub{border-radius:0 18px 18px 0}
+.lmain{padding:28px 32px}
+.lrow{display:flex;justify-content:space-between;align-items:center}
+.lrow .mono{color:#5B6688}
+.ltitle{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:.16em}
+.ltitle svg circle{stroke:var(--blue)}.ltitle svg circle:last-child{fill:var(--blue)}
+.route{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:26px}
+.route small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5B6688}
+.route b{display:block;font-weight:200;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.04em;line-height:1.05;margin-top:4px}
+.route .ln{height:1px;background:repeating-linear-gradient(90deg,var(--blue) 0 8px,transparent 8px 14px);position:relative}
+.route .ln i{position:absolute;left:var(--x,0%);top:50%;width:12px;height:12px;border-radius:50%;background:var(--blue);transform:translate(-50%,-50%);box-shadow:0 0 0 5px rgba(37,88,217,.15)}
+.lfold{transform-origin:50% 0;backface-visibility:hidden}
+.lsteps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #E1E6F2;margin-top:26px}
+.lsteps div{padding:20px 18px 6px 0;font-size:14px;line-height:1.5;color:#4A5680;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.lsteps div+div{padding-left:18px;border-left:1px solid #E1E6F2}
+.lsteps div.in{opacity:1;transform:none}
+.lsteps b{display:block;font-weight:200;font-size:36px;letter-spacing:-.04em;color:var(--blue);line-height:1}
+.lsteps strong{display:block;font-size:15px;color:var(--deep);margin:10px 0 4px}
+.lfields{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:1px solid #E1E6F2;margin-top:20px;padding-top:16px}
+.lfields small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7A86A8}
+.lfields b{display:block;font-size:15px;font-weight:500;margin-top:4px}
+.stub{position:relative;background:var(--blue);color:#fff;padding:28px 22px;display:flex;flex-direction:column;justify-content:space-between;border-left:2px dashed rgba(255,255,255,.5);will-change:transform}
+.stub:before,.stub:after{content:'';position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#0b1f62 60%,transparent 61%)}
+.stub:before{top:-10px}.stub:after{bottom:-10px}
+.stub .mono{color:rgba(255,255,255,.75)}
+.stub b{display:block;font-weight:200;font-size:54px;letter-spacing:-.05em;line-height:1;margin-top:8px}
+.stub p{font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.85)}
+.lcap{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);z-index:6;text-align:center;opacity:0;width:90%}
+.lcap h2{font-size:clamp(30px,3.4vw,52px)}
+
+/* 3. night dive and back to the mask */
+#s3{height:360vh}
+#s3 .stk{background:linear-gradient(180deg,#040E33,var(--night))}
+#night{position:absolute;inset:0;width:100%;height:100%}
+#s3 .nphoto{position:absolute;inset:-4%;background:url(../../img/silfra-wide-xl.jpg) center/cover;filter:brightness(.42) saturate(.6) hue-rotate(10deg);opacity:0}
+#s3 .ntint{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 45%,rgba(37,88,217,.25),rgba(3,10,34,.7));opacity:0}
+#s3 svg{position:absolute;inset:0;width:100%;height:100%}
+.ntext{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;width:min(900px,90vw);z-index:4}
+.ntext h2{font-size:clamp(48px,6.6vw,112px)}
+.ntext p{font-size:clamp(16px,1.4vw,20px);color:rgba(255,255,255,.8);margin-top:18px}
+.next{position:absolute;left:var(--g);right:var(--g);bottom:7vh;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;opacity:0}
+.next h2{font-size:clamp(52px,7.6vw,128px)}
+.next .acts{display:flex;gap:12px}
+
+/* 4. join */
+.join{background:var(--night);padding:110px var(--g) 90px;position:relative}
+.jgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:start;max-width:1360px;margin:0 auto}
+.jgrid h2{font-size:clamp(44px,5vw,80px)}
+.jgrid .lead{font-size:17px;line-height:1.6;color:rgba(255,255,255,.75);margin-top:20px;max-width:460px}
+.jpoints{list-style:none;margin-top:34px;max-width:460px}
+.jpoints li{display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-top:1px solid rgba(255,255,255,.14);font-size:15px;color:rgba(255,255,255,.8);line-height:1.5}
+.jpoints span{font-size:12px;color:var(--glow);padding-top:3px;font-variant-numeric:tabular-nums}
+.jpoints b{color:#fff;font-weight:600}
+form.jf{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:block;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:11px 16px;transition:border-color .25s}
+.f:focus-within{border-color:var(--glow)}
+.f small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.f input,.f select{width:100%;border:0;outline:0;background:none;font-size:16px;margin-top:4px;color:#fff;appearance:none}
+.f select option{color:#0A1F5C}
+.f.full{grid-column:span 2}
+form.jf .btn{grid-column:span 2;height:54px;border-radius:27px;font-size:15px}
+form.jf .note{grid-column:span 2;font-size:12.5px;color:rgba(255,255,255,.55);text-align:center}
+.foot{background:var(--night);padding:0 var(--g) 30px;overflow:hidden}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding-top:40px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;max-width:1360px;margin:0 auto}
+.fcols b{display:block;font-weight:600;margin-bottom:12px}.fcols a{display:block;color:rgba(255,255,255,.6);padding:5px 0}.fcols a:hover{color:#fff}
+.mark{max-width:1360px;margin:70px auto 0;padding-bottom:30px}
+.mark small{display:block;font-size:16px;color:rgba(255,255,255,.65);margin-bottom:28px}
+#markw{display:block;font-weight:200;letter-spacing:-.06em;line-height:.74;font-size:28vw;white-space:nowrap}
+.legal{max-width:1360px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:rgba(255,255,255,.45);padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+
+@media(max-height:760px){.lcap{display:none}.log{top:54%}}
+@media(max-width:900px){
+ .menu,.hr span{display:none}
+ .card .t{flex-direction:column;align-items:flex-start;gap:14px}.card .pr{text-align:left}
+ .lg{grid-template-columns:1fr}.stub{border-left:0;border-top:2px dashed rgba(255,255,255,.5)}.stub:before,.stub:after{display:none}
+ .lsteps,.lfields{grid-template-columns:1fr 1fr}.lsteps div:nth-child(3){grid-column:span 2;padding-left:0;border-left:0}
+ .jgrid{grid-template-columns:1fr;gap:40px}form.jf{grid-template-columns:1fr}.f.full,form.jf .btn,form.jf .note{grid-column:auto}
+ .fcols{grid-template-columns:1fr 1fr}
+ .next{flex-direction:column;align-items:flex-start}
+ .hud{display:none}.wnow{right:auto;left:var(--g);top:100px;bottom:auto;text-align:left}.cue{display:none}.lcap{display:none}.lfields{display:none!important}.stub{flex-direction:row;align-items:center;gap:16px;padding:16px 20px}.stub b{font-size:40px}.lsteps div{padding-top:14px}.lsteps b{font-size:26px}
+}
+@media(max-width:600px){.lmain{padding:22px}.route{gap:12px}.lsteps{grid-template-columns:1fr}.lsteps div{padding-left:0!important;border-left:0!important}.lsteps div:nth-child(3){grid-column:auto}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+ <a class="brand" href="#top"><svg width="24" height="24" viewBox="0 0 100 100"><circle cx="42" cy="66" r="17" fill="none" stroke="#fff" stroke-width="8"/><circle cx="62" cy="37" r="10" fill="none" stroke="#fff" stroke-width="7"/><circle cx="47" cy="17" r="5.5" fill="#fff"/></svg>EVER</a>
+ <nav class="menu"><a href="#s2">The List</a><a href="#how">How it works</a><a href="#s3">Night dives</a><a href="#join">Join</a></nav>
+ <div class="hr"><span>Real divers, 7 days a week</span><a class="btn w" href="#join">Find your dive</a></div>
+</header>
+
+<div class="hud" id="hud"><div class="bar"><i id="hudDot"></i></div><b id="hudM">0 m</b><span class="mono" id="hudS">Descending</span></div>
+
+<main>
+<!-- 1. Look closer: through the mask and into the water -->
+<section class="scn" id="s1"><a id="top"></a><div class="stk">
+ <div class="photo" id="p1"></div>
+ <div class="rays"></div>
+ <div class="shade" id="shade1" style="opacity:0"></div>
+ <div class="bub" id="bub1"></div>
+ <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><path id="lensPath" d="M430 270C430 240 450 230 480 230L1120 230C1150 230 1170 240 1170 270L1170 500C1170 580 1120 630 1040 630L930 630C890 630 870 600 855 570C845 550 830 540 800 540C770 540 755 550 745 570C730 600 710 630 670 630L560 630C480 630 430 580 430 500Z"/><mask id="lens1"><rect x="-4000" y="-4000" width="9600" height="9000" fill="#fff"/><use href="#lensPath" fill="#000"/></mask>
+   <radialGradient id="fog" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></radialGradient></defs>
+  <g id="maskG">
+   <use href="#lensPath" fill="url(#fog)" id="fogUse"/>
+   <rect x="-4000" y="-4000" width="9600" height="9000" fill="#071746" mask="url(#lens1)"/>
+   <rect x="-4000" y="392" width="4440" height="66" rx="10" fill="#0E2766"/><rect x="1160" y="392" width="4440" height="66" rx="10" fill="#0E2766"/>
+   <use href="#lensPath" fill="none" stroke="#0F2B78" stroke-width="30"/>
+   <use href="#lensPath" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
+  </g>
+ </svg>
+ <div class="look" id="look"><h1>Look closer.</h1><p>The world’s best dive trips, planned, priced and ready to book, with memories made for<span class="ev">ever</span>.</p></div>
+ <div class="cue" id="cue"><span class="mono">Scroll to descend</span><i></i></div>
+ <div class="start" id="start"><span class="mono" style="color:rgba(255,255,255,.7)">Start from a dive</span><h2 style="margin-top:14px">Every diver has a list.</h2><p>Glacial fissures, shark passes, blue holes. Pick the one at the top of yours, and we take care of the rest.</p></div>
+</div></section>
+
+<!-- 2. The dives, the world, how it works -->
+<section class="scn" id="s2"><div class="stk">
+ <canvas id="globe"></canvas>
+ <div class="dhead" id="dhead"><span class="mono">The List · open for booking</span><h2>Six of the twenty.</h2></div>
+ <div class="cards" id="cards"></div>
+ <div class="wtext" id="wtext"><span class="mono" id="wlab">Dives on the List</span><div class="big" id="wbig">20</div><p id="wsub">Each one dived and checked by our team.</p></div>
+ <div class="wnow" id="wnow"><span class="mono" style="color:rgba(255,255,255,.6)">From Melbourne to</span><b id="wname">Silfra</b><span id="wplace">Thingvellir, Iceland</span></div>
+ <a id="how"></a>
+ <div class="log" id="log">
+  <div class="lg" id="lg">
+   <div class="lmain">
+    <div class="lrow"><div class="ltitle"><svg width="20" height="20" viewBox="0 0 100 100"><circle cx="42" cy="66" r="17" fill="none" stroke-width="9"/><circle cx="62" cy="37" r="10" fill="none" stroke-width="8"/><circle cx="47" cy="17" r="5.5"/></svg>EVER DIVE LOG</div><span class="mono">No. 0347</span></div>
+    <div class="route"><div><small>From</small><b>Your list</b></div><div class="ln" id="lnr"><i></i></div><div style="text-align:right"><small>To</small><b>The dive</b></div></div>
+    <div class="lfold" id="lfold">
+     <div class="lsteps" id="lsteps">
+      <div><b>Minutes</b><strong>Pick your dive</strong>Choose your dates and your way to go: Signature, Premium or Private.</div>
+      <div><b>A$1,000</b><strong>Hold your place</strong>A deposit in your own currency. The balance is due 90 days before you go.</div>
+      <div><b>7 days</b><strong>We handle the rest</strong>Real divers look after you, before you go and while you’re there.</div>
+     </div>
+     <div class="lfields"><div><small>Diver</small><b>You</b></div><div><small>Buddy</small><b>Bring one</b></div><div><small>Depth</small><b>Your level</b></div><div><small>Date</small><b>When you like</b></div></div>
+    </div>
+   </div>
+   <div class="stub" id="stub"><div><span class="mono">Your pin</span><b>0347</b></div><p>Numbered in the order EVER divers complete each dive. Yours on the day you dive it.</p></div>
+  </div>
+ </div>
+ <div class="lcap" id="lcap"><span class="mono" style="color:rgba(255,255,255,.65)">How it works</span><h2 style="margin-top:10px">Dive travel, without the hard part.</h2></div>
+</div></section>
+
+<!-- 3. Night dive, back to the mask -->
+<section class="scn" id="s3"><div class="stk">
+ <div class="nphoto" id="nphoto"></div><div class="ntint" id="ntint"></div>
+ <canvas id="night"></canvas>
+ <div class="ntext" id="ntext"><span class="mono" style="color:rgba(255,255,255,.6)">After dark</span><h2 style="margin-top:14px">Some dives are best at night.</h2><p>Bioluminescence, hunting sharks, a fissure lit only by your torch.</p></div>
+ <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><mask id="lens2"><rect x="-4000" y="-4000" width="9600" height="9000" fill="#fff"/><use href="#lensPath" fill="#000"/></mask></defs>
+  <g id="maskN">
+   <rect x="-4000" y="-4000" width="9600" height="9000" fill="#030A22" mask="url(#lens2)"/>
+   <rect x="-4000" y="392" width="4440" height="66" rx="10" fill="#0A1A4D"/><rect x="1160" y="392" width="4440" height="66" rx="10" fill="#0A1A4D"/>
+   <use href="#lensPath" fill="none" stroke="#0B2163" stroke-width="30"/>
+   <use href="#lensPath" fill="none" stroke="rgba(143,178,255,.25)" stroke-width="2"/>
+  </g>
+ </svg>
+ <div class="next" id="next"><div><span class="mono" style="color:rgba(255,255,255,.65)">Back on the boat</span><h2 style="margin-top:12px">The next dive<br>is yours.</h2></div><div class="acts"><a class="btn w" href="#join">Find your dive</a><a class="btn g" href="#s2">See the List</a></div></div>
+</div></section>
+
+<!-- 4. Join -->
+<section class="join" id="join"><div class="jgrid">
+ <div><span class="mono" style="color:var(--glow)">Join EVER</span><h2 style="margin-top:14px">Where do you want to dive next?</h2>
+  <p class="lead">Tell us the dive at the top of your list. We’ll send you dates and prices, and you’ll be first in line when a new dive opens.</p>
+  <ul class="jpoints"><li><span>01</span><div><b>Free to join.</b> No spam, two emails a month at most.</div></li><li><span>02</span><div><b>Members first.</b> New dives open to you 48 hours early.</div></li><li><span>03</span><div><b>A real reply.</b> Rachel or Ian, usually within the day.</div></li></ul></div>
+ <form class="jf" id="jf">
+  <label class="f full"><small>The dive at the top of your list</small><select><option>Silfra, Iceland</option><option>Ras Mohammed, Egypt</option><option>The Blue Hole, Belize</option><option>Saint Helena, South Atlantic</option><option>Tiputa Pass, French Polynesia</option><option>Mnemba Atoll, Zanzibar</option><option>Not sure yet, surprise me</option></select></label>
+  <label class="f"><small>When</small><select><option>Any time</option><option>Next 6 months</option><option>In 2027</option><option>In 2028</option></select></label>
+  <label class="f"><small>Divers</small><select><option>Just me</option><option selected>2 divers</option><option>3 or 4</option><option>5 or more</option></select></label>
+  <label class="f"><small>Way to go</small><select><option>Not sure</option><option>Signature</option><option>Premium</option><option>Private</option></select></label>
+  <label class="f"><small>Logged dives</small><select><option>Under 20</option><option>20 to 50</option><option>50 to 100</option><option>100 plus</option></select></label>
+  <label class="f full"><small>Email</small><input type="email" placeholder="you@example.com" required></label>
+  <button class="btn w" id="jbtn">Join EVER</button>
+  <p class="note">Mock-up only. Nothing is sent.</p>
+ </form>
+</div></section>
+</main>
+
+<footer class="foot">
+ <div class="fcols">
+  <div><b>Dive</b><a>The List</a><a>Ways to go</a><a>By month</a><a>Gift a dive</a></div>
+  <div><b>EVER</b><a>How it works</a><a>The pin</a><a>Founders</a><a>Journal</a></div>
+  <div><b>Help</b><a>Chat with us</a><a>Booking terms</a><a>Deposits and payments</a></div>
+  <div><b>Partners</b><a>Dive shops</a><a>Operators</a></div>
+ </div>
+ <div class="mark"><small>Dive into memories that last for</small><span id="markw">EVER</span></div>
+ <div class="legal"><span>EVER is a working name · Mock-up only · sample dives, dates and prices</span><span>Privacy · Terms</span></div>
+</footer>
+
+<script src="../../js/lenis.min.js"></script>
+<script src="../../js/land.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function prog(el){const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))}
+
+// smooth scroll
+let lenis=null;
+if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.09,wheelMultiplier:.9});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.8}):t.scrollIntoView({behavior:'smooth'})}));
+
+// bubbles
+(function(){const b=$('#bub1');for(let i=0;i<26;i++){const s=document.createElement('span'),z=3+Math.random()*12;s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;--dx:${(Math.random()-.5)*80}px;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s;opacity:${.3+Math.random()*.6}`;b.append(s)}})();
+
+// ---------- scene 1 ----------
+const S1=$('#s1'),MG=$('#maskG'),P1=$('#p1');
+function lensFit(){const f=Math.max(innerWidth/1600,innerHeight/1000);return Math.min(1,innerWidth*.86/(740*f),innerHeight*.38/(400*f))}
+function scene1(p){const k0=lensFit();const fog=1-seg(p,0,.16),z=ease(seg(p,.16,.62)),k=k0+z*15;
+ $('#fogUse').style.opacity=fog*.85;P1.style.filter=`blur(${fog*12}px) brightness(${.85+.15*(1-fog)})`;
+ P1.style.transform=`scale(${1.18-z*.14}) translateY(${-p*3}%)`;
+ MG.setAttribute('transform',`translate(800 430) scale(${k}) translate(-800 -430)`);
+ const lk=seg(p,.1,.3);$('#look').style.opacity=1-lk;$('#look').style.transform=`translateY(${-lk*40}px)`;$('#cue').style.opacity=1-seg(p,.05,.2);
+ const st=seg(p,.62,.8);$('#start').style.opacity=st*(1-seg(p,.93,1));$('#start').style.transform=`translateY(${-40+(1-st)*8}%)`;$('#shade1').style.opacity=st;
+ $('#bub1').style.opacity=seg(p,.4,.7)}
+
+// ---------- scene 2: cards, globe, map, log ----------
+const DV=[
+ {k:'Silfra',pl:'Thingvellir, Iceland',img:'silfra-wide-xl.jpg',w:'2 to 4°C · 100 m+ visibility',d:'Drift between two continents in glacial water so clear it feels like flying.',n:'5 nights',pr:4890,lat:64.26,lon:-21.12},
+ {k:'Ras Mohammed',pl:'Red Sea, Egypt',img:'red-sea-xl.jpg',w:'24 to 28°C · walls and drifts',d:'Clouds of anthias on sheer walls, and a day on the Thistlegorm wreck.',n:'7 nights',pr:3290,lat:27.73,lon:34.25},
+ {k:'The Blue Hole',pl:'Lighthouse Reef, Belize',img:'blue-hole-xl.jpg',w:'40 m · advanced divers',d:'Down past ancient stalactites into the deep blue. Honest about what it takes.',n:'6 nights',pr:4150,lat:17.32,lon:-87.53},
+ {k:'Saint Helena',pl:'South Atlantic',img:'whale-shark-xl.jpg',w:'Whale sharks · Dec to Apr',d:'The biggest fish in the sea, halfway across the Atlantic.',n:'7 nights',pr:5600,lat:-15.96,lon:-5.72},
+ {k:'Tiputa Pass',pl:'Rangiroa, French Polynesia',img:'divers-group.jpg',w:'Grey sharks · dolphins',d:'Ride the incoming tide past hundreds of grey reef sharks.',n:'7 nights',pr:6200,lat:-14.97,lon:-147.63},
+ {k:'Mnemba Atoll',pl:'Zanzibar',img:'welcome-freediver.jpg',w:'Turtles · warm water',d:'Gentle reefs, turtles and dolphins off the Spice Island.',n:'7 nights',pr:3950,lat:-5.82,lon:39.38}];
+const HOME={lat:-37.81,lon:144.96};
+$('#cards').innerHTML=DV.map((d,i)=>`<article class="card" style="background-image:url(../../img/${d.img})"><span class="n mono">${String(i+1).padStart(2,'0')} / 20</span><span class="w mono">${d.w}</span><div class="t"><div><h3>${d.k}</h3><p>${d.pl}. ${d.d}</p></div><div class="pr">${d.n} · Signature from<b>A$${d.pr.toLocaleString('en-AU')}</b></div></div></article>`).join('');
+const CARDS=$$('.card'),NC=CARDS.length;
+const cv=$('#globe'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;
+function sizeC(c){DPR=Math.min(2,devicePixelRatio||1);c.width=innerWidth*DPR;c.height=innerHeight*DPR;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}
+const L=window.EVER_LAND||[],LN=L.length/2,rad=Math.PI/180;
+function proj(lat,lon,l0,p0,R,X,Y){const f=lat*rad,l=(lon-l0)*rad,f0=p0*rad;const cosc=Math.sin(f0)*Math.sin(f)+Math.cos(f0)*Math.cos(f)*Math.cos(l);return [X+R*Math.cos(f)*Math.sin(l),Y-R*(Math.cos(f0)*Math.sin(f)-Math.sin(f0)*Math.cos(f)*Math.cos(l)),cosc]}
+function flat(lat,lon,lc,MW,MH,X,Y){let d=lon-lc;d=((d+540)%360)-180;return [X+d/180*MW/2,Y-lat/90*MH/2]}
+function slerp(a,b,t){const f1=a.lat*rad,l1=a.lon*rad,f2=b.lat*rad,l2=b.lon*rad;const A=[Math.cos(f1)*Math.cos(l1),Math.cos(f1)*Math.sin(l1),Math.sin(f1)],B=[Math.cos(f2)*Math.cos(l2),Math.cos(f2)*Math.sin(l2),Math.sin(f2)];const om=Math.acos(clamp(A[0]*B[0]+A[1]*B[1]+A[2]*B[2],-1,1));if(om<1e-6)return a;const s1=Math.sin((1-t)*om)/Math.sin(om),s2=Math.sin(t*om)/Math.sin(om);const v=[A[0]*s1+B[0]*s2,A[1]*s1+B[1]*s2,A[2]*s1+B[2]*s2];return {lat:Math.asin(v[2])/rad,lon:Math.atan2(v[1],v[0])/rad}}
+const lonLerp=(a,b,t)=>{let d=((b-a+540)%360)-180;return a+d*t};
+function drawGlobe(G){ // G: {a alpha, s scale, l0, p0, m morph, cur, arc, glowAll}
+ const w=cv.width,h=cv.height;cx.clearRect(0,0,w,h);if(G.a<=0.001)return;
+ cx.save();cx.scale(DPR,DPR);cx.globalAlpha=G.a;
+ const vw=innerWidth,vh=innerHeight,R=Math.min(vw,vh)*.34*G.s,X=vw/2,Y=vh*.52;
+ const MW=vw*.92,MH=MW/2,lc=G.lc;
+ // sphere
+ if(G.m<1){cx.globalAlpha=G.a*(1-G.m);const g=cx.createRadialGradient(X-R*.3,Y-R*.4,R*.1,X,Y,R*1.05);g.addColorStop(0,'rgba(60,110,230,.35)');g.addColorStop(1,'rgba(10,31,92,.1)');cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R,0,7);cx.fill();cx.strokeStyle='rgba(143,178,255,.35)';cx.lineWidth=1;cx.stroke();cx.globalAlpha=G.a}
+ const m=G.m;cx.fillStyle='#fff';
+ for(let i=0;i<LN;i++){const lon=L[i*2]/10,lat=L[i*2+1]/10;const [gx,gy,c]=proj(lat,lon,G.l0,G.p0,R,X,Y);let x=gx,y=gy,al=c>0?.25+.55*c:0;
+  if(m>0){const [fx,fy]=flat(lat,lon,lc,MW,MH,X,vh*.5);x=lerp(gx,fx,m);y=lerp(gy,fy,m);al=lerp(al,.42,m)}
+  if(al<=0.01)continue;cx.globalAlpha=G.a*al;cx.fillRect(x-.9,y-.9,1.8,1.8)}
+ cx.globalAlpha=G.a;
+ const P=(pt)=>{const [gx,gy,c]=proj(pt.lat,pt.lon,G.l0,G.p0,R,X,Y);if(m>0){const [fx,fy]=flat(pt.lat,pt.lon,lc,MW,MH,X,vh*.5);return [lerp(gx,fx,m),lerp(gy,fy,m),lerp(c,1,m)]}return [gx,gy,c]};
+ // arcs: lifted great circles on the globe, soft curves on the map
+ const arcs=G.arcs||[];cx.lineWidth=1.6;cx.strokeStyle='rgba(143,178,255,.9)';
+ arcs.forEach(([d,t])=>{if(t<=0)return;const N=64;
+  if(m<1){cx.globalAlpha=G.a*(1-m);cx.beginPath();let pen=false;
+   for(let j=0;j<=Math.round(N*t);j++){const u=j/N,q=slerp(HOME,d,u),hh=Math.sin(Math.PI*u)*.07;const [x,y,c]=proj(q.lat,q.lon,G.l0,G.p0,R*(1+hh),X,Y);
+    const hidden=c<-.02;if(hidden){pen=false;continue}pen?cx.lineTo(x,y):cx.moveTo(x,y);pen=true}cx.stroke()}
+  if(m>0){const [ax,ay]=flat(HOME.lat,HOME.lon,lc,MW,MH,X,vh*.5),[bx,by]=flat(d.lat,d.lon,lc,MW,MH,X,vh*.5);if(Math.abs(bx-ax)>MW*.75)return;
+   const mx=(ax+bx)/2,my=Math.min(ay,by)-Math.abs(bx-ax)*.22-30;cx.globalAlpha=G.a*m;cx.beginPath();cx.moveTo(ax,ay);
+   for(let j=1;j<=Math.round(N*t);j++){const u=j/N,x=(1-u)*(1-u)*ax+2*(1-u)*u*mx+u*u*bx,y=(1-u)*(1-u)*ay+2*(1-u)*u*my+u*u*by;cx.lineTo(x,y)}cx.stroke()}});
+ cx.globalAlpha=G.a;
+ // pins
+ const pins=[{...HOME,k:'Melbourne',home:1},...DV];
+ pins.forEach((d,i)=>{const [x,y,c]=P(d);if(c<=0.02)return;const on=d.home||G.lit>i-1;if(!on)return;const cur=G.cur===i-1;
+  cx.globalAlpha=G.a*Math.min(1,c*1.6);cx.fillStyle=d.home?'#fff':'#8FB2FF';cx.beginPath();cx.arc(x,y,cur?5:3.2,0,7);cx.fill();
+  if(cur){cx.strokeStyle='rgba(143,178,255,.6)';cx.lineWidth=1;cx.beginPath();cx.arc(x,y,9+4*Math.sin(performance.now()/300),0,7);cx.stroke()}
+  if(cur||d.home||m>.5){cx.fillStyle='rgba(255,255,255,.9)';cx.font=`${cur?600:400} ${cur?13:11}px Inter`;cx.fillText(d.k,x+10,y-8)}});
+ cx.restore()}
+const S2=$('#s2');let gState=null;
+const STATS=[['Dives on the List','20','Each one dived and checked by our team.'],['Ways to go','3','Signature, Premium or Private. Same dive, your way.'],['Holds your place','A$1k','A deposit in your own currency. Balance 90 days out.'],['Real divers','7 days','Rachel and Ian, before you go and while you’re there.']];
+let statI=-1;
+function scramble(el,txt){const ch='0123456789A$k';let n=0;const id=setInterval(()=>{n++;el.textContent=txt.split('').map((c,i)=>i<n/2||c===' '?c:ch[Math.floor(Math.random()*ch.length)]).join('');if(n>txt.length*2){clearInterval(id);el.textContent=txt}},28)}
+function scene2(p){const vw=innerWidth,vh=innerHeight;
+ // A: cards stack in (0 to .34)
+ const A=seg(p,0,.34),B=seg(p,.34,.42),C=seg(p,.42,.48);
+ $('#dhead').style.opacity=seg(p,0,.03)*(1-seg(p,.33,.38));
+ CARDS.forEach((c,i)=>{const s=i/NC,inT=eo(seg(A,s-.02,s+1/NC*.85));const after=seg(A,s+1/NC,1);let ty=(1-inT)*innerHeight*1.05,sc=1-after*.06*Math.min(NC-1-i,3)/3-after*.04,op=1;
+  let tx=0,yy=0;if(i===0)ty=0;
+  if(B>0){const stripW=Math.min(vw*.9,1120),slot=stripW/NC;const tgt=(i-(NC-1)/2)*slot;tx=lerp(0,tgt,ease(B));const S=lerp(sc,(slot*.86)/Math.min(1120,vw*.88),ease(B));sc=S;yy=lerp(0,-vh*.24,ease(B));ty=0}
+  if(C>0){const e=ease(C);tx=lerp(tx,0,e);yy=lerp(yy,vh*.02,e);sc=sc*(1-e*.9);op=1-e}
+  c.style.transform=`translate(${tx}px,${yy+ty}px) scale(${sc})`;c.style.opacity=op;c.style.zIndex=i;c.style.visibility=op<.03?'hidden':'visible'});
+ // globe
+ const D=seg(p,.48,.66),E=seg(p,.66,.74),F=seg(p,.74,1);
+ const ga=ease(seg(p,.36,.46)),gs=lerp(.55,1,ease(seg(p,.38,.5)));
+ let l0=lerp(60,HOME.lon,ease(seg(p,.4,.5))),p0=lerp(-10,-20,ease(seg(p,.4,.5)));
+ let cur=-1,arcs=[],lit=0;
+ if(p>=.48){const n=DV.length,u=D*n,i=Math.min(n-1,Math.floor(u)),t=u-i;cur=i;lit=i+1;
+  const prev=i===0?HOME:DV[i-1],tgt={lat:(DV[i].lat+HOME.lat)/2,lon:lonLerp(HOME.lon,DV[i].lon,.62)};const prevC=i===0?{lat:-20,lon:HOME.lon}:{lat:(DV[i-1].lat+HOME.lat)/2,lon:lonLerp(HOME.lon,DV[i-1].lon,.62)};
+  const e=ease(seg(t,0,.5));l0=lonLerp(prevC.lon,tgt.lon,e);p0=lerp(prevC.lat,tgt.lat,e)*.6;
+  arcs=DV.slice(0,i+1).map((d,j)=>[d,j<i?1:ease(seg(t,.15,.75))]);
+  if(E>0||F>0){arcs=DV.map(d=>[d,1]);lit=DV.length;cur=-1}}
+ const m=ease(E);
+ gState={a:ga*(1-seg(p,.97,1)*0),s:gs,l0,p0:lerp(p0,0,m),m,lc:lerp(l0,40,m)||40,arcs,cur,lit};
+ // world text
+ const wt=seg(p,.48,.52)*(1-seg(p,.72,.76));$('#wtext').style.opacity=wt;$('#wnow').style.opacity=cur>=0?wt:0;
+ if(cur>=0){$('#wname').textContent=DV[cur].k;$('#wplace').textContent=DV[cur].pl}
+ const si=Math.min(STATS.length-1,Math.floor(D*STATS.length));if(p>=.48&&si!==statI){statI=si;$('#wlab').textContent=STATS[si][0];$('#wsub').textContent=STATS[si][2];scramble($('#wbig'),STATS[si][1])}
+ // F: the dive log
+ const fi=eo(seg(F,0,.22)),fo=ease(seg(F,.12,.42)),st=seg(F,.45,.75),tear=ease(seg(F,.8,1));
+ $('#log').style.opacity=fi;$('#log').style.transform=`translate(-50%,${-50+(1-fi)*30}%)`;
+ $('#lfold').style.transform=`rotateX(${(1-fo)*-92}deg)`;$('#lfold').style.opacity=.2+.8*fo;
+ $('#lnr').style.setProperty('--x',(seg(F,.2,.8)*100)+'%');
+ $$('#lsteps div').forEach((d,i)=>d.classList.toggle('in',st>i/3+.05));
+ $('#stub').style.transform=`translate(${tear*60}px,${tear*80}px) rotate(${tear*9}deg)`;
+ $('#lcap').style.opacity=seg(F,.05,.25);
+ globeDirty=true}
+let globeDirty=true;
+function loopGlobe(){if(gState&&(globeDirty||gState.cur>=0)){drawGlobe(gState);globeDirty=false}requestAnimationFrame(loopGlobe)}
+
+// ---------- scene 3: night ----------
+const nv=$('#night'),nx=nv.getContext('2d');const PT=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,s:.2+Math.random()*.8,ph:Math.random()*6.28}));let nA=0,nScroll=0;
+function drawNight(t){const w=nv.width,h=nv.height;nx.clearRect(0,0,w,h);if(nA<=.01)return;nx.save();nx.scale(DPR,DPR);const vw=innerWidth,vh=innerHeight;
+ PT.forEach(q=>{const y=((q.y-nScroll*q.s*.6)%1+1)%1,tw=.35+.65*Math.max(0,Math.sin(t/900*q.s+q.ph));nx.globalAlpha=nA*tw;const x=q.x*vw+Math.sin(t/2000+q.ph)*8,yy=y*vh;const g=nx.createRadialGradient(x,yy,0,x,yy,q.r*5);g.addColorStop(0,'rgba(170,205,255,1)');g.addColorStop(1,'rgba(90,140,255,0)');nx.fillStyle=g;nx.beginPath();nx.arc(x,yy,q.r*5,0,7);nx.fill()});nx.restore()}
+function scene3(p){nScroll=p;const nt=seg(p,.05,.2)*(1-seg(p,.42,.52));$('#ntext').style.opacity=nt;$('#ntext').style.transform=`translate(-50%,${-50-(seg(p,0,.52))*20}%)`;
+ nA=seg(p,0,.15)*(1-seg(p,.85,1)*.5);
+ const z=ease(seg(p,.45,.85)),k=16-z*(16-lensFit());$('#maskN').setAttribute('transform',`translate(800 430) scale(${k}) translate(-800 -430)`);$('#maskN').style.opacity=seg(p,.44,.5);
+ $('#nphoto').style.opacity=seg(p,.4,.6);$('#ntint').style.opacity=seg(p,.4,.6);$('#nphoto').style.transform=`scale(${1.1-z*.08})`;
+ $('#next').style.opacity=seg(p,.82,.95);$('#next').style.transform=`translateY(${(1-seg(p,.82,.95))*30}px)`}
+(function nl(t){drawNight(t);requestAnimationFrame(nl)})(0);
+
+// ---------- depth gauge ----------
+function hud(){const doc=document.documentElement,y=scrollY,s1=S1.offsetTop,s2=S2.offsetTop,s3=$('#s3').offsetTop,j=$('#join').offsetTop;
+ let d=0,st='Descending';
+ if(y<s2){d=seg(y,s1+innerHeight*1.2,s2)*12}
+ else if(y<s3){const q=(y-s2)/(s3-s2);d=12+ease(clamp(q/.5))*28;st=q<.34?'On the List':q<.74?'Exploring':'Planning'}
+ else{const q=clamp((y-s3)/($('#s3').offsetHeight-innerHeight));d=lerp(40,18,ease(seg(q,0,.4)));st='Night dive';if(q>.45){d=lerp(18,5,ease(seg(q,.45,.7)));st='Ascending'}if(q>.7){st='Safety stop';d=5}if(q>.92){d=lerp(5,0,seg(q,.92,1));st='Surface'}}
+ $('#hudM').textContent=Math.round(d)+' m';$('#hudS').textContent=st;$('#hudDot').style.top=(d/40*100)+'%';
+ const inLog=y>=s2&&y<s3&&(y-s2)/(s3-s2-innerHeight)>.74;$('#hud').classList.toggle('on',y>innerHeight*1.4&&y<j-innerHeight*.5&&!inLog);$('#hdr').classList.toggle('solid',y>innerHeight*.5)}
+
+function frame(){scene1(prog(S1));scene2(prog(S2));scene3(prog($('#s3')));hud()}
+addEventListener('scroll',frame,{passive:true});
+function resize(){sizeC(cv);sizeC(nv);globeDirty=true;frame();fitMark()}
+addEventListener('resize',resize);
+// footer wordmark fitted between the page margins
+function fitMark(){const m=$('#markw'),W=m.parentElement.clientWidth,c=document.createElement('canvas').getContext('2d');c.font='200 200px Inter';c.letterSpacing='-12px';const t=c.measureText('EVER'),ink=t.actualBoundingBoxLeft+t.actualBoundingBoxRight,k=W/ink;m.style.fontSize=(200*k)+'px';m.style.marginLeft=(t.actualBoundingBoxLeft*k)+'px'}
+$('#jf').addEventListener('submit',e=>{e.preventDefault();$('#jbtn').textContent='You’re on the list'});
+resize();requestAnimationFrame(loopGlobe);document.fonts.ready.then(()=>{fitMark();globeDirty=true});
+</script>
+</body>
+</html>

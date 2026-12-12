@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVER · Book the world's best dives</title>
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:'Instrument Serif';src:url(../../fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:block}
+:root{--blue:#2558D9;--deep:#0A1F5C;--deepest:#071746;--ink:#0A1F5C;--mut:#5B6688;--line:#E4E8F2;--bg:#F6F8FC;--ok:#1E7F4F;--ease:cubic-bezier(.2,.7,.1,1);--sans:Inter,system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;cursor:pointer}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.ev{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:.01em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+h1,h2{font-weight:200;letter-spacing:-.045em;line-height:1}
+h2{font-size:clamp(34px,3.6vw,54px)}
+h3{font-weight:600;letter-spacing:-.02em}
+.tg{font-size:13px;color:var(--mut)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:30px}
+.sh p{max-width:480px;color:var(--mut);font-size:15px;line-height:1.55;margin-top:12px}
+.lnk{font-size:14px;font-weight:500;color:var(--blue);white-space:nowrap;border-bottom:1px solid currentColor;padding-bottom:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:22px;font-weight:600;font-size:14px;border:0;cursor:pointer;transition:background .25s,border-color .25s;white-space:nowrap}
+.btn.b{background:var(--blue);color:#fff}.btn.b:hover{background:#1d47b8}
+.btn.o{border:1px solid var(--line);background:#fff;color:var(--ink)}.btn.o:hover{border-color:var(--ink)}
+.btn.w{background:#fff;color:var(--blue)}
+.btn.g{border:1px solid rgba(255,255,255,.4);background:none;color:#fff}
+.btn.lg{height:54px;border-radius:27px;font-size:15px;width:100%}
+section{padding:90px 0}
+.view{display:none}.view.on{display:block;animation:vin .5s var(--ease)}
+@keyframes vin{from{opacity:0}}
+
+/* mock-up journey links live in the top bar */
+.util .jl{display:flex;align-items:center;gap:4px}
+.util .jl em{font-style:normal;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase;font-size:10px;margin-right:8px}
+.util .jl a{padding:3px 10px;border-radius:12px;color:rgba(255,255,255,.75)}
+.util .jl a.on{background:#fff;color:var(--ink);font-weight:600}
+/* header */
+.util{background:var(--deepest);color:rgba(255,255,255,.8);font-size:12px;position:relative;z-index:60}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;height:36px}
+.util .r{display:flex;gap:26px}.util b{font-weight:500;color:#fff}
+.hdr{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);transition:background .4s,border-color .4s,color .4s}
+.hdr .wrap{display:flex;align-items:center;height:72px;gap:40px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-weight:300;font-size:22px;letter-spacing:.18em}
+.brand circle{stroke:var(--blue)}.brand circle:last-child{fill:var(--blue)}
+.menu{display:flex;gap:28px;font-size:14px;position:absolute;left:50%;transform:translateX(-50%)}
+.menu a{padding:26px 0}.menu a:hover{color:var(--blue)}
+.hbtns{display:flex;gap:12px;align-items:center;margin-left:auto}
+body.top .hdr{background:transparent;border-color:transparent;color:#fff}
+body.top .hdr .brand circle{stroke:#fff}body.top .hdr .brand circle:last-child{fill:#fff}
+body.top .hdr .btn.o{background:none;color:#fff;border-color:rgba(255,255,255,.45)}
+body.top .hdr .btn.b{background:#fff;color:var(--blue)}
+body.home .hdr{position:fixed;left:0;right:0;top:36px}
+body.home.scrolled .hdr{top:0}
+
+/* hero (from the beta site) */
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden;color:#fff;margin-top:-36px}
+.hero .fig{position:absolute;inset:-6% 0 0;background:url(../../img/hero-photo.jpg) 55% 42%/cover;opacity:0;scale:1.12;transition:opacity 1.8s var(--ease),scale 2.4s var(--ease)}
+.hero.in .fig{opacity:1;scale:1}
+.hero:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(7,23,70,.45),rgba(7,23,70,0) 25%,rgba(7,23,70,0) 50%,rgba(7,23,70,.9))}
+.word{position:absolute;z-index:2;font-weight:200;letter-spacing:-.06em;line-height:.8;font-size:min(27vw,40vh);transition:transform 1.8s var(--ease),opacity 1.4s var(--ease)}
+.w1{left:1.5vw;top:20vh;transform:translateX(-14vw);opacity:0}
+.w2{right:3.5vw;top:33vh;transform:translateX(14vw);opacity:0}
+.hero.in .w1,.hero.in .w2{transform:none;opacity:1}
+.hb{position:absolute;z-index:2;left:40px;right:40px;bottom:150px}
+.cd2{font:200 clamp(32px,3.6vw,56px)/1.05 var(--sans);letter-spacing:-.04em}
+.hb p{font-size:16px;line-height:1.5;color:rgba(255,255,255,.85);margin-top:14px}
+.rot{display:inline-grid;vertical-align:top;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.rot>span{grid-area:1/1;transform:translateY(105%);opacity:0;transition:transform 1s var(--ease),opacity .8s var(--ease);white-space:nowrap}
+.rot>span.on{transform:none;opacity:1}.rot>span.out{transform:translateY(-105%);opacity:0}
+.hero .fade{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease) 1s,transform 1s var(--ease) 1s}
+.hero.in .fade{opacity:1;transform:none}
+
+/* search */
+.swrap{position:relative;z-index:5;margin-top:-104px}
+.search{background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 30px 70px -30px rgba(7,23,70,.6)}
+.stabs{display:flex;gap:26px;padding:0 24px;border-bottom:1px solid var(--line);font-size:14px}
+.stabs button{background:none;border:0;padding:15px 0 13px;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.stabs button.on{color:var(--ink);font-weight:600;border-color:var(--blue)}
+.sfields{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;align-items:center}
+.sf{padding:14px 22px;border-right:1px solid var(--line);cursor:pointer;display:block}
+.sf:hover{background:var(--bg)}
+.sf small{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--mut)}
+.sf input,.sf span{display:block;width:100%;border:0;outline:0;background:none;font-size:15px;margin-top:4px;color:var(--ink)}
+.sf input::placeholder{color:#9AA3BD}
+.sgo{padding:10px}.sgo .btn{height:52px;padding:0 30px;border-radius:12px}
+.ask{display:none;grid-template-columns:1fr auto;align-items:center}.ask .sf{border:0}
+.search.asking .sfields{display:none}.search.asking .ask{display:grid}
+.asug{display:flex;gap:18px;padding:0 22px 14px;font-size:13px;color:var(--mut);flex-wrap:wrap}.asug a{color:var(--blue)}
+
+/* how EVER works, in seconds */
+.how3{padding:70px 0 20px}
+.how3 .wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:60px;align-items:start}
+.how3 h2{font-size:clamp(32px,3.2vw,48px)}
+.how3 .lead{font-size:16px;line-height:1.6;color:var(--mut);margin-top:16px;max-width:420px}
+.how3 ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.how3 li{border-top:1px solid var(--ink);padding-top:18px;font-size:15px;line-height:1.55;color:var(--mut)}
+.how3 li span{display:block;font-weight:200;font-size:44px;letter-spacing:-.04em;color:var(--blue);line-height:1}
+.how3 li b{display:block;font-size:19px;font-weight:600;color:var(--ink);margin:14px 0 6px;letter-spacing:-.01em}
+/* ask EVER results */
+.askres{border-top:1px solid var(--line);padding:22px 24px 24px}
+.askres .q{font-size:13px;color:var(--mut)}
+.askres .a{display:grid;grid-template-columns:40px 1fr;gap:14px;margin-top:12px}
+.askres .a i{width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:400;font-size:10px;letter-spacing:.1em}
+.askres .t{font-size:16px;line-height:1.6;white-space:pre-wrap;min-height:1.6em}
+.askres .t.wait{color:var(--mut)}
+.amini{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.amini a{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;transition:border-color .2s}
+.amini a:hover{border-color:var(--blue)}
+.amini .im{height:60px;border-radius:8px;background:linear-gradient(135deg,#2558D9,#0A1F5C) center/cover}
+.amini b{display:block;font-size:15px;font-weight:600}.amini span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.askres .more{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.askres .more a{color:var(--blue);font-weight:600}
+/* founders */
+.fds{background:var(--bg)}
+.fds .top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.fds .top p{font-size:16px;line-height:1.6;color:var(--mut);max-width:480px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:50px}
+.fp{display:grid;grid-template-columns:150px 1fr;gap:26px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;align-items:start}
+.fp i{width:150px;height:150px;border-radius:50%;background:var(--deep) center/cover;display:grid;place-items:center;font-style:normal;font-size:12px;color:rgba(255,255,255,.7);text-align:center}
+.fp b{display:block;font-weight:300;font-size:28px;letter-spacing:-.03em}
+.fp span{display:block;font-size:13px;color:var(--blue);font-weight:600;margin-top:4px}
+.fp p{font-size:15px;line-height:1.6;color:var(--mut);margin-top:12px}
+.fds .dr{display:block;margin-top:20px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9AA3BD}
+/* my trip preview in a browser frame */
+.browser{border-radius:14px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(7,23,70,.55);border:1px solid var(--line);background:#fff}
+.browser .bar{height:34px;background:#EEF1F7;display:flex;align-items:center;gap:6px;padding:0 12px}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:#CDD3E2}
+.browser .bar span{margin-left:14px;flex:1;height:20px;border-radius:6px;background:#fff;font-size:11px;color:var(--mut);display:flex;align-items:center;padding-left:10px}
+.browser .shot{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg)}
+.browser .shot .h{grid-column:span 2;height:120px;border-radius:10px;background:linear-gradient(90deg,rgba(7,23,70,.75),rgba(7,23,70,.1)),url(../../img/silfra-wide-xl.jpg) center/cover;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:flex-end}
+.browser .shot .h b{font-size:22px;font-weight:600}.browser .shot .h small{display:block;font-size:11px;opacity:.85}
+.browser .shot .h strong{font-weight:200;font-size:44px;letter-spacing:-.04em;line-height:1}
+.browser .shot .c{background:#fff;border-radius:10px;padding:14px;font-size:12px;color:var(--mut)}
+.browser .shot .c b{display:block;font-size:13px;color:var(--ink);margin-bottom:6px}
+.browser .shot .c .pb{height:6px;border-radius:3px;background:#E9EDF6;margin:8px 0}.browser .shot .c .pb i{display:block;height:100%;width:22%;border-radius:3px;background:var(--blue)}
+.browser .shot .c li{list-style:none;padding:3px 0}
+/* my trip, signed in */
+.mt{background:var(--bg);min-height:100vh;padding:34px 0 100px}
+.mthead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.mthead h1{font-size:clamp(38px,4vw,58px)}
+.mthead .who{font-size:13px;color:var(--mut);text-align:right}
+.mtgrid{display:grid;grid-template-columns:220px 1fr;gap:34px;margin-top:30px;align-items:start}
+.mnav{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.mnav a{padding:10px 14px;border-radius:10px;color:var(--mut)}
+.mnav a:hover{background:#fff;color:var(--ink)}.mnav a.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 0 var(--line)}
+.mnav .sep{height:1px;background:var(--line);margin:10px 0}
+.tripcard{border-radius:16px;overflow:hidden;position:relative;color:#fff;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;background:url(../../img/silfra-wide-xl.jpg) center/cover}
+.tripcard:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,23,70,.85),rgba(7,23,70,.15))}
+.tripcard>*{position:relative}
+.tripcard .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.tripcard h2{font-size:clamp(40px,4vw,60px)}
+.tripcard .meta{font-size:14px;opacity:.85;margin-top:10px}
+.tripcard .cd{text-align:right}.tripcard .cd b{display:block;font-weight:200;font-size:clamp(56px,6vw,96px);letter-spacing:-.05em;line-height:.9}.tripcard .cd span{font-size:13px;opacity:.85}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;align-items:start}
+.pnl{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.pnl h3{font-size:18px;display:flex;justify-content:space-between;align-items:baseline}
+.pnl h3 small{font-size:13px;font-weight:400;color:var(--mut)}
+.pbar{height:8px;border-radius:4px;background:#E9EDF6;margin:16px 0 10px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .8s var(--ease)}
+.pnl .kv{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);padding:6px 0}.pnl .kv b{color:var(--ink);font-weight:600}
+.pnl .acts{margin-top:16px}
+.chk{list-style:none;margin-top:12px}
+.chk li{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+.chk li i{width:22px;height:22px;border-radius:50%;border:1.5px solid #B9C3DE;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
+.chk li.on i{background:var(--blue);border-color:var(--blue)}.chk li.on b{color:var(--mut);text-decoration:line-through;text-decoration-color:#B9C3DE}
+.chk li b{font-weight:500}.chk li small{display:block;font-size:12px;color:var(--mut)}
+.chk li a{font-size:12px;font-weight:600;color:var(--blue)}
+.docs{list-style:none;margin-top:12px}
+.docs li{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.docs li span{font-size:12px;color:var(--mut)}.docs li a{font-size:12px;font-weight:600;color:var(--blue)}
+.idays{list-style:none;margin-top:12px}
+.idays li{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.idays li b{font-size:12px;color:var(--blue);font-weight:600;padding-top:2px}
+.msgs{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:300px;overflow:auto}
+.msg{max-width:80%;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.5;background:var(--bg)}
+.msg small{display:block;font-size:11px;color:var(--mut);margin-bottom:3px;font-weight:600}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff}.msg.me small{color:rgba(255,255,255,.75)}
+.send{display:flex;gap:10px;margin-top:14px}
+.send input{flex:1;height:46px;border:1px solid var(--line);border-radius:23px;padding:0 18px;outline:0;min-width:0}
+.send .btn{height:46px}
+.pins{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.pin{border:1px dashed #C5CCDF;border-radius:12px;padding:16px;text-align:center;font-size:12px;color:var(--mut)}
+.pin b{display:block;font-weight:200;font-size:30px;letter-spacing:-.04em;color:#B9C3DE;margin-bottom:6px}
+.pin.next{border-style:solid;border-color:var(--blue)}.pin.next b{color:var(--blue)}
+.pin strong{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+
+
+/* cards */
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/4);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.track::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:box-shadow .35s,transform .35s var(--ease);cursor:pointer}
+.card:hover{box-shadow:0 24px 50px -28px rgba(7,23,70,.45);transform:translateY(-3px)}
+.cimg{position:relative;aspect-ratio:4/3;background-size:cover;background-position:center}
+.cimg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,23,70,.5),transparent 38%)}
+.cimg .left{position:absolute;z-index:2;left:16px;top:14px;color:#fff;font-size:12px;font-weight:600}
+.cimg .left i{font-style:normal;font-weight:400;opacity:.85}
+.heart{position:absolute;z-index:2;right:12px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer}
+.heart.on path{fill:var(--blue);stroke:var(--blue)}
+.cb{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.cb .loc{font-size:12px;color:var(--mut)}
+.cb h3{font-size:21px;margin-top:4px}
+.cb .tl{font-size:14px;color:var(--mut);margin-top:4px;line-height:1.4}
+.cb .when{font-size:13px;margin-top:14px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.cb .when span:last-child{color:var(--mut)}
+.inc{list-style:none;margin-top:12px;font-size:13px;line-height:1.5;color:#33406A}
+.inc li{padding-left:16px;position:relative}
+.inc li:before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.inc .more{color:var(--blue);padding:0}.inc .more:before{display:none}
+.price{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.price small{display:block;font-size:12px;color:var(--mut)}
+.price b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.price .dep{font-size:12px;color:var(--mut);margin-top:2px}
+.price .btn{height:40px;padding:0 18px;font-size:13px}
+.arr{display:flex;gap:10px}
+.arr button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+
+.first{background:var(--deep);color:#fff;border-radius:18px;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
+.first .t{padding:56px}.first .tg{color:rgba(255,255,255,.65)}.first h2{margin-top:14px}
+.first p{color:rgba(255,255,255,.8);font-size:15px;line-height:1.6;margin-top:18px;max-width:440px}
+.cdown{display:flex;gap:26px;margin-top:30px}
+.cdown div{font-size:12px;color:rgba(255,255,255,.6)}
+.cdown b{display:block;font-weight:200;font-size:54px;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.acts{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.locked{position:relative;background:url(../../img/red-sea-anthias.jpg) center/cover;min-height:360px}
+.locked:before{content:'';position:absolute;inset:0;backdrop-filter:blur(14px);background:rgba(7,23,70,.35)}
+.lk{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;padding:40px}
+.lc{background:#fff;color:var(--ink);border-radius:14px;padding:24px 26px;width:min(340px,100%);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.lc small{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--blue);text-transform:uppercase}
+.lc .bar{height:14px;background:#E9EDF6;border-radius:4px;margin-top:12px}.lc .bar.s{width:60%}
+.lc p{font-size:13px;color:var(--mut);margin-top:14px;line-height:1.5}
+
+.tiles{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:18px}
+.tile{position:relative;border-radius:14px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.tile .im{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1s var(--ease)}
+.tile:hover .im{transform:scale(1.05)}
+.tile:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,23,70,.7),transparent 60%)}
+.tile>*:not(.im){position:relative;z-index:2}
+.tile b{font-weight:300;font-size:28px;letter-spacing:-.03em}.tile span{font-size:13px;opacity:.85;margin-top:4px}
+.tile:first-child{grid-row:span 2}.tile:first-child b{font-size:40px}
+
+.months{display:flex;gap:6px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.months button{background:none;border:0;padding:14px;font-size:14px;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.months button.on{color:var(--ink);font-weight:600;border-color:var(--blue)}
+.mlist{list-style:none}
+.mlist li{display:grid;grid-template-columns:90px 1.2fr 2fr auto auto;gap:26px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);animation:fade .5s var(--ease) both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.mlist .th{width:90px;height:64px;border-radius:8px;background:linear-gradient(135deg,#2558D9,#0A1F5C) center/cover}
+.mlist b{font-size:17px;font-weight:600}.mlist .sm{display:block;font-size:12px;color:var(--mut);margin-top:3px}
+.mlist .why{font-size:14px;color:#33406A}.mlist .fp{font-size:13px;color:var(--mut);text-align:right}.mlist .fp b{display:block;color:var(--ink)}
+
+.ways{background:var(--bg)}
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.wy{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px}
+.wy .n{font-size:12px;color:var(--mut)}.wy h3{font-weight:300;font-size:32px;letter-spacing:-.03em;margin-top:8px}
+.wy p{font-size:14px;color:var(--mut);margin-top:10px;line-height:1.55}
+.wy ul{list-style:none;margin-top:18px;font-size:14px;line-height:1.5}.wy li{padding:10px 0;border-top:1px solid var(--line)}
+.wy.mid{background:var(--deep);color:#fff;border-color:var(--deep)}.wy.mid p,.wy.mid .n{color:rgba(255,255,255,.7)}.wy.mid li{border-color:rgba(255,255,255,.15)}
+
+.app{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.steps{list-style:none;margin-top:30px}
+.steps li{display:grid;grid-template-columns:60px 1fr;padding:18px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut);line-height:1.5}
+.steps li span{font-size:12px;color:var(--blue);font-weight:600;padding-top:3px}
+.steps b{display:block;color:var(--ink);font-size:17px;font-weight:600;margin-bottom:2px}
+.stores{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.store{display:flex;align-items:center;gap:10px;height:50px;padding:0 18px;border-radius:10px;background:#000;color:#fff;font-size:11px;line-height:1.1}
+.store b{display:block;font-size:16px;font-weight:600}
+.phonewrap{display:flex;justify-content:center;padding:40px 0;background:radial-gradient(50% 50% at 50% 50%,rgba(37,88,217,.18),transparent 70%)}
+.phone2{width:300px;border-radius:17%/7.8%;box-shadow:0 50px 80px -30px rgba(7,23,70,.55)}
+
+.why4{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.why4 div{border-top:1px solid var(--ink);padding-top:18px;font-size:14px;color:var(--mut);line-height:1.55}
+.why4 b{display:block;font-weight:300;font-size:24px;letter-spacing:-.025em;color:var(--ink);margin-bottom:8px}
+
+.band{border-radius:18px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}
+.band.blue{background:var(--blue);color:#fff}.band.blue .tg{color:rgba(255,255,255,.7)}
+.band.soft{background:var(--bg)}
+.band h2{margin-top:14px}.band p{font-size:15px;line-height:1.6}.band.blue p{color:rgba(255,255,255,.85)}.band.soft p{color:var(--mut)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.duo .band{grid-template-columns:1fr;gap:18px;padding:44px}
+
+.jg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.jc .im{aspect-ratio:16/10;border-radius:12px;background-size:cover;background-position:center}
+.jc small{display:block;font-size:12px;color:var(--mut);margin-top:16px}
+.jc b{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em;margin-top:6px;line-height:1.3}
+
+/* footer */
+.foot{background:var(--deepest);color:#fff;padding:90px 0 90px}
+.jn{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.jn p{color:rgba(255,255,255,.75);font-size:15px;line-height:1.6;margin-top:16px;max-width:460px}
+.jf{display:flex;gap:10px}
+.jf input{flex:1;height:52px;border-radius:26px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);padding:0 22px;color:#fff;outline:0;min-width:0}
+.jf input::placeholder{color:rgba(255,255,255,.5)}.jf .btn{height:52px;border-radius:26px}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:80px;padding-top:40px;border-top:1px solid rgba(255,255,255,.12);font-size:14px}
+.fcols b{display:block;font-weight:600;margin-bottom:12px}.fcols a{display:block;color:rgba(255,255,255,.65);padding:5px 0}
+.mark{margin-top:70px;padding-bottom:36px}
+.mark #markw{display:block;font-weight:200;letter-spacing:-.06em;line-height:.74;font-size:min(28vw,400px);white-space:nowrap}
+.mark small{display:block;font-size:16px;color:rgba(255,255,255,.7);margin-bottom:30px;line-height:1.4}
+.legal{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.5);padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
+
+/* dive page */
+.crumb{font-size:13px;color:var(--mut);padding:22px 0}.crumb a:hover{color:var(--blue)}
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:230px 230px;gap:12px;border-radius:16px;overflow:hidden}
+.gal div{background-size:cover;background-position:center;position:relative}
+.gal div:first-child{grid-row:span 2}
+.gal .all{position:absolute;right:14px;bottom:14px;background:#fff;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600}
+.dtop{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin:34px 0 0}
+.dtop h1{font-size:clamp(48px,5.4vw,84px)}
+.dtop .loc{font-size:15px;color:var(--mut);margin-top:12px}
+.dtop .save{display:flex;gap:10px}
+.facts{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:30px}
+.facts div{padding:18px 0;font-size:12px;color:var(--mut)}
+.facts div+div{padding-left:20px;border-left:1px solid var(--line)}
+.facts b{display:block;font-size:18px;font-weight:500;color:var(--ink);letter-spacing:-.01em;margin-bottom:3px}
+.dgrid{display:grid;grid-template-columns:1fr 400px;gap:70px;margin-top:50px;align-items:start}
+.blk{padding:44px 0;border-bottom:1px solid var(--line)}
+.blk:first-child{padding-top:0}
+.blk h2{font-size:clamp(28px,2.6vw,38px);margin-bottom:18px}
+.blk p{font-size:16px;line-height:1.7;color:#33406A;max-width:680px}
+.blk p+p{margin-top:14px}
+.ready{display:grid;gap:10px;margin-top:22px}
+.ready>div{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--mut)}
+.ready b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+.ready i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-style:normal;font-size:12px}
+.ready i.no{background:#fff;border:1.5px solid #C5CCDF}
+.ready a{font-size:13px;font-weight:600;color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.two h4{font-size:14px;font-weight:600;margin-bottom:10px}
+.plain{list-style:none;font-size:15px;line-height:1.5;color:#33406A}
+.plain li{padding:10px 0;border-top:1px solid var(--line)}
+.plain.x li{color:var(--mut)}
+.days{list-style:none}
+.days li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55;color:#33406A}
+.days b{font-size:13px;font-weight:600;color:var(--blue);padding-top:2px}
+.days strong{display:block;color:var(--ink);font-weight:600}
+.stays{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stay{border:1px solid var(--line);border-radius:12px;padding:20px;font-size:14px;color:var(--mut);line-height:1.5}
+.stay b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.stay small{display:block;font-size:12px;color:var(--blue);font-weight:600;margin-bottom:8px}
+.guide{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:center}
+.guide .av{width:96px;height:96px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:200;font-size:40px}
+.guide b{font-size:20px;font-weight:600}.guide span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.guide p{margin-top:10px;font-size:15px}
+.pinrow{display:grid;grid-template-columns:1fr 280px;gap:30px;align-items:center;background:var(--deep);color:#fff;border-radius:16px;padding:34px}
+.pinrow p{color:rgba(255,255,255,.8)}
+.pinrow h2{color:#fff}
+.pinc{background:#fff;color:var(--ink);border-radius:12px;padding:20px}
+.pinc small{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--blue);text-transform:uppercase}
+.pinc b{display:block;font-weight:200;font-size:48px;letter-spacing:-.05em;margin-top:8px}
+.pinc span{font-size:12px;color:var(--mut)}
+.season{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:10px}
+.season div{text-align:center;font-size:11px;color:var(--mut)}
+.season div i{display:block;height:34px;border-radius:5px;background:#EDF0F7;margin-bottom:6px}
+.season div.g i{background:#9EB6EE}.season div.b i{background:var(--blue)}
+.key{display:flex;gap:20px;font-size:12px;color:var(--mut);margin-top:14px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq summary{font-size:16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.faq summary:after{content:'+';font-weight:300;font-size:22px;line-height:1}
+.faq details[open] summary:after{content:'–'}
+.faq details p{margin-top:10px;font-size:15px}
+
+/* booking panel */
+.bk{position:sticky;top:96px;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 30px 60px -40px rgba(7,23,70,.5);background:#fff}
+.bk .from small{font-size:12px;color:var(--mut)}.bk .from b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em}
+.bk .from span{font-size:13px;color:var(--mut)}
+.bk h5{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mut);margin:22px 0 10px}
+.opt{display:grid;grid-template-columns:18px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;margin-top:8px;font-size:14px;transition:border-color .2s,background .2s}
+.opt:hover{border-color:#B9C3DE}
+.opt.on{border-color:var(--blue);background:#F3F6FE;box-shadow:inset 0 0 0 1px var(--blue)}
+.opt .rd{width:18px;height:18px;border-radius:50%;border:1.5px solid #B9C3DE}
+.opt.on .rd{border:5px solid var(--blue)}
+.opt b{font-weight:600;display:block}.opt span{font-size:12px;color:var(--mut)}
+.opt .pp{font-weight:600;text-align:right}.opt .low{color:#B5420C;font-size:12px;font-weight:600}
+.ctr{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.ctr div{display:flex;align-items:center;gap:14px}
+.ctr button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+.ctr b{min-width:16px;text-align:center}
+.tot{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.tot div{display:flex;justify-content:space-between;padding:4px 0;color:var(--mut)}
+.tot .big{color:var(--ink);font-weight:600;font-size:16px}
+.tot .today{color:var(--ink);font-weight:600;font-size:18px;padding-top:10px}
+.bk .btn.lg{margin-top:18px}
+.bk .fine{font-size:12px;color:var(--mut);text-align:center;margin-top:12px;line-height:1.5}
+.bk .help{display:flex;gap:12px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.bk .help i{width:36px;height:36px;border-radius:50%;flex:none;background:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:12px;color:var(--blue)}
+.mbar{display:none}
+
+/* checkout */
+.co{background:var(--bg);min-height:100vh;padding:40px 0 120px}
+.co h1{font-size:clamp(40px,4vw,60px)}
+.cogrid{display:grid;grid-template-columns:1fr 400px;gap:40px;margin-top:34px;align-items:start}
+.cstep{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;margin-bottom:18px}
+.cstep .hd{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+.cstep .hd span{font-size:13px;color:var(--blue);font-weight:600}
+.cstep .hd h3{font-size:22px}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.fld small{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--mut);margin-bottom:3px}
+.fld input,.fld select{border:0;outline:0;width:100%;background:none;font-size:15px}
+.fld.full{grid-column:span 2}
+.sub{font-size:14px;font-weight:600;margin:24px 0 12px}
+.note{font-size:13px;color:var(--mut);line-height:1.5;margin-top:12px}
+.addon{display:grid;grid-template-columns:22px 70px 1fr auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;cursor:pointer;transition:border-color .2s,background .2s}
+.addon .ck{width:22px;height:22px;border-radius:6px;border:1.5px solid #B9C3DE;display:grid;place-items:center;color:#fff;font-size:13px}
+.addon.on{border-color:var(--blue);background:#F3F6FE}.addon.on .ck{background:var(--blue);border-color:var(--blue)}
+.addon .im{width:70px;height:54px;border-radius:8px;background-size:cover;background-position:center}
+.addon b{font-size:15px;font-weight:600;display:block}.addon span{font-size:13px;color:var(--mut)}
+.addon .pp{font-weight:600;font-size:15px;text-align:right}.addon .pp small{display:block;font-size:11px;font-weight:400;color:var(--mut)}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card-box{border:1px solid var(--line);border-radius:10px;padding:14px;color:#9AA3BD;font-size:15px}
+.secure{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:12px}
+.sum{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sum .im{height:150px;background:url(../../img/silfra-wide-xl.jpg) center/cover}
+.sum .in{padding:22px}
+.sum h3{font-size:22px}.sum .loc{font-size:13px;color:var(--mut);margin-top:2px}
+.sum .rows{margin-top:16px;font-size:14px}
+.sum .rows div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);color:var(--mut)}
+.sum .rows div b{color:var(--ink);font-weight:500}
+.sum .tot{margin-top:6px}
+.sum .ed{font-size:13px;color:var(--blue);font-weight:600}
+
+/* booked */
+.done{background:var(--deepest);color:#fff;position:relative;overflow:hidden}
+.done .bg{position:absolute;inset:0;background:url(../../img/silfra-wide-xl.jpg) center/cover;opacity:.35}
+.done .wrap{position:relative;padding-top:110px;padding-bottom:90px}
+.done .tg{color:rgba(255,255,255,.7)}
+.done h1{font-size:clamp(52px,7vw,110px);margin-top:16px}
+.done p{font-size:17px;line-height:1.6;color:rgba(255,255,255,.85);margin-top:20px;max-width:600px}
+.ref{display:flex;gap:40px;margin-top:36px;font-size:13px;color:rgba(255,255,255,.65);flex-wrap:wrap}
+.ref b{display:block;font-size:20px;font-weight:500;color:#fff;margin-top:4px}
+.tl2{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.tl2 li{border-top:2px solid var(--line);padding-top:16px;font-size:14px;color:var(--mut);line-height:1.5}
+.tl2 li.on{border-color:var(--blue)}
+.tl2 small{display:block;font-size:12px;font-weight:600;color:var(--blue)}
+.tl2 b{display:block;font-size:17px;color:var(--ink);font-weight:600;margin:6px 0 4px}
+.getapp{display:grid;grid-template-columns:1fr auto;gap:50px;align-items:center;background:var(--bg);border-radius:18px;padding:50px}
+.qr{width:150px;height:150px;border-radius:12px;background:#fff;padding:12px;border:1px solid var(--line)}
+.qr svg{width:100%;height:100%}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1100px){
+ .menu{display:none}
+ .track{grid-auto-columns:calc((100% - 24px)/2)}
+ .sfields{grid-template-columns:1fr 1fr}.sf:first-child{grid-column:span 2}.sgo{grid-column:span 2}.sgo .btn{width:100%}
+ .first,.app,.band,.jn,.duo,.dgrid,.cogrid,.getapp,.pinrow,.how3 .wrap,.fds .top,.fg,.mtgrid,.mrow{grid-template-columns:1fr}.mnav{position:static;flex-direction:row;overflow-x:auto}.mnav .sep{display:none}.amini{grid-template-columns:1fr}.util .jl em{display:none}
+ .tiles{grid-template-columns:1fr 1fr;grid-template-rows:auto}.tile{min-height:220px}.tile:first-child{grid-row:auto;grid-column:span 2}
+ .mlist li{grid-template-columns:70px 1fr auto}.mlist .why,.mlist li .btn{display:none}
+ .why4{grid-template-columns:1fr 1fr}
+ .wg,.jg,.stays{grid-template-columns:1fr}
+ .fcols{grid-template-columns:1fr 1fr}
+ .facts{grid-template-columns:repeat(3,1fr)}.facts div:nth-child(4){padding-left:0;border-left:0}
+ .bk{position:static}.sum{position:static}
+ .tl2{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ .wrap{padding:0 20px}.util .l{display:none}.hbtns .o{display:none}
+ .hb{left:20px;right:20px;bottom:130px}.w2{top:44vh}
+ .track{grid-auto-columns:86%}
+ .first .t,.band,.duo .band,.getapp{padding:30px 22px}
+ .why4,.two,.fg2,.paygrid,.tl2,.how3 ol,.fp{grid-template-columns:1fr}.pins{grid-template-columns:1fr 1fr}.util .r{display:none}.util .jl a{padding:3px 7px;font-size:11px}.fld.full{grid-column:auto}
+ .sh,.dtop{flex-direction:column;align-items:flex-start}
+ .gal{grid-template-columns:1fr;grid-template-rows:260px}.gal div:not(:first-child){display:none}
+ .addon{grid-template-columns:22px 1fr auto}.addon .im{display:none}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-top:1px solid var(--line);padding:12px 20px 70px;justify-content:space-between;align-items:center}
+}
+</style>
+</head>
+<body class="home top">
+
+<div class="util"><div class="wrap">
+ <nav class="jl" aria-label="Customer journey"><em>Mock-up · customer journey</em><a data-go="home" class="on">1 Home</a><a data-go="dive">2 Dive page</a><a data-go="checkout">3 Checkout</a><a data-go="booked">4 Booked</a><a data-go="trip">5 My trip</a></nav>
+ <div class="r"><span>AUD</span><span>Talk to a real diver, 7 days a week</span></div>
+</div></div>
+<header class="hdr"><div class="wrap">
+ <a class="brand" data-go="home"><svg width="24" height="24" viewBox="0 0 100 100"><circle cx="42" cy="66" r="17" fill="none" stroke-width="8"/><circle cx="62" cy="37" r="10" fill="none" stroke-width="7"/><circle cx="47" cy="17" r="5.5"/></svg>EVER</a>
+ <nav class="menu"><a data-go="home" data-to="open">The List</a><a data-go="home" data-to="browse">Liveaboards</a><a data-go="home" data-to="month">By month</a><a data-go="home" data-to="ways">Ways to go</a><a data-go="home" data-to="gift">Gift a dive</a><a data-go="home" data-to="shops">Dive shops</a></nav>
+ <div class="hbtns"><a class="btn o" data-go="trip" id="signin">Sign in</a><a class="btn b" data-go="home" data-to="foot">Join EVER</a></div>
+</div></header>
+
+<!-- ============ 1. HOME ============ -->
+<main class="view on" id="v-home">
+<header class="hero" id="hero">
+ <div class="fig" id="fig"></div>
+ <div class="word w1" id="w1">EV</div>
+ <div class="word w2" id="w2">ER</div>
+ <div class="hb fade"><div class="cd2">You can dive <span class="rot" id="rot"><span class="on">the Silfra fissure.</span><span>the edge of the Blue Hole.</span><span>Saint Helena.</span><span>Tahiti.</span><span>Zanzibar.</span><span>Ras Mohammed.</span></span></div>
+  <p>The world’s best dive trips, planned, priced and ready to book, with memories made for<span class="ev">ever</span>.</p></div>
+</header>
+<div class="wrap swrap"><div class="search" id="search">
+ <div class="stabs"><button class="on" data-t="trip">Dive trips</button><button data-t="trip">Liveaboards</button><button data-t="ask">Ask EVER</button></div>
+ <div class="sfields">
+  <label class="sf"><small>Dive or destination</small><input placeholder="Silfra, the Blue Hole, whale sharks"></label>
+  <div class="sf"><small>When</small><span>Any month</span></div>
+  <div class="sf"><small>Divers</small><span>2 divers</span></div>
+  <div class="sf"><small>Way to go</small><span>Any level</span></div>
+  <div class="sgo"><button class="btn b" data-go="dive">Search</button></div>
+ </div>
+ <div class="ask"><label class="sf"><small>Describe the dive you dream about</small><input id="askin" placeholder="Big animals in March, warm water, I have 40 dives"></label><div class="sgo"><button class="btn b" id="askgo">Ask EVER</button></div></div>
+ <div class="asug" id="asug" hidden>Try: <a data-q>Where can I dive in October?</a><a data-q>Am I ready for the Blue Hole?</a><a data-q>Something cold and clear</a><a data-q>Big animals, warm water, I have 40 dives</a></div>
+ <div class="askres" id="askres" hidden>
+  <div class="q" id="askq"></div>
+  <div class="a"><i>EVER</i><div class="t" id="askt"></div></div>
+  <div class="amini" id="askd"></div>
+  <div class="more"><span>Ask EVER suggests. A real diver confirms before you book.</span><a data-go="trip" data-to="messages">Message Rachel or Ian</a></div>
+ </div>
+</div></div>
+
+<section class="how3"><div class="wrap">
+ <div class="rv"><div class="tg">How EVER works</div><h2>Dive travel, without the hard part</h2><p class="lead">No quotes to chase and no weeks of emails. Pick a dive, book it in minutes, and we look after everything from there.</p></div>
+ <ol class="rv">
+  <li><span>01</span><b>Pick your dive</b>Twenty of the world’s best, each one checked in person by our team.</li>
+  <li><span>02</span><b>Book in minutes</b>Choose your dates and way to go, then hold your place with a deposit in your own currency.</li>
+  <li><span>03</span><b>We handle the rest</b>Payments, documents, your guide and a real person to message, all in My trip.</li>
+ </ol>
+</div></section>
+
+<section id="open"><div class="wrap">
+ <div class="sh rv"><div><div class="tg">Open for booking</div><h2>On the List right now</h2></div><div class="arr"><button id="pv" aria-label="Previous">&#8592;</button><button id="nx" aria-label="Next">&#8594;</button></div></div>
+ <div class="track rv" id="track"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="first rv">
+  <div class="t"><div class="tg">EVER members first</div><h2>New dives open to<br>members first</h2>
+   <p>When a new dive joins the List, members get 48 hours to book before anyone else. Limited places and the same price, just first in line.</p>
+   <div class="cdown"><div><b id="ch">41</b>hours</div><div><b id="cm">16</b>minutes</div><div><b id="cs">01</b>seconds</div></div>
+   <div class="acts"><a class="btn w" data-go="home" data-to="foot">Join EVER, it’s free</a><a class="btn g" data-go="trip">Sign in</a></div></div>
+  <div class="locked"><div class="lk"><div class="lc"><small>Opening soon · Red Sea</small><div class="bar"></div><div class="bar s"></div><p>Sign in to see where it is, the dates and the price.</p></div></div></div>
+ </div>
+</div></section>
+
+<section id="browse" style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><div><div class="tg">Find your dive</div><h2>What do you want to see?</h2></div><a class="lnk">See all 20 dives</a></div>
+ <div class="tiles rv">
+  <a class="tile"><div class="im" style="background-image:url(../../img/whale-shark-xl.jpg)"></div><b>Big animals</b><span>Whale sharks, mantas and hammerheads · 6 dives</span></a>
+  <a class="tile" data-go="dive"><div class="im" style="background-image:url(../../img/silfra-wide-xl.jpg)"></div><b>Cold and clear</b><span>100 metres of visibility · 2 dives</span></a>
+  <a class="tile"><div class="im" style="background-image:url(../../img/red-sea-xl.jpg)"></div><b>Walls and drifts</b><span>Ride the current · 5 dives</span></a>
+  <a class="tile"><div class="im" style="background-image:url(../../img/blue-hole-xl.jpg)"></div><b>Holes and caverns</b><span>For advanced divers · 3 dives</span></a>
+  <a class="tile"><div class="im" style="background-image:url(../../img/divers-group.jpg)"></div><b>Liveaboards</b><span>Wake up on the dive site · 4 trips</span></a>
+ </div>
+</div></section>
+
+<section id="month" style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><div><div class="tg">Plan by month</div><h2>Where to dive in <span id="mname">March</span></h2><p>The dives at their best that month, so you’re there when the animals are.</p></div></div>
+ <div class="months" id="months"></div>
+ <ul class="mlist" id="mlist"></ul>
+</div></section>
+
+<section class="ways" id="ways"><div class="wrap">
+ <div class="sh rv"><div><div class="tg">Ways to go</div><h2>Same dive. Your way.</h2><p>Every dive on the List comes three ways. Pick the one that suits how you like to travel.</p></div></div>
+ <div class="wg">
+  <div class="wy rv"><div class="n">01</div><h3>Signature</h3><p>Everything you need, done properly.</p><ul><li>Boutique stay</li><li>Small group, up to 8 divers</li><li>Guided dives and transfers</li></ul></div>
+  <div class="wy mid rv"><div class="n">02</div><h3>Premium</h3><p>More room, more comfort, more time.</p><ul><li>The best stay at the site</li><li>Private transfers</li><li>Dive photographer on your dives</li></ul></div>
+  <div class="wy rv"><div class="n">03</div><h3>Private</h3><p>Your trip, your dates, your pace.</p><ul><li>Your own guide and boat</li><li>Any dates you choose</li><li>Planned around you</li></ul></div>
+ </div>
+</div></section>
+
+<section id="app"><div class="wrap app">
+ <div class="rv"><div class="tg">Once you’ve booked</div><h2>Your whole trip, in one place</h2>
+  <ol class="steps">
+   <li><span>01</span><div><b>Everything in My trip</b>Your countdown, payments, documents and what to do before you go. Sign in on any device.</div></li>
+   <li><span>02</span><div><b>A real person, any time</b>Message Rachel or Ian, and meet your guide before you land.</div></li>
+   <li><span>03</span><div><b>Your pin, numbered for ever</b>Dive it and your numbered pin is added to your collection.</div></li>
+  </ol>
+  <div class="acts"><a class="btn b" data-go="trip">See My trip</a></div>
+ </div>
+ <div class="rv"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>ever.travel/my-trip</span></div>
+  <div class="shot"><div class="h"><div><small>Your next dive</small><b>Silfra</b></div><div style="text-align:right"><strong>284</strong><small>days to go</small></div></div>
+   <div class="c"><b>Payments</b>A$2,000 paid of A$9,780<div class="pb"><i></i></div>Balance due 17 Jun 2027</div>
+   <div class="c"><b>Before you go</b><ul><li>&#10003; Drysuit course booked</li><li>&#10003; Passport details</li><li>&#9675; Flights to Keflavik</li></ul></div></div></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><div><div class="tg">Why book with EVER</div><h2>Easy to book. Hard to forget.</h2></div></div>
+ <div class="why4 rv">
+  <div><b>Chosen, not listed</b>Twenty dives, not twenty thousand. Each one is on the List because it is worth the trip.</div>
+  <div><b>Honest about the dive</b>Water temperature, conditions and the experience you need, stated before you book.</div>
+  <div><b>Clear on price</b>One price per person in your currency, the deposit, and when the balance is due.</div>
+  <div><b>People, not a call centre</b>Rachel and Ian answer your messages, before you go and while you’re away.</div>
+ </div>
+</div></section>
+
+<section class="fds" id="founders"><div class="wrap">
+ <div class="top rv"><div><div class="tg">The founders</div><h2 style="margin-top:12px">Made by divers, for divers</h2></div><p>We’ve watched too many divers put off the dive at the top of their list because booking it was too hard. EVER fixes that: the world’s best dives, priced, planned and looked after by people who dive them.</p></div>
+ <div class="fg">
+  <div class="fp rv"><i>Photo to come</i><div><b>Rachel</b><span>Co-founder · brand and product</span><p>Rachel has spent years in dive travel, working side by side with dive shops across Australia and New Zealand. She shapes how EVER looks, feels and works, so booking the dive of a lifetime feels as good as doing it.</p></div></div>
+  <div class="fp rv"><i>Photo to come</i><div><b>Ian</b><span>Co-founder · destinations and every trip on the List</span><p>Ian plans dive trips for a living and has sent divers to the world’s best sites for years. He chooses every dive on the List and the operators behind it, and he’s one message away for anyone travelling with EVER.</p></div></div>
+ </div>
+ <span class="dr">Draft words, for Rachel and Ian to write</span>
+</div></section>
+
+<section id="gift"><div class="wrap duo">
+ <div class="band soft rv"><div class="tg">Bring a buddy</div><h2>Give A$250, get A$250</h2><p>Share your link. Your buddy gets A$250 off their first EVER trip, and when they dive, you get A$250 EVER credit towards your next one.</p><div class="acts" style="margin-top:4px"><a class="btn b">Get your link</a></div></div>
+ <div class="band blue rv"><div class="tg">Gift a dive</div><h2>The best present a diver can get</h2><p>An EVER gift card from A$250, or a whole dive on the List. Delivered by email, with a printable card, valid for three years.</p><div class="acts" style="margin-top:4px"><a class="btn w">Gift a dive</a></div></div>
+</div></section>
+
+<section id="shops" style="padding-top:0"><div class="wrap">
+ <div class="band blue rv" style="background:var(--deep)"><div><div class="tg">Dive shops</div><h2>Book with your home shop</h2></div>
+  <div><p>Choose your local dive shop at checkout and they look after your training, your gear and your refresher. Shops earn on every trip their divers book, and keep 100% of the courses they teach.</p>
+   <div class="acts"><a class="btn w">Find your shop</a><a class="btn g">Become a partner shop</a></div></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="sh rv"><div><div class="tg">Journal</div><h2>Before you go</h2></div><a class="lnk">All stories</a></div>
+ <div class="jg rv">
+  <a class="jc" data-go="dive"><div class="im" style="background-image:url(../../img/silfra-hero.jpg)"></div><small>Silfra · 6 min read</small><b>Your first drysuit dive: what to pack for two degrees</b></a>
+  <a class="jc"><div class="im" style="background-image:url(../../img/blue-hole-xl.jpg)"></div><small>Belize · 5 min read</small><b>Am I ready for the Blue Hole? An honest guide</b></a>
+  <a class="jc"><div class="im" style="background-image:url(../../img/whale-shark-xl.jpg)"></div><small>Big animals · 8 min read</small><b>Whale shark season, month by month</b></a>
+ </div>
+</div></section>
+</main>
+
+<!-- ============ 2. DIVE PAGE ============ -->
+<main class="view" id="v-dive"><div class="wrap">
+ <div class="crumb"><a data-go="home">Home</a> / <a data-go="home" data-to="open">The List</a> / Iceland / Silfra</div>
+ <div class="gal"><div style="background-image:url(../../img/silfra-wide-xl.jpg)"></div><div style="background-image:url(../../img/silfra-hero.jpg);background-position:center 30%"></div><div style="background-image:url(../../img/pin-divers.jpg)"><span class="all">See all 24 photos</span></div></div>
+ <div class="dtop"><div><div class="tg">On the List · Dive 07 of 20</div><h1>Silfra</h1><div class="loc">Thingvellir National Park, Iceland · Drift between two continents in water so clear it feels like flying</div></div>
+  <div class="save"><a class="btn o">Share</a><a class="btn o" id="savebtn">Save to your list</a></div></div>
+ <div class="facts">
+  <div><b>2 to 4°C</b>Water</div><div><b>100 m+</b>Visibility</div><div><b>18 m</b>Max depth</div><div><b>Drysuit</b>Certification needed</div><div><b>5 nights</b>4 guided dives</div><div><b>Up to 8</b>Divers per group</div>
+ </div>
+
+ <div class="dgrid">
+  <div>
+   <div class="blk"><h2>The dive</h2>
+    <p>Silfra is a crack in the earth where the North American and Eurasian plates pull apart, about two centimetres a year. It fills with glacial meltwater that has filtered through lava rock for decades, so clear you can see a hundred metres or more.</p>
+    <p>You drift slowly through the Big Crack, the Hall and the Cathedral, then out into the Lagoon, where bright green algae lights up the sand. It’s cold, it’s calm, and there is nowhere else like it. There isn’t much fish life. People come for the water and the light.</p></div>
+
+   <div class="blk"><h2>Are you ready for Silfra?</h2>
+    <p>Iceland’s rules for Silfra are strict. Here’s what you’ll need before you go. We check it with you at booking.</p>
+    <div class="ready">
+     <div><i>&#10003;</i><div><b>Open Water certification</b>Any agency</div><span></span></div>
+     <div><i class="no"></i><div><b>Drysuit certification, or 10 logged drysuit dives in the last two years</b>Don’t have it? Most divers do the course at home first.</div><a>Do it with your shop</a></div>
+     <div><i>&#10003;</i><div><b>Comfortable with cold water</b>Hood and gloves on the whole dive. Your guide briefs you on land first.</div><span></span></div>
+    </div></div>
+
+   <div class="blk"><h2>What’s included</h2>
+    <div class="two"><div><h4>Included</h4><ul class="plain"><li>5 nights, Reykjavik and Thingvellir</li><li>4 guided dives at Silfra, 2 per day</li><li>Drysuit, undersuit, hood, gloves and tanks</li><li>Private airport transfer, both ways</li><li>Breakfast daily, two dinners</li><li>Northern lights evening (from September)</li></ul></div>
+     <div><h4>Not included</h4><ul class="plain x"><li>Flights to Keflavik</li><li>Travel and dive insurance, required</li><li>Lunches and three dinners</li><li>Park entry and dive fee, about A$45, paid locally</li><li>No nitrox at Silfra, it’s too shallow to need it</li></ul></div></div></div>
+
+   <div class="blk"><h2>Your five days</h2>
+    <ol class="days">
+     <li><b>Day 1</b><div><strong>Land in Keflavik</strong>Private transfer to your hotel in Reykjavik. Evening free.</div></li>
+     <li><b>Day 2</b><div><strong>Silfra, dives 1 and 2</strong>Drysuit fitting and briefing, then your first two dives. Back in Reykjavik by late afternoon.</div></li>
+     <li><b>Day 3</b><div><strong>Silfra at first light, dives 3 and 4</strong>The quietest time in the fissure. Afternoon at the Thingvellir rift walk.</div></li>
+     <li><b>Day 4</b><div><strong>Free day</strong>Golden Circle, a lagoon soak, or a northern lights tour in the evening.</div></li>
+     <li><b>Day 5</b><div><strong>Fly home</strong>Leave at least 24 hours between your last dive and your flight. We plan that for you.</div></li>
+    </ol></div>
+
+   <div class="blk"><h2>Where you stay</h2>
+    <div class="stays"><div class="stay"><small>Signature</small><b>Boutique hotel, Reykjavik</b>Old town, walking distance to restaurants. Small group of up to 8.</div>
+     <div class="stay"><small>Premium</small><b>Lakeside lodge, Thingvellir</b>Ten minutes from Silfra, hot tub, private transfers and a dive photographer.</div>
+     <div class="stay"><small>Private</small><b>Your choice</b>Your own guide and driver, any dates, planned around you.</div></div></div>
+
+   <div class="blk"><h2>Your guide</h2>
+    <div class="guide"><div class="av">S</div><div><b>Sigga</b><span>Lead guide at Silfra · 400+ Silfra dives</span><p>Sigga has been guiding the fissure for nine years. You can meet her in the EVER app before you fly and ask her anything.</p></div></div></div>
+
+   <div class="blk"><div class="pinrow"><div><div class="tg" style="color:rgba(255,255,255,.65)">Your pin</div><h2 style="margin-top:12px">Dive it, and get a number nobody else will ever have</h2><p>346 EVER divers have dived Silfra. Yours could be the next number.</p></div>
+    <div class="pinc"><small>Silfra · next number</small><b>No. 0347</b><span>Given on the day you dive, never when you book</span></div></div></div>
+
+   <div class="blk"><h2>When to go</h2>
+    <p>Silfra is open all year. The water stays 2 to 4°C, so the season is about the air above it.</p>
+    <div class="season" id="season"></div>
+    <div class="key"><span><i style="background:var(--blue)"></i>Best</span><span><i style="background:#9EB6EE"></i>Good</span><span><i style="background:#EDF0F7"></i>Open, colder and darker</span></div></div>
+
+   <div class="blk faq"><h2>Good to know</h2>
+    <details open><summary>How cold is it, really?</summary><p>The water is 2 to 4°C all year. In a drysuit with a thick undersuit you’ll be comfortable for 30 to 40 minutes. Your hands and face feel it most.</p></details>
+    <details><summary>What if a dive is cancelled?</summary><p>Silfra rarely closes, but if the park shuts it for weather or safety, we reschedule within your trip. If that isn’t possible, we refund that dive.</p></details>
+    <details><summary>Can my partner come if they don’t dive?</summary><p>Yes. Non-divers can snorkel Silfra in a drysuit with no certification, or join the land days. Ask us for a non-diver price.</p></details>
+    <details><summary>When is the balance due?</summary><p>90 days before you travel. You can pay it in one go or in parts, any time before then.</p></details>
+   </div>
+  </div>
+
+  <aside class="bk" id="bk">
+   <div class="from"><small>From, per person</small><b id="bkfrom">A$4,890</b><span>Twin share · A$1,000 deposit</span></div>
+   <h5>CHOOSE YOUR DATES</h5><div id="dates"></div>
+   <h5>WAY TO GO</h5><div id="levels"></div>
+   <h5>DIVERS</h5>
+   <div class="ctr"><span>Divers</span><div><button id="dm" aria-label="One less">&#8722;</button><b id="dn">2</b><button id="dp" aria-label="One more">+</button></div></div>
+   <div class="tot"><div><span id="tl1">A$4,890 × 2 divers</span><span id="tv1">A$9,780</span></div><div class="big"><span>Trip total</span><span id="tv2">A$9,780</span></div><div class="today"><span>Due today</span><span id="tv3">A$2,000</span></div><div><span id="tl4">Balance due 17 Jun 2027</span><span id="tv4">A$7,780</span></div></div>
+   <a class="btn b lg" data-go="checkout">Book with a deposit</a>
+   <p class="fine">You won’t be charged until you confirm on the next page.</p>
+   <div class="help"><i>R&amp;I</i><div>Not sure it’s for you? <a style="color:var(--blue);font-weight:600">Message Rachel or Ian</a>, real divers, 7 days a week.</div></div>
+  </aside>
+ </div>
+
+ <section style="padding-bottom:120px"><div class="sh"><div><div class="tg">Divers who saved Silfra also saved</div><h2>You might also love</h2></div></div><div class="track" id="track2"></div></section>
+</div>
+<div class="mbar"><div><small style="font-size:12px;color:var(--mut)">From, per person</small><div style="font-weight:600;font-size:20px">A$4,890</div></div><a class="btn b" data-go="checkout">Book</a></div>
+</main>
+
+<!-- ============ 3. CHECKOUT ============ -->
+<main class="view co" id="v-checkout"><div class="wrap">
+ <div class="crumb" style="padding-top:0"><a data-go="dive">&#8592; Back to Silfra</a></div>
+ <h1>Almost there</h1>
+ <div class="cogrid">
+  <div>
+   <div class="cstep"><div class="hd"><span>01</span><h3>Who’s diving</h3></div>
+    <div class="fg2"><label class="fld"><small>LEAD DIVER</small><input value="Mia Thompson"></label><label class="fld"><small>EMAIL</small><input value="mia@example.com"></label>
+     <label class="fld"><small>BUDDY</small><input value="Sam Thompson"></label><label class="fld"><small>MOBILE</small><input value="0400 000 000"></label></div>
+    <div class="sub">Your diving</div>
+    <div class="fg2"><label class="fld"><small>HIGHEST CERTIFICATION</small><select><option>Advanced Open Water</option><option>Open Water</option><option>Rescue Diver</option></select></label><label class="fld"><small>LOGGED DIVES</small><input value="46"></label>
+     <label class="fld full"><small>DRYSUIT CERTIFIED?</small><select><option>Yes, both of us</option><option>Not yet, we’ll do the course before we go</option></select></label></div>
+    <div class="sub">Your home dive shop</div>
+    <label class="fld"><small>OPTIONAL · THEY LOOK AFTER YOUR TRAINING AND GEAR</small><select><option>Deep Blue Divers, Melbourne</option><option>No shop</option></select></label>
+   </div>
+
+   <div class="cstep"><div class="hd"><span>02</span><h3>Make it yours</h3></div>
+    <p class="note" style="margin:-8px 0 6px">All optional. Add them now or any time in the app before you go.</p>
+    <div id="addons"></div>
+   </div>
+
+   <div class="cstep"><div class="hd"><span>03</span><h3>Pay</h3></div>
+    <div class="paygrid" id="paytype">
+     <div class="opt on" data-p="dep"><i class="rd"></i><div><b>Pay a deposit</b><span id="depline">A$2,000 today, balance by 17 Jun 2027</span></div><span></span></div>
+     <div class="opt" data-p="full"><i class="rd"></i><div><b>Pay in full</b><span id="fullline">A$9,780 today, nothing more to pay</span></div><span></span></div>
+    </div>
+    <div class="sub">Card details</div>
+    <div class="card-box">Card number</div>
+    <div class="paygrid" style="margin-top:12px"><div class="card-box">MM / YY</div><div class="card-box">CVC</div></div>
+    <div class="secure"><span>Charged in AUD · Secure payment</span><span>Apple Pay · Google Pay</span></div>
+    <p class="note">By booking you agree to EVER’s booking terms. Your deposit holds your places. If you cancel more than 90 days before you travel, we refund everything except the deposit.</p>
+    <a class="btn b lg" style="margin-top:18px" data-go="booked" id="paybtn">Pay A$2,000 and book</a>
+   </div>
+  </div>
+
+  <aside class="sum">
+   <div class="im"></div>
+   <div class="in"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Silfra</h3><a class="ed" data-go="dive">Edit</a></div><div class="loc">Thingvellir, Iceland</div>
+    <div class="rows"><div><span>Dates</span><b id="sDates">15 to 20 Sep 2027</b></div><div><span>Way to go</span><b id="sLevel">Signature</b></div><div><span>Divers</span><b id="sDivers">2</b></div><div><span>Nights and dives</span><b>5 nights · 4 dives</b></div></div>
+    <div class="tot" id="sTot"></div>
+   </div>
+  </aside>
+ </div>
+</div></main>
+
+<!-- ============ 4. BOOKED ============ -->
+<main class="view" id="v-booked">
+ <div class="done"><div class="bg"></div><div class="wrap">
+  <div class="tg">Booking confirmed</div>
+  <h1>You’re going to Silfra.</h1>
+  <p>Mia, your places are held. We’ve emailed your confirmation, and Rachel or Ian will message you in My trip within a day to say hello.</p>
+  <div class="ref"><div>Booking<b>EVR-24816</b></div><div>Dates<b id="bDates">15 to 20 Sep 2027</b></div><div>Paid today<b id="bPaid">A$2,000</b></div><div>Days to go<b>284</b></div></div>
+ </div></div>
+ <section><div class="wrap">
+  <div class="getapp">
+   <div><div class="tg">Next step</div><h2 style="margin-top:12px">Your trip is ready in My trip</h2><p class="note" style="font-size:15px;max-width:560px">Sign in on any device with mia@example.com to see your countdown, pay your balance, download your documents and message us. Your guide Sigga joins closer to the day.</p></div>
+   <a class="btn b" style="height:54px;padding:0 30px;border-radius:27px" data-go="trip">Go to My trip</a>
+  </div>
+ </div></section>
+ <section style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><div class="tg">What happens next</div><h2>From today to the dive</h2></div></div>
+  <ol class="tl2">
+   <li class="on"><small>Today</small><b>Deposit paid</b>Your places are held. Confirmation sent.</li>
+   <li><small>This week</small><b>Get ready</b>Book your drysuit course with Deep Blue Divers, and your flights.</li>
+   <li><small id="bBal">17 Jun 2027</small><b>Balance due</b>Pay any time before then, in My trip.</li>
+   <li><small>1 Sep 2027</small><b>Dive briefing</b>Documents, kit list and a hello from Sigga.</li>
+   <li><small>16 Sep 2027</small><b>You dive Silfra</b>And your numbered pin appears.</li>
+  </ol>
+ </div></section>
+ <section style="padding-top:0"><div class="wrap">
+  <div class="band soft"><div><div class="tg">Bring a buddy</div><h2>Know someone who’d love this?</h2></div><div><p>Send them your link. They get A$250 off their first EVER trip, and when they dive, you get A$250 EVER credit.</p><div class="acts"><a class="btn b">Share your link</a></div></div></div>
+ </div></section>
+</main>
+
+<!-- ============ 5. MY TRIP (signed in) ============ -->
+<main class="view mt" id="v-trip"><div class="wrap">
+ <div class="mthead"><div><div class="tg">My trip</div><h1>Welcome back, Mia</h1></div><div class="who">Signed in as mia@example.com<br><a style="color:var(--blue);font-weight:600" data-go="home">Sign out</a></div></div>
+ <div class="mtgrid">
+  <nav class="mnav" id="mnav"><a class="on" data-s="overview">Overview</a><a data-s="pay">Payments</a><a data-s="ready">Before you go</a><a data-s="itin">Itinerary</a><a data-s="docs">Documents</a><a data-s="messages">Messages</a><a data-s="pins">Your pins</a><span class="sep"></span><a>Saved dives</a><a>Account</a></nav>
+  <div>
+   <div class="tripcard" id="overview"><div class="row"><div><div class="tg" style="color:rgba(255,255,255,.75)">Your next dive</div><h2>Silfra</h2><div class="meta" id="tMeta">15 to 20 Sep 2027 · Signature · 2 divers · Booking EVR-24816</div></div><div class="cd"><b id="tDays">284</b><span>days to go</span></div></div></div>
+   <div class="mrow">
+    <div class="pnl" id="pay"><h3>Payments <small id="tPaid">A$2,000 of A$9,780 paid</small></h3><div class="pbar"><i id="tBar" style="width:20%"></i></div>
+     <div class="kv"><span>Deposit</span><b style="color:var(--ok)" id="tDep">A$2,000 paid</b></div><div class="kv"><span id="tBalL">Balance due 17 Jun 2027</span><b id="tBal">A$7,780</b></div>
+     <div class="acts"><a class="btn b" id="payBal">Pay the balance</a><a class="btn o">Pay part now</a></div></div>
+    <div class="pnl" id="ready"><h3>Before you go <small id="rCount">2 of 6 done</small></h3><ul class="chk" id="chk"></ul></div>
+   </div>
+   <div class="mrow">
+    <div class="pnl" id="itin"><h3>Itinerary <small>5 nights · 4 dives</small></h3><ul class="idays"><li><b>Day 1</b>Land in Keflavik, private transfer to Reykjavik</li><li><b>Day 2</b>Silfra, dives 1 and 2</li><li><b>Day 3</b>Silfra at first light, dives 3 and 4</li><li><b>Day 4</b>Free day, northern lights tour</li><li><b>Day 5</b>Fly home</li></ul></div>
+    <div class="pnl" id="docs"><h3>Documents <small>2 ready</small></h3><ul class="docs"><li><div>Booking confirmation<br><span>PDF · sent 6 Dec 2026</span></div><a>Download</a></li><li><div>Invoice and receipts<br><span>PDF · updates after each payment</span></div><a>Download</a></li><li><div>Transfer vouchers<br><span>Ready 1 Sep 2027</span></div><span>Soon</span></li><li><div>Dive briefing and kit list<br><span>Ready 1 Sep 2027</span></div><span>Soon</span></li></ul></div>
+   </div>
+   <div class="pnl" id="messages" style="margin-top:20px"><h3>Messages <small>Rachel and Ian reply 7 days a week</small></h3>
+    <div class="msgs" id="msgs"><div class="msg"><small>Rachel · EVER</small>Hi Mia and Sam! So excited for you both, Silfra in September is magic. Shout if you need a hand with flights or your drysuit course 😊</div><div class="msg me"><small>Mia</small>Thank you! Do we need to bring our own hoods and gloves?</div><div class="msg"><small>Ian · EVER</small>No need, the operator supplies the drysuit, undersuit, hood and gloves. Just bring thermals and a warm hat for between dives.</div></div>
+    <form class="send" id="sendf"><input id="sendi" placeholder="Write a message" aria-label="Message"><button class="btn b">Send</button></form></div>
+   <div class="pnl" id="pins" style="margin-top:20px"><h3>Your pins <small>Your collection grows with every dive</small></h3>
+    <div class="pins"><div class="pin next"><b>0347</b><strong>Silfra</strong>Given on the day you dive, 16 Sep 2027</div><div class="pin"><b>?</b><strong>The Blue Hole</strong>On your saved list</div><div class="pin"><b>?</b><strong>Saint Helena</strong>On your saved list</div><div class="pin"><b>+</b><strong>Your next dive</strong>Explore the List</div></div></div>
+  </div>
+ </div>
+</div></main>
+
+<footer class="foot" id="foot"><div class="wrap">
+ <div class="jn"><div><h2>Be first when a dive opens</h2><p>New dives, new dates and member-first openings. One email when it matters, never more than two a month.</p></div>
+  <form class="jf" onsubmit="event.preventDefault();this.querySelector('button').textContent='You’re in'"><input type="email" placeholder="Your email" aria-label="Email"><button class="btn b">Join EVER</button></form></div>
+ <div class="fcols">
+  <div><b>Dive</b><a>The List</a><a>Liveaboards</a><a>Dive resorts</a><a>By month</a><a>Private trips</a></div>
+  <div><b>EVER</b><a>How it works</a><a>The pin</a><a>Founders</a><a>Journal</a><a>Gift a dive</a></div>
+  <div><b>Help</b><a>Chat with us</a><a>Booking terms</a><a>Deposits and payments</a><a>Travel insurance</a></div>
+  <div><b>Partners</b><a>Dive shops</a><a>Operators</a><a>Gift cards</a></div>
+ </div>
+ <div class="mark"><small>Dive into memories that last for</small><span id="markw">EVER</span></div>
+ <div class="legal"><span>EVER is a working name · Mock-up only · sample dives, dates and prices</span><span>Privacy · Terms</span></div>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>'A$'+n.toLocaleString('en-AU');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- views ----
+function go(v,to){$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.body.classList.toggle('home',v==='home');
+ $$('.jl a').forEach(a=>a.classList.toggle('on',a.dataset.go===v));if(v==='trip')renderTrip();if(v==='booked'||v==='trip')$('#signin').textContent='My trip';
+ if(to){setTimeout(()=>{const t=document.getElementById(to);if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})},30)}else scrollTo(0,0);
+ if(v==='checkout')renderCheckout();if(v==='booked')renderBooked();onScroll();revealAll()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();go(a.dataset.go,a.dataset.to)});
+
+// ---- header over the hero ----
+function onScroll(){const home=document.body.classList.contains('home'),y=scrollY;
+ document.body.classList.toggle('top',home&&y<innerHeight-180);document.body.classList.toggle('scrolled',y>36);
+ if(home&&!reduce&&$('#w1')){const k=Math.min(1,y/innerHeight);$('#w1').style.transform=`translateX(${-k*12}vw)`;$('#w2').style.transform=`translateX(${k*12}vw)`;$('#fig').style.transform=`translateY(${k*90}px)`}}
+addEventListener('scroll',onScroll,{passive:true});
+requestAnimationFrame(()=>setTimeout(()=>$('#hero').classList.add('in'),80));
+const RT=$$('#rot>span');let ri=0;setInterval(()=>{RT[ri].classList.remove('on');RT[ri].classList.add('out');const o=RT[ri];setTimeout(()=>o.classList.remove('out'),1000);ri=(ri+1)%RT.length;RT[ri].classList.add('on')},2600);
+
+// ---- dives ----
+const D=[
+ ['silfra-wide-xl.jpg','Thingvellir, Iceland','Silfra','Between two continents, in water you can see 100 metres through','15 to 20 Sep 2027','5 nights · 4 dives',['Drysuit and guide supplied','Stay in Reykjavik and at Thingvellir','Private airport transfer','Northern lights evening'],4890,'4 of 8'],
+ ['red-sea-xl.jpg','Sharm El Sheikh, Egypt','Ras Mohammed','Walls of anthias and the best drift diving in the Red Sea','9 to 16 Oct 2027','7 nights · 12 dives',['Boat dives with nitrox','Sea-view room, breakfast daily','Thistlegorm wreck day','Airport transfers'],3290,'6 of 10'],
+ ['blue-hole-xl.jpg','Lighthouse Reef, Belize','The Blue Hole','Forty metres down, among stalactites older than the last ice age','12 to 18 Apr 2027','6 nights · 8 dives',['Advanced guide, small group','Island lodge, all meals','Half Moon Caye reef day','Return boat transfers'],4150,'3 of 8'],
+ ['whale-shark-xl.jpg','Saint Helena, South Atlantic','Saint Helena','The biggest fish in the sea, halfway across the Atlantic','8 to 15 Feb 2028','7 nights · 8 dives',['Whale shark swims with a licensed guide','Jamestown guesthouse','Wreck of the Papanui','Flights via Johannesburg arranged'],5600,'5 of 8'],
+ ['hero-photo.jpg','Rangiroa, French Polynesia','Tiputa Pass','Ride the incoming tide past hundreds of grey sharks','3 to 10 Jun 2027','7 nights · 10 dives',['Overwater bungalow option','Tiputa Pass drifts, twice daily','Dolphin encounters','Inter-island flight arranged'],6200,'2 of 6'],
+ ['welcome-freediver.jpg','Mnemba, Zanzibar','Mnemba Atoll','Turtles, dolphins and soft coral off the Spice Island','20 to 27 Nov 2027','7 nights · 10 dives',['Beach villa, half board','Mnemba Atoll boat dives','Stone Town walking tour','Airport transfers'],3950,'7 of 10']];
+const heart='<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 4 4.4 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="#0A1F5C" stroke-width="1.8"/></svg>';
+const cardHTML=d=>`<article class="card" ${d[2]==='Silfra'?'data-go="dive"':''}><div class="cimg" style="background-image:url(../../img/${d[0]})"><div class="left">${d[8]} <i>places left</i></div><button class="heart" aria-label="Save to your list">${heart}</button></div>
+<div class="cb"><div class="loc">${d[1]}</div><h3>${d[2]}</h3><div class="tl">${d[3]}</div><div class="when"><span>${d[4]}</span><span>${d[5]}</span></div>
+<ul class="inc">${d[6].slice(0,3).map(x=>`<li>${x}</li>`).join('')}<li class="more">+${d[6].length-3} more</li></ul>
+<div class="price"><div><small>Signature from, per person</small><b>${fmt(d[7])}</b><div class="dep">A$1,000 deposit</div></div><a class="btn b" ${d[2]==='Silfra'?'data-go="dive"':''}>View</a></div></div></article>`;
+$('#track').innerHTML=D.map(cardHTML).join('');$('#track2').innerHTML=D.slice(1).map(cardHTML).join('');
+document.addEventListener('click',e=>{const h=e.target.closest('.heart');if(h){e.stopPropagation();h.classList.toggle('on')}},true);
+const T=$('#track');$('#nx').onclick=()=>T.scrollBy({left:T.clientWidth*.5,behavior:'smooth'});$('#pv').onclick=()=>T.scrollBy({left:-T.clientWidth*.5,behavior:'smooth'});
+$$('.stabs button').forEach(b=>b.onclick=()=>{$$('.stabs button').forEach(x=>x.classList.toggle('on',x===b));const a=b.dataset.t==='ask';$('#search').classList.toggle('asking',a);$('#asug').hidden=!a;if(!a)$('#askres').hidden=true;else $('#askin').focus()});
+let left=41*3600+16*60+1;setInterval(()=>{left--;$('#ch').textContent=String(Math.floor(left/3600)).padStart(2,'0');$('#cm').textContent=String(Math.floor(left%3600/60)).padStart(2,'0');$('#cs').textContent=String(left%60).padStart(2,'0')},1000);
+const store0=`<a class="store"><svg width="20" height="24" viewBox="0 0 384 512" fill="#fff"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><div>Download on the<b>App Store</b></div></a><a class="store"><svg width="20" height="22" viewBox="0 0 512 512"><path fill="#34A853" d="M325.3 234.3 104.6 13l280.8 161.2z"/><path fill="#4285F4" d="M47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256z"/><path fill="#FBBC04" d="M472.2 225.6 413.3 191.5 347.6 256l65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8z"/><path fill="#EA4335" d="M104.6 499l280.8-161.2-60.1-60.1z"/></svg><div>Get it on<b>Google Play</b></div></a>`;
+
+
+// ---- by month ----
+const P={sil:['silfra-wide-xl.jpg','Silfra','Iceland',4890],ras:['red-sea-xl.jpg','Ras Mohammed','Egypt',3290],bh:['blue-hole-xl.jpg','The Blue Hole','Belize',4150],sh:['whale-shark-xl.jpg','Saint Helena','South Atlantic',5600],ran:['hero-photo.jpg','Tiputa Pass','Rangiroa, French Polynesia',6200],zan:['welcome-freediver.jpg','Mnemba Atoll','Zanzibar',3950],pal:['','Blue Corner','Palau',5400],kom:['','Komodo','Indonesia',4600]};
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const W=[[['sh','Whale sharks gather off Jamestown'],['pal','Calm seas and the best visibility of the year'],['zan','Warm, clear water before the long rains']],[['sh','Peak whale shark season'],['pal','Sharks and mantas at Blue Corner'],['ran','Hammerheads arrive at Tiputa']],[['sh','The last of the whale sharks'],['pal','Settled weather, big schools'],['bh','Dry season begins, calm crossings']],[['bh','Dry season, flat seas to the atoll'],['kom','Season opens, mantas in the north'],['ras','Water warming, fewer boats']],[['bh','The clearest water of the year'],['kom','Mantas and strong drifts'],['ras','Warm water, long days']],[['ran','Great hammerheads and mating groupers'],['kom','Peak Komodo season'],['ras','Summer schools on the walls']],[['ran','Grouper spawning draws the sharks'],['kom','Dry and calm in the north'],['sil','Midnight sun over Thingvellir']],[['sil','Long days, mild air above the water'],['ras','Warmest water of the year'],['kom','Clear water, busy reefs']],[['sil','Quieter fissure, first northern lights'],['ras','Warm and calm before winter'],['zan','Dry season, whale song offshore']],[['ras','Water still warm, fewer crowds'],['zan','Calm seas and great visibility'],['sil','Northern lights season begins']],[['zan','Calm before the short rains'],['pal','Season begins, settled seas'],['sil','Snow on the lava, light in the water']],[['sh','Whale sharks start to arrive'],['pal','Mantas in German Channel'],['zan','Turtles nesting at Mnemba']]];
+$('#months').innerHTML=M.map((m,i)=>`<button data-i="${i}">${m}</button>`).join('');
+function showM(i){$$('#months button').forEach((b,j)=>b.classList.toggle('on',j===i));$('#mname').textContent=MF[i];
+ $('#mlist').innerHTML=W[i].map(([k,w])=>{const p=P[k];const g=k==='sil'?'data-go="dive"':'';return `<li><div class="th" style="${p[0]?`background-image:url(../../img/${p[0]})`:''}"></div><div><b>${p[1]}</b><span class="sm">${p[2]}</span></div><div class="why">${w}</div><div class="fp">Signature from<b>${fmt(p[3])}</b></div><a class="btn o" ${g}>View dates</a></li>`}).join('')}
+$$('#months button').forEach(b=>b.onclick=()=>showM(+b.dataset.i));showM(2);
+
+// ---- dive page: booking panel ----
+const DATES=[['15 to 20 Sep 2027','Autumn, first northern lights','4 of 8 places left',true,'17 Jun 2027','1 Sep 2027','16 Sep 2027',284],['6 to 11 Oct 2027','Northern lights season','6 of 8 places left',false,'8 Jul 2027','22 Sep 2027','7 Oct 2027',305],['2 to 7 Feb 2028','Snow on the lava','8 of 8 places left',false,'4 Nov 2027','19 Jan 2028','3 Feb 2028',423]];
+const LEVELS=[['Signature','Boutique hotel, group of up to 8',4890],['Premium','Lakeside lodge, private transfers, photographer',6450],['Private','Your own guide and driver, any dates',9800]];
+const ADD=[['silfra-hero.jpg','Upgrade to Premium','Lakeside lodge ten minutes from Silfra, private transfers and a dive photographer','lvl',1560,'per diver'],['pin-divers.jpg','Underwater photos and video','Your guide films both days. Edited photos in the app within 48 hours','photo',390,'per diver'],['silfra-wide-xl.jpg','Extra night in Reykjavik','Arrive a day early and dive rested','night',240,'per room'],['blue-hole-xl.jpg','Northern lights super jeep tour','Small group, hot chocolate, and a re-run free if the lights don’t show','jeep',310,'per diver']];
+const S={d:0,l:0,n:2,add:{},pay:'dep'};
+const season=['b','b','g','g','g','g','g','g','b','b','b','b'];
+$('#season').innerHTML=M.map((m,i)=>`<div class="${season[i]==='b'?'b':season[i]==='g'?'g':''}"><i></i>${m[0]}</div>`).join('');
+function opt(on,b,s,r,extra){return `<div class="opt ${on?'on':''}" ${extra}><i class="rd"></i><div><b>${b}</b><span>${s}</span></div><div class="pp">${r}</div></div>`}
+function money(){const pp=LEVELS[S.l][2];let extras=0;for(const k in S.add){if(!S.add[k])continue;const a=ADD.find(x=>x[3]===k);extras+=a[4]*(a[5]==='per room'?Math.ceil(S.n/2):S.n)}
+ if(S.add.lvl&&S.l===0)extras=extras;const base=pp*S.n,total=base+extras,dep=1000*S.n;return {pp,base,extras,total,dep,bal:total-dep}}
+function renderBk(){const m=money(),d=DATES[S.d];
+ $('#dates').innerHTML=DATES.map((x,i)=>opt(i===S.d,x[0],x[1],`<span class="low" style="${i?'color:var(--mut);font-weight:400':''}">${x[2].replace(' places left',' left')}</span>`,`data-d="${i}"`)).join('');
+ $('#levels').innerHTML=LEVELS.map((x,i)=>opt(i===S.l,x[0],x[1],fmt(x[2]),`data-l="${i}"`)).join('');
+ $('#dn').textContent=S.n;$('#bkfrom').textContent=fmt(m.pp);
+ $('#tl1').textContent=`${fmt(m.pp)} × ${S.n} diver${S.n>1?'s':''}`;$('#tv1').textContent=fmt(m.base);$('#tv2').textContent=fmt(m.base);$('#tv3').textContent=fmt(m.dep);$('#tl4').textContent='Balance due '+d[4];$('#tv4').textContent=fmt(m.base-m.dep);
+ $$('#dates .opt').forEach(o=>o.onclick=()=>{S.d=+o.dataset.d;renderBk()});$$('#levels .opt').forEach(o=>o.onclick=()=>{S.l=+o.dataset.l;if(S.l>0)S.add.lvl=false;renderBk()})}
+$('#dm').onclick=()=>{S.n=Math.max(1,S.n-1);renderBk()};$('#dp').onclick=()=>{S.n=Math.min(8,S.n+1);renderBk()};
+$('#savebtn').onclick=e=>{e.target.textContent=e.target.textContent==='Saved'?'Save to your list':'Saved'};
+renderBk();
+
+// ---- checkout ----
+function renderCheckout(){const ads=ADD.filter(a=>!(a[3]==='lvl'&&S.l>0));
+ $('#addons').innerHTML=ads.map(a=>`<div class="addon ${S.add[a[3]]?'on':''}" data-a="${a[3]}"><span class="ck">${S.add[a[3]]?'&#10003;':''}</span><div class="im" style="background-image:url(../../img/${a[0]})"></div><div><b>${a[1]}</b><span>${a[2]}</span></div><div class="pp">+${fmt(a[4])}<small>${a[5]}</small></div></div>`).join('');
+ $$('.addon').forEach(x=>x.onclick=()=>{S.add[x.dataset.a]=!S.add[x.dataset.a];renderCheckout()});
+ $$('#paytype .opt').forEach(o=>{o.classList.toggle('on',o.dataset.p===S.pay);o.onclick=()=>{S.pay=o.dataset.p;renderCheckout()}});
+ const m=money(),d=DATES[S.d],lvl=S.add.lvl?'Premium (upgraded)':LEVELS[S.l][0];
+ $('#sDates').textContent=d[0];$('#sLevel').textContent=lvl;$('#sDivers').textContent=S.n;
+ const lines=ADD.filter(a=>S.add[a[3]]&&!(a[3]==='lvl'&&S.l>0)).map(a=>`<div><span>${a[1]}</span><span>${fmt(a[4]*(a[5]==='per room'?Math.ceil(S.n/2):S.n))}</span></div>`).join('');
+ const today=S.pay==='dep'?m.dep:m.total;
+ $('#sTot').innerHTML=`<div><span>${fmt(m.pp)} × ${S.n}</span><span>${fmt(m.base)}</span></div>${lines}<div class="big"><span>Trip total</span><span>${fmt(m.total)}</span></div><div class="today"><span>Due today</span><span>${fmt(today)}</span></div>${S.pay==='dep'?`<div><span>Balance due ${d[4]}</span><span>${fmt(m.total-m.dep)}</span></div>`:''}`;
+ $('#depline').textContent=`${fmt(m.dep)} today, balance by ${d[4]}`;$('#fullline').textContent=`${fmt(m.total)} today, nothing more to pay`;
+ $('#paybtn').textContent=`Pay ${fmt(today)} and book`}
+function renderBooked(){const m=money(),d=DATES[S.d];$('#bDates').textContent=d[0];$('#bPaid').textContent=fmt(S.pay==='dep'?m.dep:m.total);$('#bBal').textContent=S.pay==='dep'?d[4]:'Paid in full';
+ const tl=$$('.tl2 li small');tl[3].textContent=d[5];tl[4].textContent=d[6];$('.ref div:last-child b').textContent=d[7]}
+
+// ---- My trip ----
+const CHK=[['Drysuit course','Deep Blue Divers, 7 and 8 Feb 2027',true,''],['Passport details','For both divers',true,''],['Flights to Keflavik','Add them so we can plan your transfer',false,'Add flights'],['Travel and dive insurance','Required for Silfra',false,'Upload'],['Medical form','Takes two minutes',false,'Start'],['Drysuit sizes','So the operator has your kit ready',false,'Add sizes']];
+function renderTrip(){const m=money(),d=DATES[S.d],paid=S.pay==='dep'?m.dep:m.total,lvl=S.add.lvl?'Premium':LEVELS[S.l][0];
+ $('#tMeta').textContent=`${d[0]} · ${lvl} · ${S.n} diver${S.n>1?'s':''} · Booking EVR-24816`;$('#tDays').textContent=d[7];
+ $('#tPaid').textContent=`${fmt(paid)} of ${fmt(m.total)} paid`;$('#tBar').style.width=(paid/m.total*100)+'%';$('#tDep').textContent=fmt(paid)+' paid';
+ $('#tBalL').textContent=paid>=m.total?'Nothing more to pay':'Balance due '+d[4];$('#tBal').textContent=fmt(m.total-paid);$('#payBal').hidden=paid>=m.total;
+ $('#chk').innerHTML=CHK.map((c,i)=>`<li class="${c[2]?'on':''}" data-i="${i}"><i>${c[2]?'&#10003;':''}</i><div><b>${c[0]}</b><small>${c[1]}</small></div>${c[2]?'':`<a>${c[3]}</a>`}</li>`).join('');
+ $('#rCount').textContent=CHK.filter(c=>c[2]).length+' of '+CHK.length+' done';
+ $$('#chk li').forEach(l=>l.onclick=()=>{CHK[l.dataset.i][2]=!CHK[l.dataset.i][2];renderTrip()})}
+$('#payBal').onclick=()=>{S.pay='full';renderTrip()};
+$$('#mnav a[data-s]').forEach(a=>a.onclick=()=>{$$('#mnav a').forEach(x=>x.classList.toggle('on',x===a));const t=document.getElementById(a.dataset.s);scrollTo({top:t.getBoundingClientRect().top+scrollY-100,behavior:'smooth'})});
+$('#sendf').onsubmit=e=>{e.preventDefault();const v=$('#sendi').value.trim();if(!v)return;const box=$('#msgs');const me=document.createElement('div');me.className='msg me';me.innerHTML='<small>Mia</small>';me.append(v);box.append(me);$('#sendi').value='';box.scrollTop=box.scrollHeight;
+ setTimeout(()=>{const r=document.createElement('div');r.className='msg';r.innerHTML='<small>EVER</small>Thanks Mia! Rachel or Ian will reply here shortly, usually within the hour.';box.append(r);box.scrollTop=box.scrollHeight},900)};
+
+// ---- footer wordmark: fit EVER exactly between the page margins ----
+function fitMark(){const m=$('#markw'),W=m.parentElement.clientWidth,c=document.createElement('canvas').getContext('2d');c.font='200 200px Inter';c.letterSpacing='-12px';const t=c.measureText('EVER'),ink=t.actualBoundingBoxLeft+t.actualBoundingBoxRight,k=W/ink;m.style.fontSize=(200*k)+'px';m.style.marginLeft=(t.actualBoundingBoxLeft*k)+'px'}
+document.fonts.ready.then(fitMark);addEventListener('resize',fitMark);
+
+// ---- Ask EVER ----
+const KB={sil:{img:'silfra-wide-xl.jpg',name:'Silfra',place:'Iceland',from:4890,info:'Fissure between tectonic plates. Water 2 to 4°C all year, 100 m+ visibility, max 18 m. Needs drysuit certification or 10 logged drysuit dives. Little fish life, it is about clarity and light. Best Sep to Feb (northern lights), open all year. 5 nights, 4 dives. Next dates 15 to 20 Sep 2027, 6 to 11 Oct 2027, 2 to 7 Feb 2028.'},
+ ras:{img:'red-sea-xl.jpg',name:'Ras Mohammed',place:'Egypt',from:3290,info:'Red Sea walls, drift diving, anthias, Thistlegorm wreck day. Water 24 to 28°C. Open Water with 20+ dives for drifts. Best Apr to Nov. 7 nights, 12 dives, nitrox. Next 9 to 16 Oct 2027.'},
+ bh:{img:'blue-hole-xl.jpg',name:'The Blue Hole',place:'Belize',from:4150,info:'Deep dive to 40 m among stalactites. Advanced certification and deep experience needed, ideally 50+ logged dives and a deep specialty. Calm dry season Mar to May. 6 nights, 8 dives. Next 12 to 18 Apr 2027.'},
+ sh:{img:'whale-shark-xl.jpg',name:'Saint Helena',place:'South Atlantic',from:5600,info:'Remote island, whale sharks Dec to Apr (peak Feb), wrecks. Water 22 to 25°C. Open Water fine. 7 nights, 8 dives. Next 8 to 15 Feb 2028.'},
+ ran:{img:'hero-photo.jpg',name:'Tiputa Pass',place:'Rangiroa, French Polynesia',from:6200,info:'Strong drift dives with hundreds of grey sharks, hammerheads Dec to Mar, dolphins. Water 26 to 29°C. Advanced and current experience, 30+ dives. Best Jun to Jul for grouper spawning. 7 nights, 10 dives. Next 3 to 10 Jun 2027.'},
+ zan:{img:'welcome-freediver.jpg',name:'Mnemba Atoll',place:'Zanzibar',from:3950,info:'Gentle reef diving, turtles, dolphins, soft coral. Water 25 to 29°C. Good for newer divers. Best Jul to Oct and Dec to Feb. 7 nights, 10 dives. Next 20 to 27 Nov 2027.'},
+ pal:{img:'',name:'Blue Corner',place:'Palau',from:5400,info:'Reef hooks in current, grey reef sharks, mantas, big schools. Water 28 to 30°C. Advanced recommended, 30+ dives. Best Nov to Apr.'},
+ kom:{img:'',name:'Komodo',place:'Indonesia',from:4600,info:'Mantas, strong currents, rich reefs. Water 26 to 29°C. Advanced with current experience. Best Apr to Nov.'}};
+function rules(q){q=q.toLowerCase();const mo=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].findIndex(m=>q.includes(m));
+ if(q.includes('blue hole')&&(q.includes('ready')||q.includes('experience')))return ['The Blue Hole is a deep dive, down to about 40 metres, so you’ll want Advanced certification, a deep specialty and ideally 50 or more logged dives. If you’re not quite there, Ras Mohammed is a brilliant warm-water step up, and Silfra is shallow and calm.',['bh','ras','sil']];
+ if(mo>=0)return [`In ${MF[mo]}, these are at their best. ${W[mo].map(([k,w])=>KB[k].name+': '+w.toLowerCase()).join('. ')}.`,W[mo].map(x=>x[0])];
+ if(q.includes('cold')||q.includes('clear'))return ['Silfra is the one: 2 to 4°C glacial water you can see more than 100 metres through, between two continents. You’ll need drysuit certification, which your home shop can do before you go.',['sil']];
+ if(q.includes('shark')||q.includes('big')||q.includes('whale')||q.includes('manta'))return ['For big animals in warm water, Saint Helena has whale sharks from December to April, Tiputa Pass has hundreds of grey sharks on the incoming tide, and Blue Corner in Palau has sharks and mantas. With 40 dives, Saint Helena is the easiest of the three.',['sh','ran','pal']];
+ if(q.includes('new')||q.includes('beginner')||q.includes('first'))return ['For newer divers, Mnemba Atoll in Zanzibar is gentle, warm and full of turtles, and Saint Helena’s whale sharks need only Open Water.',['zan','sh']];
+ return ['Tell me a little more, like the month you can travel, what you’d love to see, and how many dives you’ve logged, and I’ll point you to the right dives on the List.',['sil','ras','sh']]}
+function showDives(keys){$('#askd').innerHTML=keys.filter(k=>KB[k]).slice(0,3).map(k=>{const d=KB[k];return `<a ${k==='sil'?'data-go="dive"':''}><div class="im" style="${d.img?`background-image:url(../../img/${d.img})`:''}"></div><div><b>${d.name}</b><span>${d.place} · from ${fmt(d.from)}</span></div></a>`}).join('')}
+let sampleP=null;setTimeout(()=>{sampleP=window.claude&&window.claude.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null)},0);
+let askBusy=false;
+async function ask(q){q=q.trim();if(!q||askBusy)return;askBusy=true;$('#askres').hidden=false;$('#askq').textContent='You asked: '+q;const T=$('#askt');T.className='t wait';T.textContent='Looking through the List…';$('#askd').innerHTML='';
+ let smp=null;try{smp=await Promise.race([sampleP,new Promise(r=>setTimeout(()=>r(null),3000))])}catch(e){}
+ if(smp){const list=Object.entries(KB).map(([k,d])=>`${k}: ${d.name}, ${d.place}, Signature from A$${d.from} per person. ${d.info}`).join('\n');
+  const prompt=`You are Ask EVER, the planning helper on EVER, a website that sells a short list of the world's best dive trips (the List). Answer the diver's question using ONLY the dives below. Write 2 to 4 short sentences in warm, plain Australian English, like an experienced dive travel expert talking to a diver. Be honest about experience requirements and conditions. Never promise safety, never use em dashes, never invent dives, prices or dates that are not listed. If the question is not about diving or travel, gently steer back. After your answer, on its own last line, write exactly: DIVES: followed by 1 to 3 dive keys from the list, comma separated.\n\nThe List:\n${list}\n\nDiver's question: ${q}`;
+  try{const r=await smp(prompt,{cache:false,onText:({text})=>{T.className='t';T.textContent=text.split('DIVES:')[0].trim()}});
+   const full=r.text||'',m=full.match(/DIVES:\s*([a-z, ]+)/i);T.className='t';T.textContent=full.split('DIVES:')[0].trim();showDives(m?m[1].split(',').map(x=>x.trim()):[]);askBusy=false;return}catch(e){}}
+ const [t,k]=rules(q);await new Promise(r=>setTimeout(r,500));T.className='t';T.textContent=t;showDives(k);askBusy=false}
+$$('[data-q]').forEach(a=>a.onclick=()=>{$('#askin').value=a.textContent;ask(a.textContent)});
+$('#askgo').onclick=()=>ask($('#askin').value);$('#askin').addEventListener('keydown',e=>{if(e.key==='Enter')ask($('#askin').value)});
+
+// ---- reveal ----
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+function revealAll(){$$('.view.on .rv:not(.in)').forEach(e=>io.observe(e))}
+$$('.rv').forEach(e=>io.observe(e));onScroll();
+</script>
+</body>
+</html>
