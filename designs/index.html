@@ -63,15 +63,18 @@ h3{font-weight:400;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
   <div><dt>Rive (noted as Ruby)</dt><dd>An editor for small interactive animations that react to scrolling, hovering and tapping, such as the mask opening, buttons and the dive watch. Ruby is a language for servers, so Rive is the one for this.</dd></div>
   <div><dt>JavaScript</dt><dd>Yes. Everything that moves on the site, the globe, the scroll and the animations, is JavaScript in the browser.</dd></div>
  </dl>
- <h3>Worth adding</h3>
+ <h3>Optional coding ideas</h3>
  <dl>
   <div><dt>GSAP with ScrollTrigger</dt><dd>Ties each animation to how far you have scrolled, and can hold a section in place while it plays. Both sites use GSAP.</dd></div>
-  <div><dt>Lenis, in one loop</dt><dd>EVER already has Lenis smooth scroll. The step that removes stutter is running Lenis, GSAP and Three.js from one shared frame loop, as Obl&ograve; does.</dd></div>
-  <div><dt>GLSL shaders</dt><dd>Small programs on the graphics card for water, light rays, moving caustics and soft fades between scenes. Most of Igloo's look comes from these.</dd></div>
   <div><dt>Compressed 3D files</dt><dd>Draco for models and KTX2 for textures, both used by Igloo. Files stay small, so pages load fast and scrolling stays smooth.</dd></div>
   <div><dt>Background loading</dt><dd>Web workers load and unpack heavy files off to the side, so scrolling never waits for them. Igloo does this.</dd></div>
-  <div><dt>Sound, off by default</dt><dd>Igloo pairs movement with sound. EVER could have a quiet underwater sound that only starts when a diver turns it on.</dd></div>
-  <div><dt>Phones and reduced motion</dt><dd>A lighter version for phones and a still version for people who turn motion off, so the site works for everyone.</dd></div>
+  <div><dt>Optional sound</dt><dd>Igloo pairs movement with sound. EVER could have a quiet underwater sound that only starts when a diver turns it on.</dd></div>
+  <div><dt>Lighter versions for phones</dt><dd>A lighter version for phones and a still version for people who turn motion off, so the site works for everyone.</dd></div>
+ </dl>
+ <h3>Also recommended</h3>
+ <dl>
+  <div><dt>Lenis, in one loop</dt><dd>EVER already has Lenis smooth scroll. The step that removes stutter is running Lenis, GSAP and Three.js from one shared frame loop, as Obl&ograve; does.</dd></div>
+  <div><dt>GLSL shaders</dt><dd>Small programs on the graphics card for water, light rays, moving caustics and soft fades between scenes. Most of Igloo's look comes from these.</dd></div>
   <div><dt>A speed check</dt><dd>Test every change on a mid-range phone, aiming for a steady 60 frames a second before it ships.</dd></div>
  </dl>
 </main>
